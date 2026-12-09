@@ -1,6 +1,7 @@
 #include "ui/TrayIcon.h"
 
 #include "asio/ShimDriver.h"
+#include "platform/DebugLog.h"
 
 #include <cmath>
 #include <utility>
@@ -43,6 +44,7 @@ TrayIcon::TrayIcon (ShimDriver& driver, std::function<void()> openPanel)
     const auto image = makeIconImage();
     setIconImage (image, image);
     refresh();
+    debugLog ("TrayIcon created native=%p", getNativeHandle());
 }
 
 void TrayIcon::refresh()

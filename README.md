@@ -56,9 +56,12 @@ any ASIO host using the driver first. No reboot is required.
    plug-ins, changing bypass, or changing the real driver; the chain is loaded
    when the device opens.
 
-The tray icon and global hotkey belong to the process that created the panel.
-If several ASIO hosts use the driver at once, each host shows its own tray
-icon, and only the first host can own a given hotkey.
+The tray icon and global hotkey belong to the ASIO host process that loads the
+driver; the tray icon appears when a host initialises SineFold Monitor, even
+if the control panel has never been opened. Windows 11 usually puts new tray
+icons in the overflow menu, so check the `^` chevron or pin the icon. If
+several ASIO hosts use the driver at once, each host shows its own tray icon,
+and only the first host can own a given hotkey.
 
 The driver processes output channels 1-2 and leaves every other channel and
 all inputs untouched. An empty chain is bit-exact.

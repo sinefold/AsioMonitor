@@ -15,6 +15,9 @@ namespace sinefold
 
 class ControlPanel;
 class VstChain;
+class TrayIcon;
+class GlobalHotKey;
+struct HotKeySpec;
 
 struct DriverStatus
 {
@@ -52,6 +55,10 @@ public:
     bool saveSettings (std::string& error);
     void setActiveProfile (int index);
     void setChainBypassed (bool bypassed);
+    void setTrayEnabled (bool enabled);
+    bool setHotKey (const HotKeySpec& spec, std::string& error);
+    void disableHotKey();
+    void refreshTray();
     void setFadeMs (int fadeMs);
     void setOutputTrimDb (double decibels);
     VstChain* getVstChain (int index) const;
@@ -104,12 +111,17 @@ private:
     std::string detectedDriverName();
     void buildChainFromSettings();
     void showControlPanel();
+    void startUi();
+    void createUiObjects();
+    void toggleProfile();
     void setError (const std::string& error);
 
     std::atomic<ULONG> refCount_ { 1 };
     std::unique_ptr<AsioBackend> backend_;
     std::unique_ptr<OutputChain> chain_;
     std::unique_ptr<ControlPanel> panel_;
+    std::unique_ptr<TrayIcon> tray_;
+    std::unique_ptr<GlobalHotKey> hotkey_;
     IASIO* real_ = nullptr;
     std::string realDriverName_;
     std::string error_;

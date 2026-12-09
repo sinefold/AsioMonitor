@@ -34,8 +34,9 @@
 - Reported latency is the pinned maximum of both profiles.
 - Chain order and bypass are persisted but applied only when the device is
   recreated, so pinned latency cannot change under a running stream.
-- The tray icon and hotkey live in the host process; a hotkey is owned by the
-  first host that registers it.
+- The tray icon and hotkey live in the host process and are created when the
+  driver initialises, so opening the panel is not required. A hotkey is owned
+  by the first host that registers it.
 - The chain A/B bypass is transient: it delays the dry signal by the pinned
   latency and resets when the driver is reloaded.
 - Sample-rate change under a running stream gates the chain dry until the

@@ -6,7 +6,9 @@
 #include "config/Settings.h"
 #include "asio/RealDriverHost.h"
 #include "platform/DebugLog.h"
+#include "platform/HotKey.h"
 #include "ui/ControlPanel.h"
+#include "ui/TrayIcon.h"
 
 #include <juce_events/juce_events.h>
 
@@ -45,6 +47,15 @@ ShimDriver::~ShimDriver()
 {
     debugLog ("ShimDriver::~ShimDriver panel=%p chain=%p", static_cast<void*> (panel_.get()),
               static_cast<void*> (chain_.get()));
+
+    if (hotkey_ != nullptr)
+    {
+        hotkey_->setCallback ({});
+        hotkey_->unregister();
+    }
+
+    hotkey_.reset();
+    tray_.reset();
     panel_.reset();
 
     if (real_ != nullptr)
@@ -148,6 +159,7 @@ ASIOBool ShimDriver::init (void* sysHandle)
 
         setError (message);
         initialized_ = true;
+        startUi();
         return ASIOTrue;
     }
 
@@ -157,6 +169,7 @@ ASIOBool ShimDriver::init (void* sysHandle)
     {
         setError (openError);
         initialized_ = true;
+        startUi();
         return ASIOTrue;
     }
 
@@ -168,6 +181,7 @@ ASIOBool ShimDriver::init (void* sysHandle)
         backend_->close();
         real_ = nullptr;
         initialized_ = true;
+        startUi();
         return ASIOTrue;
     }
 
@@ -179,6 +193,7 @@ ASIOBool ShimDriver::init (void* sysHandle)
         backend_->close();
         real_ = nullptr;
         initialized_ = true;
+        startUi();
         return ASIOTrue;
     }
 
@@ -187,6 +202,7 @@ ASIOBool ShimDriver::init (void* sysHandle)
 
     initialized_ = true;
     error_.clear();
+    startUi();
     debugLog ("ShimDriver::init exit ok driver='%s' channels=%ld/%ld", realDriverName_.c_str(),
               inputChannels_, outputChannels_);
     return ASIOTrue;
@@ -526,11 +542,132 @@ void ShimDriver::showControlPanel()
 {
     debugLog ("ShimDriver::showControlPanel enter panel=%p", static_cast<void*> (panel_.get()));
 
+    startUi();
+
     if (panel_ == nullptr)
         panel_ = std::make_unique<ControlPanel> (*this);
 
     panel_->show();
+    refreshTray();
     debugLog ("ShimDriver::showControlPanel exit panel=%p", static_cast<void*> (panel_.get()));
+}
+
+void ShimDriver::startUi()
+{
+    if (! enableUi_)
+        return;
+
+    auto* manager = juce::MessageManager::getInstanceWithoutCreating();
+
+    if (manager == nullptr)
+        manager = juce::MessageManager::getInstance();
+
+    if (manager == nullptr || ! manager->isThisTheMessageThread())
+    {
+        debugLog ("ShimDriver::startUi skipped: not on the message thread");
+        return;
+    }
+
+    createUiObjects();
+}
+
+void ShimDriver::createUiObjects()
+{
+    if (settings_.trayEnabled && tray_ == nullptr)
+        tray_ = std::make_unique<TrayIcon> (*this, [this] { showControlPanel(); });
+
+    if (hotkey_ == nullptr)
+    {
+        hotkey_ = std::make_unique<GlobalHotKey>();
+        hotkey_->setCallback ([this] { toggleProfile(); });
+    }
+
+    if (settings_.hotkeyEnabled && ! hotkey_->isRegistered())
+    {
+        const HotKeySpec spec { settings_.hotkeyKeyCode, settings_.hotkeyModifiers };
+        std::string error;
+
+        if (! spec.isUsable() || ! hotkey_->registerHotKey (spec, error))
+        {
+            settings_.hotkeyEnabled = false;
+            std::string saveError;
+            settings_.save (saveError);
+            debugLog ("Global hotkey unavailable: %s", error.c_str());
+        }
+    }
+}
+
+void ShimDriver::toggleProfile()
+{
+    setActiveProfile (settings_.activeProfile == "headphones" ? 0 : 1);
+    refreshTray();
+}
+
+void ShimDriver::setTrayEnabled (bool enabled)
+{
+    settings_.trayEnabled = enabled;
+    std::string error;
+    settings_.save (error);
+
+    if (! enabled)
+    {
+        tray_.reset();
+        return;
+    }
+
+    startUi();
+    refreshTray();
+}
+
+bool ShimDriver::setHotKey (const HotKeySpec& spec, std::string& error)
+{
+    if (! enableUi_)
+    {
+        error = "The user interface is disabled.";
+        return false;
+    }
+
+    if (hotkey_ == nullptr)
+    {
+        hotkey_ = std::make_unique<GlobalHotKey>();
+        hotkey_->setCallback ([this] { toggleProfile(); });
+    }
+
+    if (! hotkey_->registerHotKey (spec, error))
+        return false;
+
+    settings_.hotkeyKeyCode = spec.keyCode;
+    settings_.hotkeyModifiers = spec.modifiers;
+    settings_.hotkeyEnabled = true;
+
+    std::string saveError;
+
+    if (! settings_.save (saveError))
+    {
+        error = saveError;
+        hotkey_->unregister();
+        settings_.hotkeyEnabled = false;
+        return false;
+    }
+
+    return true;
+}
+
+void ShimDriver::disableHotKey()
+{
+    if (hotkey_ != nullptr)
+        hotkey_->unregister();
+
+    settings_.hotkeyEnabled = false;
+
+    std::string error;
+    settings_.save (error);
+}
+
+void ShimDriver::refreshTray()
+{
+    if (tray_ != nullptr)
+        tray_->refresh();
 }
 
 DriverStatus ShimDriver::status() const
@@ -582,6 +719,8 @@ void ShimDriver::setActiveProfile (int index)
         std::string error;
         settings_.save (error);
     }
+
+    refreshTray();
 }
 
 void ShimDriver::setChainBypassed (bool bypassed)

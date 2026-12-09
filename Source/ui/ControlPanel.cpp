@@ -7,7 +7,6 @@
 #include "config/ChainModel.h"
 #include "platform/DebugLog.h"
 #include "platform/HotKey.h"
-#include "ui/TrayIcon.h"
 
 #include <algorithm>
 #include <functional>
@@ -92,9 +91,8 @@ class ControlPanel::Content final : public juce::Component,
                                     private juce::ListBoxModel
 {
 public:
-    Content (ShimDriver& driver, std::function<void()> openPanel)
+    Content (ShimDriver& driver)
         : driver_ (driver)
-        , openPanel_ (std::move (openPanel))
         , slots_ ("chain", this)
     {
         setSize (680, 620);
@@ -209,11 +207,6 @@ public:
         startTimer (500);
         setWantsKeyboardFocus (true);
         refreshStatus();
-
-        hotkey_ = std::make_unique<GlobalHotKey>();
-        hotkey_->setCallback ([this] { toggleProfile(); });
-        restoreHotKey();
-        syncTray();
         updateHotKeyButton();
 
         debugLog ("ControlPanel::Content constructed");
@@ -221,13 +214,6 @@ public:
 
     ~Content() override
     {
-        if (hotkey_ != nullptr)
-        {
-            hotkey_->setCallback ({});
-            hotkey_->unregister();
-        }
-
-        tray_.reset();
         debugLog ("ControlPanel::Content destructed");
     }
 
@@ -356,48 +342,16 @@ private:
                                 juce::dontSendNotification);
     }
 
-    void toggleProfile()
-    {
-        driver_.setActiveProfile (currentProfileIndex() == 0 ? 1 : 0);
-        refreshStatus();
-    }
-
-    void syncTray()
-    {
-        if (! driver_.settings().trayEnabled)
-        {
-            tray_.reset();
-            return;
-        }
-
-        if (tray_ == nullptr)
-            tray_ = std::make_unique<TrayIcon> (driver_, openPanel_);
-        else
-            tray_->refresh();
-    }
-
     void updateTrayFromToggle()
     {
-        driver_.settings().trayEnabled = trayToggle_.getToggleState();
-        std::string error;
-
-        if (! driver_.saveSettings (error))
-        {
-            showError (error);
-            return;
-        }
-
-        syncTray();
+        driver_.setTrayEnabled (trayToggle_.getToggleState());
     }
 
     void updateHotKeyFromToggle()
     {
         if (! hotkeyToggle_.getToggleState())
         {
-            hotkey_->unregister();
-            driver_.settings().hotkeyEnabled = false;
-            std::string error;
-            driver_.saveSettings (error);
+            driver_.disableHotKey();
             updateHotKeyButton();
             return;
         }
@@ -418,51 +372,18 @@ private:
     {
         std::string error;
 
-        if (! hotkey_->registerHotKey (spec, error))
+        if (! driver_.setHotKey (spec, error))
         {
             capturingHotKey_ = false;
             hotkeyToggle_.setToggleState (false, juce::dontSendNotification);
-            driver_.settings().hotkeyEnabled = false;
-            std::string saveError;
-            driver_.saveSettings (saveError);
             showError (error);
             updateHotKeyButton();
             return;
         }
 
-        driver_.settings().hotkeyKeyCode = spec.keyCode;
-        driver_.settings().hotkeyModifiers = spec.modifiers;
-        driver_.settings().hotkeyEnabled = true;
-
-        std::string saveError;
-
-        if (! driver_.saveSettings (saveError))
-            showError (saveError);
-
         capturingHotKey_ = false;
         hotkeyToggle_.setToggleState (true, juce::dontSendNotification);
         updateHotKeyButton();
-    }
-
-    void restoreHotKey()
-    {
-        if (! driver_.settings().hotkeyEnabled)
-            return;
-
-        const HotKeySpec spec { driver_.settings().hotkeyKeyCode,
-                                driver_.settings().hotkeyModifiers };
-        std::string error;
-
-        if (! spec.isUsable() || ! hotkey_->registerHotKey (spec, error))
-        {
-            driver_.settings().hotkeyEnabled = false;
-            hotkeyToggle_.setToggleState (false, juce::dontSendNotification);
-            std::string saveError;
-            driver_.saveSettings (saveError);
-
-            if (! error.empty())
-                error_.setText (juce::String (error), juce::dontSendNotification);
-        }
     }
 
     void updateHotKeyButton()
@@ -554,9 +475,6 @@ private:
         chainBypass_.setToggleState (status.chainBypassed, juce::dontSendNotification);
         refreshBypassToggle();
         updateHotKeyButton();
-
-        if (tray_ != nullptr)
-            tray_->refresh();
 
         slots_.updateContent();
         slots_.repaint();
@@ -755,9 +673,6 @@ private:
     }
 
     ShimDriver& driver_;
-    std::function<void()> openPanel_;
-    std::unique_ptr<TrayIcon> tray_;
-    std::unique_ptr<GlobalHotKey> hotkey_;
     bool capturingHotKey_ = false;
     juce::Label title_;
     juce::Label status_;
@@ -793,7 +708,7 @@ ControlPanel::ControlPanel (ShimDriver& driver)
 {
     debugLog ("ControlPanel::ControlPanel enter");
     setUsingNativeTitleBar (true);
-    content_ = std::make_unique<Content> (driver, [this] { show(); });
+    content_ = std::make_unique<Content> (driver);
     setContentOwned (content_.release(), true);
     setResizable (true, false);
     centreWithSize (680, 620);
