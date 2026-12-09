@@ -173,3 +173,33 @@ TEST_CASE (profile_chain_prepares_both_profiles)
     CHECK_NEAR (monitorsPtr->preparedRate, 96000.0, 1e-9);
     CHECK_EQ (headphonesPtr->preparedBlock, 128);
 }
+
+TEST_CASE (profile_chain_bypass_passes_dry_with_pinned_delay)
+{
+    auto monitors = std::make_unique<TestChain> (2.0f, 8, true);
+    auto* monitorsPtr = monitors.get();
+    auto headphones = std::make_unique<TestChain> (0.5f, 0, true);
+    ProfileChain chain (std::move (monitors), std::move (headphones));
+
+    chain.prepare (48000.0, 16);
+    CHECK_EQ (chain.latencySamples(), 8);
+
+    chain.setBypassed (true);
+    CHECK (chain.isBypassed());
+
+    const auto dry = renderImpulse (chain, 3, 16);
+    CHECK_EQ (monitorsPtr->calls, 0);
+
+    for (int i = 0; i < 8; ++i)
+        CHECK_NEAR (dry[static_cast<std::size_t> (i)], 0.0f, 1e-6);
+
+    CHECK_NEAR (dry[8], 1.0f, 1e-6);
+    CHECK_NEAR (dry[9], 0.0f, 1e-6);
+
+    chain.setBypassed (false);
+    CHECK (! chain.isBypassed());
+
+    const auto wet = renderImpulse (chain, 3, 16);
+    CHECK (monitorsPtr->calls > 0);
+    CHECK_NEAR (wet[0], 2.0f, 1e-6);
+}

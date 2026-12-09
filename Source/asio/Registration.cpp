@@ -12,13 +12,6 @@ namespace sinefold
 namespace
 {
 
-std::wstring clsidString()
-{
-    wchar_t buffer[64] = {};
-    StringFromGUID2 (kDriverClsid, buffer, static_cast<int> (std::size (buffer)));
-    return buffer;
-}
-
 std::wstring lastErrorText (LSTATUS status)
 {
     wchar_t* buffer = nullptr;
@@ -65,9 +58,94 @@ bool createKey (HKEY root, const std::wstring& path, HKEY& key, std::wstring& er
 
 } // namespace
 
-std::wstring modulePath()
+std::wstring driverClsidString()
 {
-    HMODULE module = nullptr;
+    wchar_t buffer[64] = {};
+    StringFromGUID2 (kDriverClsid, buffer, static_cast<int> (std::size (buffer)));
+    return buffer;
+}
+
+RegistrationRoots defaultRegistrationRoots()
+{
+    RegistrationRoots roots;
+    roots.asioRoot = HKEY_LOCAL_MACHINE;
+    roots.asioKeyPath = L"SOFTWARE\\ASIO\\" + std::wstring (kDriverName);
+    roots.classRoot = HKEY_CLASSES_ROOT;
+    roots.classKeyPath = L"CLSID\\" + driverClsidString();
+    return roots;
+}
+
+bool registerDriverAt (const std::wstring& dllPath, const RegistrationRoots& roots,
+                       std::wstring& error)
+{
+    if (dllPath.empty())
+    {
+        error = L"The driver DLL path is empty.";
+        return false;
+    }
+
+    HKEY classKey = nullptr;
+
+    if (! createKey (roots.classRoot, roots.classKeyPath, classKey, error))
+        return false;
+
+    const bool wroteDescription = writeString (classKey, nullptr, kDriverDescription, error);
+    RegCloseKey (classKey);
+
+    if (! wroteDescription)
+        return false;
+
+    HKEY inprocKey = nullptr;
+
+    if (! createKey (roots.classRoot, roots.classKeyPath + L"\\InprocServer32", inprocKey, error))
+        return false;
+
+    const bool wrotePath = writeString (inprocKey, nullptr, dllPath, error);
+    const bool wroteThreading = wrotePath && writeString (inprocKey, L"ThreadingModel", L"Both", error);
+    RegCloseKey (inprocKey);
+
+    if (! wroteThreading)
+        return false;
+
+    HKEY asioKey = nullptr;
+
+    if (! createKey (roots.asioRoot, roots.asioKeyPath, asioKey, error))
+        return false;
+
+    const bool wroteClsid = writeString (asioKey, L"CLSID", driverClsidString(), error);
+    const bool wroteName = wroteClsid && writeString (asioKey, L"Description", kDriverDescription, error);
+    RegCloseKey (asioKey);
+
+    if (! wroteName)
+        return false;
+
+    error.clear();
+    return true;
+}
+
+bool unregisterDriverAt (const RegistrationRoots& roots, std::wstring& error)
+{
+    const auto asioStatus = RegDeleteTreeW (roots.asioRoot, roots.asioKeyPath.c_str());
+    const auto classStatus = RegDeleteTreeW (roots.classRoot, roots.classKeyPath.c_str());
+
+    if (asioStatus != ERROR_SUCCESS && asioStatus != ERROR_FILE_NOT_FOUND)
+    {
+        error = L"Could not remove ASIO registration: " + lastErrorText (asioStatus);
+        return false;
+    }
+
+    if (classStatus != ERROR_SUCCESS && classStatus != ERROR_FILE_NOT_FOUND)
+    {
+        error = L"Could not remove COM registration: " + lastErrorText (classStatus);
+        return false;
+    }
+
+    error.clear();
+    return true;
+}
+
+std::wstring modulePath()
+{    HMODULE module = nullptr;
 
     if (! GetModuleHandleExW (GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS
                                   | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
@@ -86,74 +164,12 @@ std::wstring modulePath()
 
 bool registerDriver (const std::wstring& dllPath, std::wstring& error)
 {
-    if (dllPath.empty())
-    {
-        error = L"The driver DLL path is empty.";
-        return false;
-    }
-
-    const auto clsid = clsidString();
-    HKEY classKey = nullptr;
-
-    if (! createKey (HKEY_CLASSES_ROOT, L"CLSID\\" + clsid, classKey, error))
-        return false;
-
-    const bool wroteDescription = writeString (classKey, nullptr, kDriverDescription, error);
-    RegCloseKey (classKey);
-
-    if (! wroteDescription)
-        return false;
-
-    HKEY inprocKey = nullptr;
-
-    if (! createKey (HKEY_CLASSES_ROOT, L"CLSID\\" + clsid + L"\\InprocServer32", inprocKey, error))
-        return false;
-
-    const bool wrotePath = writeString (inprocKey, nullptr, dllPath, error);
-    const bool wroteThreading = wrotePath && writeString (inprocKey, L"ThreadingModel", L"Both", error);
-    RegCloseKey (inprocKey);
-
-    if (! wroteThreading)
-        return false;
-
-    HKEY asioKey = nullptr;
-
-    if (! createKey (HKEY_LOCAL_MACHINE, L"SOFTWARE\\ASIO\\" + std::wstring (kDriverName),
-                     asioKey, error))
-        return false;
-
-    const bool wroteClsid = writeString (asioKey, L"CLSID", clsid, error);
-    const bool wroteName = wroteClsid && writeString (asioKey, L"Description", kDriverDescription, error);
-    RegCloseKey (asioKey);
-
-    if (! wroteName)
-        return false;
-
-    error.clear();
-    return true;
+    return registerDriverAt (dllPath, defaultRegistrationRoots(), error);
 }
 
 bool unregisterDriver (std::wstring& error)
 {
-    const auto clsid = clsidString();
-    const auto asioStatus = RegDeleteTreeW (HKEY_LOCAL_MACHINE,
-                                             (L"SOFTWARE\\ASIO\\" + std::wstring (kDriverName)).c_str());
-    const auto classStatus = RegDeleteTreeW (HKEY_CLASSES_ROOT, (L"CLSID\\" + clsid).c_str());
-
-    if (asioStatus != ERROR_SUCCESS && asioStatus != ERROR_FILE_NOT_FOUND)
-    {
-        error = L"Could not remove ASIO registration: " + lastErrorText (asioStatus);
-        return false;
-    }
-
-    if (classStatus != ERROR_SUCCESS && classStatus != ERROR_FILE_NOT_FOUND)
-    {
-        error = L"Could not remove COM registration: " + lastErrorText (classStatus);
-        return false;
-    }
-
-    error.clear();
-    return true;
+    return unregisterDriverAt (defaultRegistrationRoots(), error);
 }
 
 } // namespace sinefold

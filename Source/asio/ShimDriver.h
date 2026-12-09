@@ -21,6 +21,7 @@ struct DriverStatus
     bool initialized = false;
     bool realDriverOpen = false;
     bool chainActive = false;
+    bool chainBypassed = false;
     std::string realDriverName;
     std::string error;
     long inputChannels = 0;
@@ -50,6 +51,7 @@ public:
     bool updateRealDriverName (const std::string& name, std::string& error);
     bool saveSettings (std::string& error);
     void setActiveProfile (int index);
+    void setChainBypassed (bool bypassed);
     void setFadeMs (int fadeMs);
     void setOutputTrimDb (double decibels);
     VstChain* getVstChain (int index) const;

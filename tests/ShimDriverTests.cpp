@@ -112,6 +112,21 @@ long testAsioMessage (long selector, long value, void*, double*)
     return value;
 }
 
+class BusyBackend final : public AsioBackend
+{
+public:
+    std::vector<std::string> listDrivers() override { return { "Busy ASIO" }; }
+
+    bool open (const std::string&, std::string& error) override
+    {
+        error = "Busy ASIO is in use by another application.";
+        return false;
+    }
+
+    IASIO* driver() const noexcept override { return nullptr; }
+    void close() noexcept override {}
+};
+
 class TestChain final : public OutputChain
 {
 public:
@@ -350,6 +365,13 @@ TEST_CASE (driver_reports_pinned_profile_latency)
     CHECK_EQ (fixture.shim->getLatencies (&inputLatency, &outputLatency), ASE_OK);
     CHECK_EQ (inputLatency, 64L);
     CHECK_EQ (outputLatency, 428L);
+
+    CHECK (! fixture.shim->status().chainBypassed);
+    fixture.shim->setChainBypassed (true);
+    CHECK (fixture.shim->status().chainBypassed);
+
+    CHECK_EQ (fixture.shim->getLatencies (&inputLatency, &outputLatency), ASE_OK);
+    CHECK_EQ (outputLatency, 428L);
 }
 
 TEST_CASE (inactive_chain_leaves_output_untouched)
@@ -531,5 +553,59 @@ TEST_CASE (sample_conversion_round_trips)
         CHECK_NEAR (output[0], -1.0f, 1e-4);
         CHECK_NEAR (output[1], 0.0f, 1e-6);
         CHECK_NEAR (output[2], 1.0f, 1e-4);
+    }
+}
+
+TEST_CASE (real_driver_in_use_opens_degraded_with_clear_error)
+{
+    auto backend = std::make_unique<BusyBackend>();
+    ShimDriver shim (std::move (backend), "Busy ASIO");
+
+    CHECK (shim.init (nullptr) == ASIOTrue);
+    CHECK (shim.lastError().find ("in use") != std::string::npos);
+
+    char message[256] = {};
+    shim.getErrorMessage (message);
+    CHECK (std::string (message).find ("in use") != std::string::npos);
+
+    long inputs = 1;
+    long outputs = 1;
+    CHECK_EQ (shim.getChannels (&inputs, &outputs), ASE_OK);
+    CHECK_EQ (inputs, 0L);
+    CHECK_EQ (outputs, 0L);
+    CHECK_EQ (shim.createBuffers (nullptr, 0, 128, nullptr), ASE_NotPresent);
+}
+
+TEST_CASE (buffer_and_sample_rate_matrix_processes_audio)
+{
+    for (const auto rate : { 44100.0, 48000.0, 96000.0 })
+    {
+        for (const auto size : { 64L, 128L, 256L, 512L })
+        {
+            Fixture fixture;
+            auto chain = std::make_unique<TestChain>();
+            auto* chainPtr = chain.get();
+            fixture.shim->setChain (std::move (chain));
+
+            CHECK (fixture.shim->init (nullptr) == ASIOTrue);
+            CHECK_EQ (fixture.shim->setSampleRate (rate), ASE_OK);
+            CHECK_EQ (fixture.create (size), ASE_OK);
+
+            CHECK_NEAR (chainPtr->preparedRate, rate, 1e-9);
+            CHECK_EQ (chainPtr->preparedBlock, static_cast<int> (size));
+            CHECK_EQ (fixture.fake->bufferSize(), size);
+
+            fixture.state.outputLeft = 0.2f;
+            fixture.state.outputRight = -0.4f;
+            fixture.fake->fireBufferSwitch (0);
+
+            float left = 0.0f;
+            float right = 0.0f;
+            asioToFloat (fixture.fake->outputBuffer (0, 0), &left, 1, SampleFormat::Float32);
+            asioToFloat (fixture.fake->outputBuffer (1, 0), &right, 1, SampleFormat::Float32);
+
+            CHECK_NEAR (left, 0.4f, 1e-6);
+            CHECK_NEAR (right, -0.2f, 1e-6);
+        }
     }
 }

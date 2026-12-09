@@ -539,6 +539,7 @@ DriverStatus ShimDriver::status() const
     result.initialized = initialized_;
     result.realDriverOpen = real_ != nullptr;
     result.chainActive = chain_ != nullptr && chain_->isActive();
+    result.chainBypassed = chain_ != nullptr && chain_->isBypassed();
     result.realDriverName = realDriverName_;
     result.error = error_;
     result.inputChannels = inputChannels_;
@@ -581,6 +582,12 @@ void ShimDriver::setActiveProfile (int index)
         std::string error;
         settings_.save (error);
     }
+}
+
+void ShimDriver::setChainBypassed (bool bypassed)
+{
+    if (auto* profile = dynamic_cast<ProfileChain*> (chain_.get()))
+        profile->setBypassed (bypassed);
 }
 
 void ShimDriver::setFadeMs (int fadeMs)

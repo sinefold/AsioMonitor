@@ -166,6 +166,9 @@ public:
         hotkeyButton_.onClick = [this] { startHotKeyCapture(); };
         addAndMakeVisible (hotkeyButton_);
 
+        chainBypass_.onClick = [this] { driver_.setChainBypassed (chainBypass_.getToggleState()); refreshStatus(); };
+        addAndMakeVisible (chainBypass_);
+
         chainTitle_.setText ("Active profile chain", juce::dontSendNotification);
         addAndMakeVisible (chainTitle_);
 
@@ -268,6 +271,8 @@ public:
         hotkeyToggle_.setBounds (utilityRow.removeFromLeft (135));
         utilityRow.removeFromLeft (8);
         hotkeyButton_.setBounds (utilityRow.removeFromLeft (180));
+        utilityRow.removeFromLeft (8);
+        chainBypass_.setBounds (utilityRow.removeFromLeft (120));
 
         area.removeFromTop (8);
         chainTitle_.setBounds (area.removeFromTop (24));
@@ -528,7 +533,8 @@ private:
              << "  |  buffer: " << status.bufferSize
              << "  |  rate: " << static_cast<int> (status.sampleRate) << " Hz"
              << "\nlatency: " << status.inputLatency << " in / " << status.outputLatency << " out samples"
-             << "  |  chain: " << (status.chainActive ? "active" : "dry");
+             << "  |  chain: "
+             << (status.chainBypassed ? "bypassed" : (status.chainActive ? "active" : "dry"));
 
         status_.setText (text, juce::dontSendNotification);
         error_.setText (status.error, juce::dontSendNotification);
@@ -545,6 +551,7 @@ private:
 
         trayToggle_.setToggleState (driver_.settings().trayEnabled, juce::dontSendNotification);
         hotkeyToggle_.setToggleState (driver_.settings().hotkeyEnabled, juce::dontSendNotification);
+        chainBypass_.setToggleState (status.chainBypassed, juce::dontSendNotification);
         refreshBypassToggle();
         updateHotKeyButton();
 
@@ -766,6 +773,7 @@ private:
     juce::ToggleButton trayToggle_ { "Tray icon" };
     juce::ToggleButton hotkeyToggle_ { "Global hotkey" };
     juce::TextButton hotkeyButton_;
+    juce::ToggleButton chainBypass_ { "Bypass chain" };
     juce::Label chainTitle_;
     ReorderableListBox slots_;
     juce::Label chainHint_;

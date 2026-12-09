@@ -14,7 +14,7 @@
   device/profile/chain/status controls, plugin editors, save chain state,
   output trim, drag reorder, per-slot bypass, tray switching and a configurable
   global hotkey.
-- Headless suite: 29 cases, 180 checks, 0 failures.
+- Headless suite: 34 cases, 318 checks, 0 failures.
 - Hardware smoke test against MOTU M Series: 6 in / 2 out, 48 kHz, 256-frame
   buffer, 100+ callbacks, reported latency 305 in / 342 out samples with a
   test chain loaded.
@@ -197,7 +197,7 @@ Settings are written atomically (temporary file + replace). Invalid or missing s
 Opened from the host's ASIO control-panel button, on the driver-owned UI thread. It also opens in degraded mode so the user can see why the real driver is missing.
 
 - **Device:** choose the real ASIO driver, show its sample rate/buffer/latency, open the real driver's control panel.
-- **Chain:** add/remove/reorder VST3 slots, open plugin editors, bypass slots, show load errors.
+- **Chain:** add/remove/reorder VST3 slots, open plugin editors, bypass slots, show load errors. A chain-wide A/B bypass keeps the pinned delay.
 - **Profiles:** edit monitors and headphones chains, switch active profile, set fade time, output trim, show latency and clip state.
 - **Status:** chain loaded/bypassed/failed, real driver connected, last error.
 

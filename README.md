@@ -50,7 +50,9 @@ any ASIO host using the driver first. No reboot is required.
 5. Switch profiles from the panel, from the tray icon, or with the optional
    global hotkey. Switching crossfades and keeps latency pinned to the slower
    profile.
-6. Restart the host (or reconnect the device) after adding/removing/reordering
+6. Use **Bypass chain** for an instant A/B against uncorrected audio. The dry
+   path keeps the same pinned delay, so timing does not jump.
+7. Restart the host (or reconnect the device) after adding/removing/reordering
    plug-ins, changing bypass, or changing the real driver; the chain is loaded
    when the device opens.
 

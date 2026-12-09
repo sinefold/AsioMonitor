@@ -3,6 +3,8 @@
 #include "config/ChainModel.h"
 #include "config/Settings.h"
 #include "platform/HotKey.h"
+#include "asio/DriverIds.h"
+#include "asio/Registration.h"
 
 #include <juce_core/juce_core.h>
 #include <juce_gui_basics/juce_gui_basics.h>
@@ -116,4 +118,42 @@ TEST_CASE (hotkey_spec_maps_function_keys)
     CHECK (spec.isUsable());
     CHECK_EQ (windowsVirtualKeyFor (spec.keyCode), static_cast<unsigned int> (VK_F1));
     CHECK_EQ (spec.description(), std::string ("Ctrl+F1"));
+}
+
+TEST_CASE (registration_round_trips_in_a_temporary_hive)
+{
+    constexpr wchar_t testRoot[] = L"Software\\SineFoldMonitorTests";
+    RegDeleteTreeW (HKEY_CURRENT_USER, testRoot);
+
+    RegistrationRoots roots;
+    roots.asioRoot = HKEY_CURRENT_USER;
+    roots.asioKeyPath = std::wstring (testRoot) + L"\\ASIO\\SineFold Monitor";
+    roots.classRoot = HKEY_CURRENT_USER;
+    roots.classKeyPath = std::wstring (testRoot) + L"\\Classes\\CLSID\\" + driverClsidString();
+
+    std::wstring error;
+    CHECK (registerDriverAt (L"C:\\test\\SineFoldMonitorAsio.dll", roots, error));
+    CHECK (error.empty());
+
+    HKEY key = nullptr;
+    CHECK_EQ (RegOpenKeyExW (HKEY_CURRENT_USER, roots.asioKeyPath.c_str(), 0, KEY_READ, &key),
+              static_cast<LSTATUS> (ERROR_SUCCESS));
+
+    wchar_t description[128] = {};
+    DWORD descriptionBytes = sizeof (description);
+    DWORD type = 0;
+    CHECK_EQ (RegQueryValueExW (key, L"Description", nullptr, &type,
+                                reinterpret_cast<BYTE*> (description), &descriptionBytes),
+              static_cast<LSTATUS> (ERROR_SUCCESS));
+    CHECK_EQ (std::wstring (description), std::wstring (L"SineFold Monitor"));
+    RegCloseKey (key);
+
+    CHECK (unregisterDriverAt (roots, error));
+    CHECK (error.empty());
+    CHECK_EQ (RegOpenKeyExW (HKEY_CURRENT_USER, roots.asioKeyPath.c_str(), 0, KEY_READ, &key),
+              static_cast<LSTATUS> (ERROR_FILE_NOT_FOUND));
+    CHECK_EQ (RegOpenKeyExW (HKEY_CURRENT_USER, roots.classKeyPath.c_str(), 0, KEY_READ, &key),
+              static_cast<LSTATUS> (ERROR_FILE_NOT_FOUND));
+
+    RegDeleteTreeW (HKEY_CURRENT_USER, testRoot);
 }

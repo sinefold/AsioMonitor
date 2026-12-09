@@ -17,6 +17,7 @@ public:
     virtual void process (float* left, float* right, int numSamples) noexcept = 0;
     virtual int latencySamples() const noexcept = 0;
     virtual bool isActive() const noexcept = 0;
+    virtual bool isBypassed() const noexcept { return false; }
     virtual std::string lastError() const { return {}; }
 };
 

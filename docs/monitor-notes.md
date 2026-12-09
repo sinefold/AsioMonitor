@@ -9,7 +9,8 @@
   and `HKLM\SOFTWARE\ASIO` registration.
 - `Source/chain/OutputChain.h` - audio-thread processing boundary.
 - `Source/chain/ProfileChain.*` - monitors/headphones crossfade, pinned
-  latency, per-profile delay.
+  latency, per-profile delay, and a dry A/B bypass that keeps the pinned
+  delay.
 - `Source/chain/VstChain.*` - VST3 hosting and in-place processing.
 - `Source/config/Settings.*` - JSON settings under
   `%APPDATA%\SineFold\Monitor`.
@@ -35,5 +36,7 @@
   recreated, so pinned latency cannot change under a running stream.
 - The tray icon and hotkey live in the host process; a hotkey is owned by the
   first host that registers it.
+- The chain A/B bypass is transient: it delays the dry signal by the pinned
+  latency and resets when the driver is reloaded.
 - Sample-rate change under a running stream gates the chain dry until the
   next `createBuffers`.

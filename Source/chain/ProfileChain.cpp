@@ -34,6 +34,11 @@ void ProfileChain::prepare (double sampleRate, int maxBlockSize)
     pinnedLatency_ = std::max (profileLatency_[0], profileLatency_[1]);
     active_ = profileActive_[0] || profileActive_[1] || pinnedLatency_ > 0;
 
+    bypassSize_ = pinnedLatency_ > 0 ? pinnedLatency_ + maxBlockSize_ : 0;
+    bypassWrite_ = 0;
+    bypassLeft_.assign (static_cast<std::size_t> (bypassSize_), 0.0f);
+    bypassRight_.assign (static_cast<std::size_t> (bypassSize_), 0.0f);
+
     for (int profile = 0; profile < 2; ++profile)
     {
         // An active chain already delays its own output by its reported
@@ -63,6 +68,12 @@ void ProfileChain::process (float* left, float* right, int numSamples) noexcept
 
     if (numSamples > maxBlockSize_)
         numSamples = maxBlockSize_;
+
+    if (bypassed_.load (std::memory_order_acquire))
+    {
+        applyBypassDelay (left, right, numSamples);
+        return;
+    }
 
     const auto requested = requestedProfile_.load (std::memory_order_acquire);
 
@@ -148,6 +159,39 @@ void ProfileChain::setActiveProfile (Profile profile) noexcept
 void ProfileChain::setFadeMs (int fadeMs) noexcept
 {
     fadeMs_.store (std::max (0, fadeMs), std::memory_order_release);
+}
+
+void ProfileChain::setBypassed (bool bypassed) noexcept
+{
+    bypassed_.store (bypassed, std::memory_order_release);
+}
+
+bool ProfileChain::isBypassed() const noexcept
+{
+    return bypassed_.load (std::memory_order_acquire);
+}
+
+void ProfileChain::applyBypassDelay (float* left, float* right, int numSamples) noexcept
+{
+    if (pinnedLatency_ <= 0 || bypassSize_ <= 0 || left == nullptr || right == nullptr)
+        return;
+
+    auto write = bypassWrite_;
+    const auto size = bypassSize_;
+
+    for (int i = 0; i < numSamples; ++i)
+    {
+        const auto read = (write + size - pinnedLatency_) % size;
+        const auto oldLeft = bypassLeft_[static_cast<std::size_t> (read)];
+        const auto oldRight = bypassRight_[static_cast<std::size_t> (read)];
+        bypassLeft_[static_cast<std::size_t> (write)] = left[i];
+        bypassRight_[static_cast<std::size_t> (write)] = right[i];
+        left[i] = oldLeft;
+        right[i] = oldRight;
+        write = (write + 1) % size;
+    }
+
+    bypassWrite_ = write;
 }
 
 Profile ProfileChain::activeProfile() const noexcept

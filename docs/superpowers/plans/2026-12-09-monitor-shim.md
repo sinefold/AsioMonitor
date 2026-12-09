@@ -132,7 +132,7 @@
 **Files:**
 - Test: `tests/ShimDriverTests.cpp`
 
-- [x] Run `ctest --preset win-x64`. Expected: all cases pass (currently `29 cases, 180 checks`).
+- [x] Run `ctest --preset win-x64`. Expected: all cases pass (currently `34 cases, 318 checks`).
 - [x] Confirm release output: `build/win-x64/Release/SineFoldMonitorAsio.dll`.
 
 ### Task 8: Install and host matrix (manual)
@@ -275,6 +275,7 @@
 - [x] Save settings on change; tell the user to restart the host after changing the real driver.
 - [x] Add output trim and a **Save chain state** button for plugin state.
 - [x] Add bypass toggles and drag-reorder.
+- [x] Add a chain-wide A/B bypass that delays the dry path by the pinned latency.
 
 ### Task 15: Hotkey and tray switching
 
@@ -293,17 +294,17 @@
 
 ### Task 16: Registration and install tests
 
-- [ ] Add a test for `registerDriver`/`unregisterDriver` against a temporary `HKCU` key.
+- [x] Add a test for `registerDriver`/`unregisterDriver` against a temporary `HKCU` key.
 - [ ] Test install/uninstall on a clean VM.
 - [ ] Confirm no reboot and no kernel signing.
 
 ### Task 17: Failure matrix
 
-- [ ] Wrong real driver name -> degraded init and useful error.
-- [ ] Real driver in use by another app -> clear error.
-- [ ] Plugin missing/corrupt -> slot bypassed, audio flows.
+- [x] Wrong real driver name -> degraded init and useful error.
+- [x] Real driver in use by another app -> clear error.
+- [x] Plugin missing/corrupt -> slot bypassed, audio flows.
 - [ ] Plugin crashes (manual) -> document host crash; decide whether out-of-process is needed.
-- [ ] Sample rate 44.1/48/96 and buffers 64/128/256/512.
+- [x] Sample rate 44.1/48/96 and buffers 64/128/256/512.
 - [ ] USB disconnect/reconnect.
 - [ ] Long-run (8 hours) with the chain active.
 

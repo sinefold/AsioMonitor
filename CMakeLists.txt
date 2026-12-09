@@ -49,6 +49,7 @@ target_link_libraries(sinefold_asio_host PUBLIC ole32 uuid)
 
 add_library(sinefold_core STATIC
     Source/asio/RealDriverHost.cpp
+    Source/asio/Registration.cpp
     Source/asio/SampleConvert.cpp
     Source/asio/ShimDriver.cpp
     Source/chain/ProfileChain.cpp
@@ -66,7 +67,8 @@ target_link_libraries(sinefold_core PUBLIC
     juce::juce_audio_processors
     juce::juce_audio_processors_headless
     juce::juce_gui_basics
-    juce::juce_gui_extra)
+    juce::juce_gui_extra
+    advapi32)
 target_compile_definitions(sinefold_core PUBLIC
     UNICODE
     _UNICODE
@@ -81,7 +83,6 @@ target_compile_definitions(sinefold_core PUBLIC
 
 add_library(SineFoldMonitorAsio SHARED
     Source/asio/ComEntry.cpp
-    Source/asio/Registration.cpp
     Source/asio/SineFoldMonitorAsio.def)
 target_link_libraries(SineFoldMonitorAsio PRIVATE sinefold_core advapi32)
 set_target_properties(SineFoldMonitorAsio PROPERTIES
