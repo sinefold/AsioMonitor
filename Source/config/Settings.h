@@ -27,6 +27,10 @@ struct Settings
     std::string activeProfile = "monitors";
     int fadeMs = 20;
     double outputTrimDb = 0.0;
+    bool trayEnabled = true;
+    bool hotkeyEnabled = false;
+    int hotkeyKeyCode = 0;
+    int hotkeyModifiers = 0;
     ProfileSettings monitors;
     ProfileSettings headphones;
 

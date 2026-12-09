@@ -4,10 +4,15 @@
 
 #include "asio/ShimDriver.h"
 #include "chain/VstChain.h"
+#include "config/ChainModel.h"
 #include "platform/DebugLog.h"
+#include "platform/HotKey.h"
+#include "ui/TrayIcon.h"
 
 #include <algorithm>
+#include <functional>
 #include <memory>
+#include <utility>
 #include <vector>
 
 namespace sinefold
@@ -34,6 +39,52 @@ public:
     }
 };
 
+class ReorderableListBox final : public juce::ListBox
+{
+public:
+    ReorderableListBox (const juce::String& name, juce::ListBoxModel* model)
+        : juce::ListBox (name, model)
+    {
+    }
+
+    std::function<void (int, int)> onReorder;
+
+    void mouseDown (const juce::MouseEvent& event) override
+    {
+        dragRow_ = getRowContainingPosition (event.x, event.y);
+        juce::ListBox::mouseDown (event);
+    }
+
+    void mouseDrag (const juce::MouseEvent& event) override
+    {
+        if (dragRow_ < 0)
+            return;
+
+        if (! dragging_ && event.getDistanceFromDragStart() < 4)
+            return;
+
+        dragging_ = true;
+        const auto target = getRowContainingPosition (event.x, event.y);
+
+        if (target >= 0 && target != dragRow_ && onReorder != nullptr)
+        {
+            onReorder (dragRow_, target);
+            dragRow_ = target;
+        }
+    }
+
+    void mouseUp (const juce::MouseEvent& event) override
+    {
+        dragRow_ = -1;
+        dragging_ = false;
+        juce::ListBox::mouseUp (event);
+    }
+
+private:
+    int dragRow_ = -1;
+    bool dragging_ = false;
+};
+
 } // namespace
 
 class ControlPanel::Content final : public juce::Component,
@@ -41,11 +92,12 @@ class ControlPanel::Content final : public juce::Component,
                                     private juce::ListBoxModel
 {
 public:
-    explicit Content (ShimDriver& driver)
+    Content (ShimDriver& driver, std::function<void()> openPanel)
         : driver_ (driver)
+        , openPanel_ (std::move (openPanel))
         , slots_ ("chain", this)
     {
-        setSize (680, 560);
+        setSize (680, 620);
 
         title_.setText ("SineFold Monitor", juce::dontSendNotification);
         title_.setFont (juce::Font (20.0f, juce::Font::bold));
@@ -102,11 +154,30 @@ public:
         trimLabel_.setText ("Trim", juce::dontSendNotification);
         addAndMakeVisible (trimLabel_);
 
+        trayToggle_.setToggleState (driver_.settings().trayEnabled, juce::dontSendNotification);
+        trayToggle_.onClick = [this] { updateTrayFromToggle(); };
+        addAndMakeVisible (trayToggle_);
+
+        hotkeyToggle_.setToggleState (driver_.settings().hotkeyEnabled, juce::dontSendNotification);
+        hotkeyToggle_.onClick = [this] { updateHotKeyFromToggle(); };
+        addAndMakeVisible (hotkeyToggle_);
+
+        hotkeyButton_.setTooltip ("Click, then press the new global shortcut.");
+        hotkeyButton_.onClick = [this] { startHotKeyCapture(); };
+        addAndMakeVisible (hotkeyButton_);
+
         chainTitle_.setText ("Active profile chain", juce::dontSendNotification);
         addAndMakeVisible (chainTitle_);
 
         slots_.setRowHeight (24);
+        slots_.onReorder = [this] (int from, int to) { reorderSlot (from, to); };
         addAndMakeVisible (slots_);
+
+        chainHint_.setText ("Drag rows to reorder. Order and bypass apply after reconnecting the device.",
+                            juce::dontSendNotification);
+        chainHint_.setColour (juce::Label::textColourId, juce::Colours::grey);
+        chainHint_.setFont (juce::Font (12.0f));
+        addAndMakeVisible (chainHint_);
 
         addVst_.setButtonText ("Add VST3...");
         addVst_.onClick = [this] { addPlugin(); };
@@ -124,17 +195,36 @@ public:
         saveState_.onClick = [this] { savePluginStates(); };
         addAndMakeVisible (saveState_);
 
+        bypass_.setButtonText ("Bypass");
+        bypass_.onClick = [this] { applyBypass(); };
+        addAndMakeVisible (bypass_);
+
         error_.setColour (juce::Label::textColourId, juce::Colours::salmon);
         error_.setJustificationType (juce::Justification::topLeft);
         addAndMakeVisible (error_);
 
         startTimer (500);
+        setWantsKeyboardFocus (true);
         refreshStatus();
+
+        hotkey_ = std::make_unique<GlobalHotKey>();
+        hotkey_->setCallback ([this] { toggleProfile(); });
+        restoreHotKey();
+        syncTray();
+        updateHotKeyButton();
+
         debugLog ("ControlPanel::Content constructed");
     }
 
     ~Content() override
     {
+        if (hotkey_ != nullptr)
+        {
+            hotkey_->setCallback ({});
+            hotkey_->unregister();
+        }
+
+        tray_.reset();
         debugLog ("ControlPanel::Content destructed");
     }
 
@@ -172,8 +262,17 @@ public:
         trim_.setBounds (sliderRow.removeFromLeft (120));
 
         area.removeFromTop (8);
+        auto utilityRow = area.removeFromTop (30);
+        trayToggle_.setBounds (utilityRow.removeFromLeft (100));
+        utilityRow.removeFromLeft (8);
+        hotkeyToggle_.setBounds (utilityRow.removeFromLeft (135));
+        utilityRow.removeFromLeft (8);
+        hotkeyButton_.setBounds (utilityRow.removeFromLeft (180));
+
+        area.removeFromTop (8);
         chainTitle_.setBounds (area.removeFromTop (24));
-        slots_.setBounds (area.removeFromTop (220));
+        slots_.setBounds (area.removeFromTop (200));
+        chainHint_.setBounds (area.removeFromTop (20));
 
         auto buttonRow = area.removeFromTop (30);
         addVst_.setBounds (buttonRow.removeFromLeft (110));
@@ -183,6 +282,8 @@ public:
         openEditor_.setBounds (buttonRow.removeFromLeft (110));
         buttonRow.removeFromLeft (8);
         saveState_.setBounds (buttonRow.removeFromLeft (130));
+        buttonRow.removeFromLeft (8);
+        bypass_.setBounds (buttonRow.removeFromLeft (80));
 
         area.removeFromTop (8);
         error_.setBounds (area);
@@ -199,6 +300,221 @@ private:
     int currentProfileIndex() const
     {
         return driver_.settings().activeProfile == "headphones" ? 1 : 0;
+    }
+
+    void reorderSlot (int from, int to)
+    {
+        auto& profile = currentProfile();
+
+        if (! moveSlot (profile, from, to))
+            return;
+
+        std::string error;
+
+        if (! driver_.saveSettings (error))
+        {
+            showError (error);
+            return;
+        }
+
+        slots_.selectRow (to);
+        refreshStatus();
+    }
+
+    void applyBypass()
+    {
+        const auto row = slots_.getSelectedRow();
+        auto& profile = currentProfile();
+
+        if (! setSlotBypassed (profile, row, bypass_.getToggleState()))
+            return;
+
+        std::string error;
+
+        if (! driver_.saveSettings (error))
+        {
+            showError (error);
+            return;
+        }
+
+        refreshStatus();
+    }
+
+    void refreshBypassToggle()
+    {
+        const auto row = slots_.getSelectedRow();
+        auto& profile = currentProfile();
+        const auto valid = row >= 0 && row < static_cast<int> (profile.slots.size());
+
+        bypass_.setEnabled (valid);
+        bypass_.setToggleState (valid && profile.slots[static_cast<std::size_t> (row)].bypassed,
+                                juce::dontSendNotification);
+    }
+
+    void toggleProfile()
+    {
+        driver_.setActiveProfile (currentProfileIndex() == 0 ? 1 : 0);
+        refreshStatus();
+    }
+
+    void syncTray()
+    {
+        if (! driver_.settings().trayEnabled)
+        {
+            tray_.reset();
+            return;
+        }
+
+        if (tray_ == nullptr)
+            tray_ = std::make_unique<TrayIcon> (driver_, openPanel_);
+        else
+            tray_->refresh();
+    }
+
+    void updateTrayFromToggle()
+    {
+        driver_.settings().trayEnabled = trayToggle_.getToggleState();
+        std::string error;
+
+        if (! driver_.saveSettings (error))
+        {
+            showError (error);
+            return;
+        }
+
+        syncTray();
+    }
+
+    void updateHotKeyFromToggle()
+    {
+        if (! hotkeyToggle_.getToggleState())
+        {
+            hotkey_->unregister();
+            driver_.settings().hotkeyEnabled = false;
+            std::string error;
+            driver_.saveSettings (error);
+            updateHotKeyButton();
+            return;
+        }
+
+        const HotKeySpec spec { driver_.settings().hotkeyKeyCode,
+                                driver_.settings().hotkeyModifiers };
+
+        if (! spec.isUsable())
+        {
+            startHotKeyCapture();
+            return;
+        }
+
+        applyHotKey (spec);
+    }
+
+    void applyHotKey (const HotKeySpec& spec)
+    {
+        std::string error;
+
+        if (! hotkey_->registerHotKey (spec, error))
+        {
+            capturingHotKey_ = false;
+            hotkeyToggle_.setToggleState (false, juce::dontSendNotification);
+            driver_.settings().hotkeyEnabled = false;
+            std::string saveError;
+            driver_.saveSettings (saveError);
+            showError (error);
+            updateHotKeyButton();
+            return;
+        }
+
+        driver_.settings().hotkeyKeyCode = spec.keyCode;
+        driver_.settings().hotkeyModifiers = spec.modifiers;
+        driver_.settings().hotkeyEnabled = true;
+
+        std::string saveError;
+
+        if (! driver_.saveSettings (saveError))
+            showError (saveError);
+
+        capturingHotKey_ = false;
+        hotkeyToggle_.setToggleState (true, juce::dontSendNotification);
+        updateHotKeyButton();
+    }
+
+    void restoreHotKey()
+    {
+        if (! driver_.settings().hotkeyEnabled)
+            return;
+
+        const HotKeySpec spec { driver_.settings().hotkeyKeyCode,
+                                driver_.settings().hotkeyModifiers };
+        std::string error;
+
+        if (! spec.isUsable() || ! hotkey_->registerHotKey (spec, error))
+        {
+            driver_.settings().hotkeyEnabled = false;
+            hotkeyToggle_.setToggleState (false, juce::dontSendNotification);
+            std::string saveError;
+            driver_.saveSettings (saveError);
+
+            if (! error.empty())
+                error_.setText (juce::String (error), juce::dontSendNotification);
+        }
+    }
+
+    void updateHotKeyButton()
+    {
+        if (capturingHotKey_)
+            return;
+
+        const HotKeySpec spec { driver_.settings().hotkeyKeyCode,
+                                driver_.settings().hotkeyModifiers };
+
+        hotkeyButton_.setButtonText (spec.isUsable() ? juce::String (spec.description())
+                                                     : juce::String ("Set shortcut..."));
+    }
+
+    void startHotKeyCapture()
+    {
+        capturingHotKey_ = true;
+        hotkeyButton_.setButtonText ("Press shortcut...");
+        grabKeyboardFocus();
+    }
+
+    bool keyPressed (const juce::KeyPress& key) override
+    {
+        if (! capturingHotKey_)
+            return false;
+
+        if (key.getKeyCode() == juce::KeyPress::escapeKey)
+        {
+            capturingHotKey_ = false;
+            hotkeyToggle_.setToggleState (driver_.settings().hotkeyEnabled,
+                                          juce::dontSendNotification);
+            updateHotKeyButton();
+            return true;
+        }
+
+        const auto spec = HotKeySpec::fromKeyPress (key);
+
+        if (! spec.isUsable())
+        {
+            hotkeyButton_.setButtonText ("Use Ctrl or Alt + key");
+            return true;
+        }
+
+        applyHotKey (spec);
+        return true;
+    }
+
+    void selectedRowsChanged (int) override
+    {
+        refreshBypassToggle();
+    }
+
+    void showError (const std::string& error)
+    {
+        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon,
+                                                "SineFold Monitor",
+                                                juce::String (error));
     }
 
     void refreshStatus()
@@ -226,6 +542,14 @@ private:
 
         if (! trim_.isMouseButtonDown())
             trim_.setValue (driver_.settings().outputTrimDb, juce::dontSendNotification);
+
+        trayToggle_.setToggleState (driver_.settings().trayEnabled, juce::dontSendNotification);
+        hotkeyToggle_.setToggleState (driver_.settings().hotkeyEnabled, juce::dontSendNotification);
+        refreshBypassToggle();
+        updateHotKeyButton();
+
+        if (tray_ != nullptr)
+            tray_->refresh();
 
         slots_.updateContent();
         slots_.repaint();
@@ -410,7 +734,8 @@ private:
             graphics.fillAll (juce::Colours::steelblue.withAlpha (0.4f));
 
         const auto& slot = profile.slots[static_cast<std::size_t> (row)];
-        juce::String text (slot.path);
+        juce::String text;
+        text << (row + 1) << ".  " << slot.path;
         text << (slot.bypassed ? "  [bypassed]" : "");
 
         graphics.setColour (juce::Colours::lightgrey);
@@ -423,6 +748,10 @@ private:
     }
 
     ShimDriver& driver_;
+    std::function<void()> openPanel_;
+    std::unique_ptr<TrayIcon> tray_;
+    std::unique_ptr<GlobalHotKey> hotkey_;
+    bool capturingHotKey_ = false;
     juce::Label title_;
     juce::Label status_;
     juce::ComboBox device_;
@@ -434,12 +763,17 @@ private:
     juce::Label fadeLabel_;
     juce::Slider trim_;
     juce::Label trimLabel_;
+    juce::ToggleButton trayToggle_ { "Tray icon" };
+    juce::ToggleButton hotkeyToggle_ { "Global hotkey" };
+    juce::TextButton hotkeyButton_;
     juce::Label chainTitle_;
-    juce::ListBox slots_;
+    ReorderableListBox slots_;
+    juce::Label chainHint_;
     juce::TextButton addVst_;
     juce::TextButton removeVst_;
     juce::TextButton openEditor_;
     juce::TextButton saveState_;
+    juce::ToggleButton bypass_ { "Bypass" };
     juce::Label error_;
     std::unique_ptr<juce::FileChooser> fileChooser_;
     std::vector<std::unique_ptr<EditorWindow>> editorWindows_;
@@ -451,10 +785,10 @@ ControlPanel::ControlPanel (ShimDriver& driver)
 {
     debugLog ("ControlPanel::ControlPanel enter");
     setUsingNativeTitleBar (true);
-    content_ = std::make_unique<Content> (driver);
+    content_ = std::make_unique<Content> (driver, [this] { show(); });
     setContentOwned (content_.release(), true);
     setResizable (true, false);
-    centreWithSize (680, 560);
+    centreWithSize (680, 620);
     debugLog ("ControlPanel::ControlPanel exit");
 }
 

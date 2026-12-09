@@ -53,9 +53,12 @@ add_library(sinefold_core STATIC
     Source/asio/ShimDriver.cpp
     Source/chain/ProfileChain.cpp
     Source/chain/VstChain.cpp
+    Source/config/ChainModel.cpp
     Source/config/Settings.cpp
     Source/platform/DebugLog.cpp
-    Source/ui/ControlPanel.cpp)
+    Source/platform/HotKey.cpp
+    Source/ui/ControlPanel.cpp
+    Source/ui/TrayIcon.cpp)
 target_include_directories(sinefold_core PUBLIC Source)
 target_link_libraries(sinefold_core PUBLIC
     sinefold_asio_host
@@ -88,6 +91,7 @@ set_target_properties(SineFoldMonitorAsio PROPERTIES
 if (SINEFOLD_BUILD_TESTS)
     add_executable(sinefold_tests
         tests/FakeAsioDriver.cpp
+        tests/FeatureTests.cpp
         tests/ProfileChainTests.cpp
         tests/ShimDriverTests.cpp
         tests/VstChainTests.cpp

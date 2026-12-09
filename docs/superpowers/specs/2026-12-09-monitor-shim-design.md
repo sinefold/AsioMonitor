@@ -1,7 +1,7 @@
 # SineFold Monitor - Design
 
 **Date:** 2026-12-09
-**Status:** Implemented through Phase 3 (basic panel); Phase 4 hardening pending
+**Status:** Implemented through Phase 3 (full panel, tray and hotkey); Phase 4 hardening pending
 **Project:** `H:\Projects\SineFoldMonitor`
 
 ## Current status
@@ -10,10 +10,11 @@
   install scripts, degraded startup.
 - Phase 2 complete: VST3 chain, monitors/headphones profiles, pinned latency,
   fail-open, sample-rate dry gate.
-- Phase 3 basic: in-process control panel on the host's control-panel thread,
+- Phase 3 complete: in-process control panel on the host's control-panel thread,
   device/profile/chain/status controls, plugin editors, save chain state,
-  output trim.
-- Headless suite: 21 cases, 143 checks, 0 failures.
+  output trim, drag reorder, per-slot bypass, tray switching and a configurable
+  global hotkey.
+- Headless suite: 29 cases, 180 checks, 0 failures.
 - Hardware smoke test against MOTU M Series: 6 in / 2 out, 48 kHz, 256-frame
   buffer, 100+ callbacks, reported latency 305 in / 342 out samples with a
   test chain loaded.

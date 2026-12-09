@@ -1,6 +1,7 @@
 #include "config/Settings.h"
 
 #include <juce_core/juce_core.h>
+#include <juce_gui_basics/juce_gui_basics.h>
 
 #include <algorithm>
 
@@ -107,6 +108,14 @@ Settings Settings::loadFromFile (const juce::File& file, std::string& error)
     settings.activeProfile = parsed.getProperty ("activeProfile", "monitors").toString().toStdString();
     settings.fadeMs = std::clamp (static_cast<int> (parsed.getProperty ("fadeMs", 20)), 0, 1000);
     settings.outputTrimDb = static_cast<double> (parsed.getProperty ("outputTrimDb", 0.0));
+    settings.trayEnabled = static_cast<bool> (parsed.getProperty ("trayEnabled", true));
+    settings.hotkeyEnabled = static_cast<bool> (parsed.getProperty ("hotkeyEnabled", false));
+    settings.hotkeyKeyCode = std::max (0, static_cast<int> (parsed.getProperty ("hotkeyKeyCode", 0)));
+    settings.hotkeyModifiers = static_cast<int> (parsed.getProperty ("hotkeyModifiers", 0))
+                               & (juce::ModifierKeys::shiftModifier
+                                  | juce::ModifierKeys::ctrlModifier
+                                  | juce::ModifierKeys::altModifier
+                                  | juce::ModifierKeys::commandModifier);
 
     const auto profiles = parsed.getProperty ("profiles", juce::var());
 
@@ -145,6 +154,10 @@ bool Settings::saveToFile (const juce::File& file, std::string& error) const
     object->setProperty ("activeProfile", juce::String (activeProfile));
     object->setProperty ("fadeMs", fadeMs);
     object->setProperty ("outputTrimDb", outputTrimDb);
+    object->setProperty ("trayEnabled", trayEnabled);
+    object->setProperty ("hotkeyEnabled", hotkeyEnabled);
+    object->setProperty ("hotkeyKeyCode", hotkeyKeyCode);
+    object->setProperty ("hotkeyModifiers", hotkeyModifiers);
     object->setProperty ("profiles", juce::var (profiles.get()));
 
     if (! file.replaceWithText (juce::JSON::toString (juce::var (object.get()), false)))

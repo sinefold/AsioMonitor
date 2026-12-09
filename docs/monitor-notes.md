@@ -13,8 +13,14 @@
 - `Source/chain/VstChain.*` - VST3 hosting and in-place processing.
 - `Source/config/Settings.*` - JSON settings under
   `%APPDATA%\SineFold\Monitor`.
+- `Source/config/ChainModel.*` - slot reorder and bypass edits shared by the
+  panel and tests.
+- `Source/platform/HotKey.*` - shortcut description, Windows virtual-key
+  mapping and global hotkey registration.
 - `Source/ui/ControlPanel.*` - in-process control panel; opens on the host's
-  ASIO control-panel thread.
+  ASIO control-panel thread. Owns the tray icon and hotkey.
+- `Source/ui/TrayIcon.*` - taskbar icon with profile switching and "Open
+  control panel".
 - `tests/` - headless suite and `sinefold_hosttest` hardware smoke test.
 - `tools/install.ps1`, `tools/uninstall.ps1` - development install.
 
@@ -25,5 +31,9 @@
 - An inactive/empty chain is bit-exact.
 - No allocation, locks, file I/O or logging on the audio thread.
 - Reported latency is the pinned maximum of both profiles.
+- Chain order and bypass are persisted but applied only when the device is
+  recreated, so pinned latency cannot change under a running stream.
+- The tray icon and hotkey live in the host process; a hotkey is owned by the
+  first host that registers it.
 - Sample-rate change under a running stream gates the chain dry until the
   next `createBuffers`.

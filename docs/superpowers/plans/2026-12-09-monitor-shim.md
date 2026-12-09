@@ -132,7 +132,7 @@
 **Files:**
 - Test: `tests/ShimDriverTests.cpp`
 
-- [x] Run `ctest --preset win-x64`. Expected: all cases pass (currently `21 cases, 143 checks`).
+- [x] Run `ctest --preset win-x64`. Expected: all cases pass (currently `29 cases, 180 checks`).
 - [x] Confirm release output: `build/win-x64/Release/SineFoldMonitorAsio.dll`.
 
 ### Task 8: Install and host matrix (manual)
@@ -274,17 +274,18 @@
 - [x] Status: real driver, channels, buffer, rate, latency, error text.
 - [x] Save settings on change; tell the user to restart the host after changing the real driver.
 - [x] Add output trim and a **Save chain state** button for plugin state.
-- [ ] Add bypass toggles and drag-reorder.
+- [x] Add bypass toggles and drag-reorder.
 
 ### Task 15: Hotkey and tray switching
 
 **Files:**
-- Modify: `Source/ui/UiThread.cpp`, `Source/ui/ControlPanel.cpp`
+- Create: `Source/ui/TrayIcon.*`, `Source/platform/HotKey.*`
+- Modify: `Source/ui/ControlPanel.cpp`, `Source/config/Settings.cpp`
 - Test: manual
 
-- [ ] Register a global hotkey on the UI thread; toggle monitors/headphones.
-- [ ] Add a tray icon with the same toggle and "Open panel".
-- [ ] Persist the chosen hotkey.
+- [x] Register a global hotkey; toggle monitors/headphones.
+- [x] Add a tray icon with the same toggle and "Open control panel".
+- [x] Persist the chosen hotkey and tray preference.
 
 ---
 
