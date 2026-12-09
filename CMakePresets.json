@@ -1,0 +1,45 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "win-x64",
+            "displayName": "Windows x64 (VS 2026)",
+            "generator": "Visual Studio 18 2026",
+            "architecture": "x64",
+            "binaryDir": "${sourceDir}/build/win-x64"
+        },
+        {
+            "name": "win-x64-debug",
+            "displayName": "Windows x64 Debug (VS 2026)",
+            "generator": "Visual Studio 18 2026",
+            "architecture": "x64",
+            "binaryDir": "${sourceDir}/build/win-x64-debug"
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "win-x64",
+            "configurePreset": "win-x64",
+            "configuration": "Release"
+        },
+        {
+            "name": "win-x64-debug",
+            "configurePreset": "win-x64-debug",
+            "configuration": "Debug"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "win-x64",
+            "configurePreset": "win-x64",
+            "configuration": "Release",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "win-x64-debug",
+            "configurePreset": "win-x64-debug",
+            "configuration": "Debug",
+            "output": { "outputOnFailure": true }
+        }
+    ]
+}

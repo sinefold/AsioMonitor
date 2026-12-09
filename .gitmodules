@@ -1,0 +1,6 @@
+[submodule "libs/asiosdk"]
+	path = libs/asiosdk
+	url = https://github.com/audiosdk/asio.git
+[submodule "libs/JUCE"]
+	path = libs/JUCE
+	url = https://github.com/juce-framework/JUCE.git

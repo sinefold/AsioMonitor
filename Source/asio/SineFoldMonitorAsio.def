@@ -1,0 +1,6 @@
+LIBRARY SineFoldMonitorAsio
+EXPORTS
+    DllGetClassObject
+    DllCanUnloadNow
+    DllRegisterServer
+    DllUnregisterServer
