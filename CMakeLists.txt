@@ -59,6 +59,7 @@ add_library(sinefold_core STATIC
     Source/platform/DebugLog.cpp
     Source/platform/HotKey.cpp
     Source/ui/ControlPanel.cpp
+    Source/ui/PluginBrowser.cpp
     Source/ui/TrayIcon.cpp)
 target_include_directories(sinefold_core PUBLIC Source)
 target_link_libraries(sinefold_core PUBLIC

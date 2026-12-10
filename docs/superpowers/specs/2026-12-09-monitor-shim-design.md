@@ -162,7 +162,7 @@ Slot { pluginPath, pluginState, bypassed, wetDry }
 
 The chain prepares all slots with the current sample rate and maximum buffer size from the real driver. Processing is in place, stereo, with the plugin's reported latency queried after preparation.
 
-Plugin scanning happens on a worker owned by the dedicated UI thread (JUCE's out-of-process scanner), never in the driver's `init` and never on the audio thread. The driver loads only known-good cached paths. A failed load marks the slot unavailable and passes audio through it. A separate control-panel executable is not required for v1; settings and the panel live in-process on the driver's UI thread.
+Plugin scanning is incremental on the panel's message thread: a cached `KnownPluginList` in `%APPDATA%\SineFold\Monitor\known-plugins.xml` is shown immediately, and a `juce::PluginDirectoryScanner` re-checks the VST3 default locations in small timer slices (a "Rescan" forces a full reload). Querying a plugin loads it in-process, so a misbehaving plugin can take the host down; files that crash during a scan are blacklisted through `dead-mans-pedal.txt`. The driver itself never scans: it loads only the paths stored in settings. A failed load marks the slot unavailable and passes audio through it. A separate control-panel executable is not required for v1; settings and the panel live in-process on the driver's UI thread.
 
 ### Settings
 
@@ -197,7 +197,7 @@ Settings are written atomically (temporary file + replace). Invalid or missing s
 Opened from the host's ASIO control-panel button, on the driver-owned UI thread. It also opens in degraded mode so the user can see why the real driver is missing.
 
 - **Device:** choose the real ASIO driver, show its sample rate/buffer/latency, open the real driver's control panel.
-- **Chain:** add/remove/reorder VST3 slots, open plugin editors, bypass slots, show load errors. A chain-wide A/B bypass keeps the pinned delay.
+- **Chain:** add slots from a browser that lists the installed VST3s, remove/reorder slots, open plugin editors, bypass slots, show load errors. A chain-wide A/B bypass keeps the pinned delay.
 - **Profiles:** edit monitors and headphones chains, switch active profile, set fade time, output trim, show latency and clip state.
 - **Status:** chain loaded/bypassed/failed, real driver connected, last error.
 

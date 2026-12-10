@@ -7,6 +7,7 @@
 #include "config/ChainModel.h"
 #include "platform/DebugLog.h"
 #include "platform/HotKey.h"
+#include "ui/PluginBrowser.h"
 
 #include <algorithm>
 #include <functional>
@@ -180,8 +181,8 @@ public:
         chainHint_.setFont (juce::Font (12.0f));
         addAndMakeVisible (chainHint_);
 
-        addVst_.setButtonText ("Add VST3...");
-        addVst_.onClick = [this] { addPlugin(); };
+        addVst_.setButtonText ("Select VST3...");
+        addVst_.onClick = [this] { showPluginBrowser(); };
         addAndMakeVisible (addVst_);
 
         removeVst_.setButtonText ("Remove");
@@ -266,7 +267,7 @@ public:
         chainHint_.setBounds (area.removeFromTop (20));
 
         auto buttonRow = area.removeFromTop (30);
-        addVst_.setBounds (buttonRow.removeFromLeft (110));
+        addVst_.setBounds (buttonRow.removeFromLeft (120));
         buttonRow.removeFromLeft (8);
         removeVst_.setBounds (buttonRow.removeFromLeft (90));
         buttonRow.removeFromLeft (8);
@@ -505,41 +506,37 @@ private:
                                                     "The real driver is not connected.");
     }
 
-    void addPlugin()
+    void showPluginBrowser()
     {
-        fileChooser_ = std::make_unique<juce::FileChooser> ("Add VST3",
-                                                            juce::File(),
-                                                            "*.vst3");
-        fileChooser_->launchAsync (juce::FileBrowserComponent::openMode
-                                       | juce::FileBrowserComponent::canSelectFiles,
-                                   [this] (const juce::FileChooser& chooser)
-                                   {
-                                       const auto file = chooser.getResult();
+        if (pluginBrowser_ == nullptr)
+            pluginBrowser_ = std::make_unique<PluginBrowser> (
+                [this] (const juce::PluginDescription& description) { addPlugin (description); });
 
-                                       if (! file.exists())
-                                           return;
+        pluginBrowser_->setVisible (true);
+        pluginBrowser_->toFront (true);
+    }
 
-                                       auto& profile = currentProfile();
-                                       profile.slots.push_back ({ file.getFullPathName().toStdString(),
-                                                                  "", false, 1.0f });
+    void addPlugin (const juce::PluginDescription& description)
+    {
+        auto& profile = currentProfile();
+        profile.slots.push_back ({ description.fileOrIdentifier.toStdString(), "", false, 1.0f });
 
-                                       std::string error;
+        std::string error;
 
-                                       if (! driver_.saveSettings (error))
-                                       {
-                                           juce::AlertWindow::showMessageBoxAsync (
-                                               juce::MessageBoxIconType::WarningIcon,
-                                               "SineFold Monitor",
-                                               juce::String (error));
-                                           return;
-                                       }
+        if (! driver_.saveSettings (error))
+        {
+            showError (error);
+            return;
+        }
 
-                                       refreshStatus();
-                                       juce::AlertWindow::showMessageBoxAsync (
-                                           juce::MessageBoxIconType::InfoIcon,
-                                           "SineFold Monitor",
-                                           "Added. Reconnect the device or restart the host to load the chain.");
-                                   });
+        if (pluginBrowser_ != nullptr)
+            pluginBrowser_->setVisible (false);
+
+        refreshStatus();
+        juce::AlertWindow::showMessageBoxAsync (
+            juce::MessageBoxIconType::InfoIcon,
+            "SineFold Monitor",
+            "Added. Reconnect the device or restart the host to load the chain.");
     }
 
     void removePlugin()
@@ -698,7 +695,7 @@ private:
     juce::TextButton saveState_;
     juce::ToggleButton bypass_ { "Bypass" };
     juce::Label error_;
-    std::unique_ptr<juce::FileChooser> fileChooser_;
+    std::unique_ptr<PluginBrowser> pluginBrowser_;
     std::vector<std::unique_ptr<EditorWindow>> editorWindows_;
 };
 

@@ -20,6 +20,9 @@
   mapping and global hotkey registration.
 - `Source/ui/ControlPanel.*` - in-process control panel; opens on the host's
   ASIO control-panel thread. Owns the tray icon and hotkey.
+- `Source/ui/PluginBrowser.*` - "Select VST3..." window: incremental scan of the
+  VST3 default locations with search, cached in `known-plugins.xml` next to the
+  settings file. Querying a plugin loads it in the host process.
 - `Source/ui/TrayIcon.*` - taskbar icon with profile switching and "Open
   control panel".
 - `tests/` - headless suite and `sinefold_hosttest` hardware smoke test.
