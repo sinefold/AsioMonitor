@@ -12,7 +12,11 @@ VstChain::VstChain (std::vector<PluginSlotSettings> slots)
     slots_.reserve (slots.size());
 
     for (auto& slot : slots)
-        slots_.push_back ({ std::move (slot), nullptr, false, {} });
+    {
+        Slot entry;
+        entry.settings = std::move (slot);
+        slots_.push_back (std::move (entry));
+    }
 }
 
 VstChain::~VstChain() = default;
@@ -34,6 +38,9 @@ void VstChain::prepare (double sampleRate, int maxBlockSize)
             slot.plugin->prepareToPlay (sampleRate_, maxBlockSize_);
     }
 
+    for (auto& slot : slots_)
+        prepareSlotBuffers (slot, maxBlockSize_);
+
     refreshState();
 }
 
@@ -50,8 +57,36 @@ void VstChain::process (float* left, float* right, int numSamples) noexcept
     {
         for (auto& slot : slots_)
         {
-            if (slot.plugin != nullptr && ! slot.settings.bypassed)
-                slot.plugin->processBlock (buffer, midi);
+            if (slot.plugin != nullptr && ! slot.settings.bypassed && ! slot.failed)
+            {
+                // JUCE requires the processBlock buffer to have
+                // max(total inputs, total outputs) channels. A plug-in with a
+                // sidechain/aux input bus (for example ZL Equalizer) reports four
+                // inputs, and handing it a two-channel buffer makes it output
+                // silence. Feed the stereo signal on the main bus and leave the
+                // extra inputs silent.
+                if (slot.bufferChannels > 2)
+                {
+                    if (slot.scratch == nullptr
+                        || slot.scratch->getNumSamples() < numSamples)
+                        continue;
+
+                    juce::AudioBuffer<float> multi (slot.scratch->getArrayOfWritePointers(),
+                                                    slot.bufferChannels, numSamples);
+                    multi.clear();
+                    multi.copyFrom (0, 0, left, numSamples);
+                    multi.copyFrom (1, 0, right, numSamples);
+                    slot.plugin->processBlock (multi, midi);
+                    std::copy (multi.getReadPointer (0),
+                               multi.getReadPointer (0) + numSamples, left);
+                    std::copy (multi.getReadPointer (1),
+                               multi.getReadPointer (1) + numSamples, right);
+                }
+                else
+                {
+                    slot.plugin->processBlock (buffer, midi);
+                }
+            }
         }
     }
     catch (...)
@@ -139,6 +174,30 @@ void VstChain::loadPlugins (double sampleRate, int maxBlockSize)
         }
 
         slot.plugin->prepareToPlay (sampleRate, maxBlockSize);
+    }
+}
+
+void VstChain::prepareSlotBuffers (Slot& slot, int maxBlockSize)
+{
+    if (slot.plugin == nullptr)
+    {
+        slot.bufferChannels = 2;
+        slot.scratch.reset();
+        return;
+    }
+
+    slot.bufferChannels = std::max ({ 2, slot.plugin->getTotalNumInputChannels(),
+                                      slot.plugin->getTotalNumOutputChannels() });
+
+    if (slot.bufferChannels > 2)
+    {
+        slot.scratch = std::make_unique<juce::AudioBuffer<float>> (
+            slot.bufferChannels, std::max (1, maxBlockSize));
+        slot.scratch->clear();
+    }
+    else
+    {
+        slot.scratch.reset();
     }
 }
 

@@ -6,10 +6,12 @@
 #include "chain/VstChain.h"
 #include "config/ChainModel.h"
 #include "platform/DebugLog.h"
-#include "platform/HotKey.h"
+#include "ui/EqPanel.h"
 #include "ui/PluginBrowser.h"
+#include "ui/SineFoldLookAndFeel.h"
 
 #include <algorithm>
+#include <cmath>
 #include <functional>
 #include <memory>
 #include <utility>
@@ -25,7 +27,7 @@ class EditorWindow final : public juce::DocumentWindow
 public:
     EditorWindow (const juce::String& name, juce::AudioProcessorEditor* editor,
                   std::function<void()> onClosed)
-        : juce::DocumentWindow (name, juce::Colours::darkgrey, juce::DocumentWindow::allButtons)
+        : juce::DocumentWindow (name, palette::background, juce::DocumentWindow::allButtons)
         , onClosed_ (std::move (onClosed))
     {
         setUsingNativeTitleBar (true);
@@ -47,6 +49,202 @@ private:
     std::function<void()> onClosed_;
 };
 
+juce::File defaultTransferFolder()
+{
+    const auto documents = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory);
+    return documents.isDirectory() ? documents
+                                   : juce::File::getSpecialLocation (juce::File::userHomeDirectory);
+}
+
+void drawBrandMark (juce::Graphics& g, juce::Rectangle<int> area)
+{
+    auto mark = area.withSizeKeepingCentre (44, 44).toFloat();
+
+    g.setColour (palette::accent.withAlpha (0.10f));
+    g.fillRoundedRectangle (mark, 12.0f);
+    g.setColour (palette::accent.withAlpha (0.22f));
+    g.drawRoundedRectangle (mark.reduced (0.5f), 12.0f, 1.0f);
+
+    juce::Path wave;
+    const auto left = mark.getX() + 9.0f;
+    const auto right = mark.getRight() - 9.0f;
+    const auto centreY = mark.getCentreY();
+    constexpr int steps = 40;
+
+    for (int i = 0; i <= steps; ++i)
+    {
+        const auto t = (float) i / (float) steps;
+        const auto x = left + (right - left) * t;
+        const auto y = centreY - 7.5f * std::sin (t * juce::MathConstants<float>::twoPi);
+
+        if (i == 0)
+            wave.startNewSubPath (x, y);
+        else
+            wave.lineTo (x, y);
+    }
+
+    g.setColour (palette::accent);
+    g.strokePath (wave, juce::PathStrokeType (1.8f, juce::PathStrokeType::curved,
+                                              juce::PathStrokeType::rounded));
+}
+
+// Live connection facts, drawn as one compact strip instead of a block of// label text. Errors replace the detail line so they never get lost.
+class StatusBar final : public juce::Component
+{
+public:
+    void setStatus (const DriverStatus& status, bool chainOutOfSync)
+    {
+        status_ = status;
+        chainOutOfSync_ = chainOutOfSync;
+        repaint();
+    }
+
+    void paint (juce::Graphics& g) override
+    {
+        auto rounded = getLocalBounds().toFloat().reduced (0.5f);
+        g.setColour (palette::card);
+        g.fillRoundedRectangle (rounded, 10.0f);
+        g.setColour (palette::cardBorder);
+        g.drawRoundedRectangle (rounded, 10.0f, 1.0f);
+
+        auto area = getLocalBounds().reduced (14, 6);
+        auto topRow = area.removeFromTop (22);
+        auto bottomRow = area;
+
+        const auto connected = status_.initialized && status_.realDriverOpen;
+
+        struct Chip
+        {
+            juce::String text;
+            juce::Colour colour;
+        };
+
+        std::vector<Chip> chips;
+
+        if (status_.inputChannels > 0 || status_.outputChannels > 0)
+            chips.push_back ({ juce::String (status_.inputChannels) + " in / "
+                                   + juce::String (status_.outputChannels) + " out",
+                               palette::text });
+
+        if (status_.sampleRate > 0.0)
+        {
+            auto rate = status_.sampleRate >= 1000.0
+                            ? juce::String (status_.sampleRate / 1000.0, 1) + " kHz"
+                            : juce::String (status_.sampleRate, 0) + " Hz";
+            chips.push_back ({ std::move (rate), palette::text });
+        }
+
+        if (status_.bufferSize > 0)
+            chips.push_back ({ juce::String (status_.bufferSize) + " samples", palette::text });
+
+        if (status_.chainBypassed)
+            chips.push_back ({ "Chain bypassed", palette::warning });
+        else if (status_.chainActive)
+            chips.push_back ({ "Chain active", palette::success });
+        else
+            chips.push_back ({ "Dry", palette::muted });
+
+        if (chainOutOfSync_)
+            chips.push_back ({ "Reconnect to apply", palette::warning });
+
+        g.setFont (uiFont (10.5f, juce::Font::bold, 0.03f));
+
+        std::vector<juce::Rectangle<int>> chipRects (chips.size());
+        auto right = topRow.getRight();
+
+        for (int i = static_cast<int> (chips.size()); --i >= 0;)
+        {
+            const auto width = juce::GlyphArrangement::getStringWidthInt (
+                                   g.getCurrentFont(), chips[(std::size_t) i].text) + 16;
+            chipRects[(std::size_t) i] = juce::Rectangle<int> (right - width, topRow.getY(),
+                                                               width, topRow.getHeight())
+                                             .withSizeKeepingCentre (width, 20);
+            right -= width + 6;
+        }
+
+        for (std::size_t i = 0; i < chips.size(); ++i)
+        {
+            const auto rect = chipRects[i];
+
+            if (rect.getX() < topRow.getX())
+                continue;
+
+            g.setColour (chips[i].colour.withAlpha (0.13f));
+            g.fillRoundedRectangle (rect.toFloat(), 4.0f);
+            g.setColour (chips[i].colour);
+            g.drawText (chips[i].text, rect, juce::Justification::centred, false);
+        }
+
+        auto titleArea = topRow.withRight (right - 6);
+
+        const auto dotColour = ! status_.error.empty() ? palette::danger
+                             : connected ? palette::success
+                             : status_.initialized ? palette::warning
+                                                   : palette::muted;
+        auto dotCell = titleArea.removeFromLeft (16).toFloat();
+        auto dot = dotCell.withSizeKeepingCentre (14.0f, 14.0f);
+        g.setColour (dotColour.withAlpha (0.18f));
+        g.fillEllipse (dot);
+        g.setColour (dotColour);
+        g.fillEllipse (dot.reduced (4.0f));
+
+        const auto headline = ! status_.error.empty() ? juce::String ("Error")
+                            : connected ? juce::String ("Connected")
+                            : status_.initialized ? juce::String ("No real driver")
+                                                  : juce::String ("Not running");
+
+        g.setFont (uiFont (13.0f, juce::Font::bold));
+        g.setColour (! status_.error.empty() ? palette::danger : palette::text);
+        const auto headlineWidth = juce::GlyphArrangement::getStringWidthInt (
+            g.getCurrentFont(), headline);
+        g.drawText (headline, titleArea.removeFromLeft (headlineWidth + 2),
+                    juce::Justification::centredLeft, false);
+
+        if (status_.realDriverOpen && ! status_.realDriverName.empty())
+        {
+            titleArea.removeFromLeft (8);
+            g.setFont (uiFont (12.0f));
+            g.setColour (palette::muted);
+            g.drawFittedText (juce::String (status_.realDriverName), titleArea,
+                              juce::Justification::centredLeft, 1);
+        }
+
+        if (! status_.error.empty())
+        {
+            g.setColour (palette::danger);
+            g.setFont (uiFont (11.5f));
+            g.drawFittedText (juce::String (status_.error), bottomRow,
+                              juce::Justification::centredLeft, 2, 0.75f);
+            return;
+        }
+
+        juce::String detail;
+
+        if (status_.inputLatency > 0 || status_.outputLatency > 0)
+            detail << "Latency " << status_.inputLatency << " in / "
+                   << status_.outputLatency << " out samples";
+
+        if (chainOutOfSync_)
+        {
+            if (detail.isNotEmpty())
+                detail << "   |   ";
+
+            detail << "Reconnect the device or restart the host to apply chain changes";
+        }
+
+        if (detail.isEmpty())
+            detail << "Ready";
+
+        g.setColour (palette::muted);
+        g.setFont (uiFont (11.5f));
+        g.drawFittedText (detail, bottomRow, juce::Justification::centredLeft, 1);
+    }
+
+private:
+    DriverStatus status_;
+    bool chainOutOfSync_ = false;
+};
+
 } // namespace
 
 class ControlPanel::Content final : public juce::Component,
@@ -58,15 +256,7 @@ public:
         : driver_ (driver)
         , slots_ ("chain", this)
     {
-        setSize (680, 620);
-
-        title_.setText ("SineFold Monitor", juce::dontSendNotification);
-        title_.setFont (juce::Font (20.0f, juce::Font::bold));
-        addAndMakeVisible (title_);
-
-        status_.setJustificationType (juce::Justification::topLeft);
-        status_.setColour (juce::Label::textColourId, juce::Colours::lightgrey);
-        addAndMakeVisible (status_);
+        setSize (920, 930);
 
         juce::StringArray driverNames;
 
@@ -75,102 +265,163 @@ public:
 
         device_.addItemList (driverNames, 1);
         device_.setText (driver_.settings().realDriverName, juce::dontSendNotification);
+        device_.setTooltip ("The real ASIO driver that feeds the monitor chain.");
         addAndMakeVisible (device_);
 
-        applyDevice_.setButtonText ("Use driver");
+        applyDevice_.setButtonText ("Connect");
+        applyDevice_.setTooltip ("Save the selected driver; it connects on the next host start.");
+        applyDevice_.getProperties().set ("sinefoldAccent", true);
         applyDevice_.onClick = [this] { applyDevice(); };
         addAndMakeVisible (applyDevice_);
 
-        realPanel_.setButtonText ("Real driver panel");
+        realPanel_.setButtonText ("Driver panel");
+        realPanel_.setTooltip ("Open the real ASIO driver's own control panel.");
         realPanel_.onClick = [this] { openRealPanel(); };
         addAndMakeVisible (realPanel_);
 
-        monitors_.setButtonText ("Monitors");
-        monitors_.setRadioGroupId (1);
-        monitors_.onClick = [this] { driver_.setActiveProfile (0); refreshStatus(); };
-        addAndMakeVisible (monitors_);
+        chainSelector_.setTooltip ("Active monitoring chain.");
+        chainSelector_.setTextWhenNothingSelected ("No chains");
+        chainSelector_.onChange = [this] { chainSelectionChanged(); };
+        addAndMakeVisible (chainSelector_);
 
-        headphones_.setButtonText ("Headphones");
-        headphones_.setRadioGroupId (1);
-        headphones_.onClick = [this] { driver_.setActiveProfile (1); refreshStatus(); };
-        addAndMakeVisible (headphones_);
+        addChain_.setButtonText ("New chain");
+        addChain_.setTooltip ("Create a new monitoring chain.");
+        addChain_.onClick = [this] { addChain(); };
+        addAndMakeVisible (addChain_);
+
+        renameChain_.setButtonText ("Rename");
+        renameChain_.setTooltip ("Rename the active chain.");
+        renameChain_.onClick = [this] { renameActiveChain(); };
+        addAndMakeVisible (renameChain_);
+
+        removeChain_.setButtonText ("Remove");
+        removeChain_.setTooltip ("Delete the active chain.");
+        removeChain_.onClick = [this] { removeActiveChain(); };
+        addAndMakeVisible (removeChain_);
+
+        exportConfig_.setButtonText ("Export config");
+        exportConfig_.setTooltip ("Save the complete configuration to a JSON file.");
+        exportConfig_.onClick = [this] { exportConfiguration(); };
+        addAndMakeVisible (exportConfig_);
+
+        importConfig_.setButtonText ("Import config");
+        importConfig_.setTooltip ("Load a complete configuration from a JSON file.");
+        importConfig_.onClick = [this] { importConfiguration(); };
+        addAndMakeVisible (importConfig_);
+
+        exportChain_.setButtonText ("Export");
+        exportChain_.setTooltip ("Save the active chain to a JSON file.");
+        exportChain_.onClick = [this] { exportActiveChain(); };
+        addAndMakeVisible (exportChain_);
+
+        importChain_.setButtonText ("Import");
+        importChain_.setTooltip ("Add a chain from a JSON file.");
+        importChain_.onClick = [this] { importChain(); };
+        addAndMakeVisible (importChain_);
 
         fade_.setRange (0.0, 100.0, 1.0);
         fade_.setValue (driver_.settings().fadeMs, juce::dontSendNotification);
         fade_.setTextValueSuffix (" ms");
+        fade_.setTextBoxStyle (juce::Slider::TextBoxRight, false, 62, 22);
+        fade_.setTooltip ("Crossfade time when switching chains.");
         fade_.onValueChange = [this] { driver_.setFadeMs (static_cast<int> (fade_.getValue())); };
         addAndMakeVisible (fade_);
 
         fadeLabel_.setText ("Fade", juce::dontSendNotification);
+        fadeLabel_.setFont (uiFont (11.5f, juce::Font::bold));
+        fadeLabel_.setColour (juce::Label::textColourId, palette::muted);
         addAndMakeVisible (fadeLabel_);
 
         trim_.setRange (-24.0, 12.0, 0.1);
         trim_.setValue (driver_.settings().outputTrimDb, juce::dontSendNotification);
         trim_.setTextValueSuffix (" dB");
-        trim_.setTextBoxStyle (juce::Slider::TextBoxRight, false, 58, 20);
-        trim_.setTooltip ("Output trim");
+        trim_.setTextBoxStyle (juce::Slider::TextBoxRight, false, 62, 22);
+        trim_.setTooltip ("Output trim applied by the monitor chain.");
         trim_.onValueChange = [this] { driver_.setOutputTrimDb (trim_.getValue()); };
         addAndMakeVisible (trim_);
 
         trimLabel_.setText ("Trim", juce::dontSendNotification);
+        trimLabel_.setFont (uiFont (11.5f, juce::Font::bold));
+        trimLabel_.setColour (juce::Label::textColourId, palette::muted);
         addAndMakeVisible (trimLabel_);
 
         trayToggle_.setToggleState (driver_.settings().trayEnabled, juce::dontSendNotification);
+        trayToggle_.setTooltip ("Show a chain switcher in the notification area.");
         trayToggle_.onClick = [this] { updateTrayFromToggle(); };
         addAndMakeVisible (trayToggle_);
 
-        hotkeyToggle_.setToggleState (driver_.settings().hotkeyEnabled, juce::dontSendNotification);
-        hotkeyToggle_.onClick = [this] { updateHotKeyFromToggle(); };
-        addAndMakeVisible (hotkeyToggle_);
-
-        hotkeyButton_.setTooltip ("Click, then press the new global shortcut.");
-        hotkeyButton_.onClick = [this] { startHotKeyCapture(); };
-        addAndMakeVisible (hotkeyButton_);
-
+        chainBypass_.setTooltip ("Pass the dry signal through the pinned latency.");
         chainBypass_.onClick = [this] { driver_.setChainBypassed (chainBypass_.getToggleState()); refreshStatus(); };
         addAndMakeVisible (chainBypass_);
 
-        chainTitle_.setText ("Active profile chain", juce::dontSendNotification);
-        addAndMakeVisible (chainTitle_);
+        eqPanel_.onSettingsChanged = [this] { eqSettingsChanged(); };
+        eqPanel_.onImportProfile = [this] { importEqProfile(); };
+        eqPanel_.onExportProfile = [this] { exportEqProfile(); };
+        addAndMakeVisible (eqPanel_);
 
-        slots_.setRowHeight (24);
+        slots_.setRowHeight (36);
+        slots_.setColour (juce::ListBox::backgroundColourId, palette::background);
+        slots_.setColour (juce::ListBox::outlineColourId, palette::cardBorder);
+        slots_.setOutlineThickness (1);
         slots_.addMouseListener (this, true);
         addAndMakeVisible (slots_);
 
-        chainHint_.setText ("Drag rows to reorder. Order and bypass apply after reconnecting the device.",
+        emptyTitle_.setText ("No plug-ins in this chain", juce::dontSendNotification);
+        emptyTitle_.setFont (uiFont (13.0f, juce::Font::bold));
+        emptyTitle_.setColour (juce::Label::textColourId, palette::text);
+        emptyTitle_.setJustificationType (juce::Justification::centred);
+        emptyTitle_.setInterceptsMouseClicks (false, false);
+        addAndMakeVisible (emptyTitle_);
+
+        emptyHint_.setText ("Use Add plug-in to browse the installed VST3 effects.",
                             juce::dontSendNotification);
-        chainHint_.setColour (juce::Label::textColourId, juce::Colours::grey);
-        chainHint_.setFont (juce::Font (12.0f));
+        emptyHint_.setFont (uiFont (11.5f));
+        emptyHint_.setColour (juce::Label::textColourId, palette::muted);
+        emptyHint_.setJustificationType (juce::Justification::centred);
+        emptyHint_.setInterceptsMouseClicks (false, false);
+        addAndMakeVisible (emptyHint_);
+
+        chainHint_.setText ("Drag rows to reorder  |  Order and bypass apply after the device reconnects.",
+                            juce::dontSendNotification);
+        chainHint_.setColour (juce::Label::textColourId, palette::muted);
+        chainHint_.setFont (uiFont (11.0f));
         addAndMakeVisible (chainHint_);
 
-        addVst_.setButtonText ("Select VST3...");
+        addVst_.setButtonText ("Add plug-in");
+        addVst_.setTooltip ("Browse installed VST3 plug-ins and add one to the active chain.");
+        addVst_.getProperties().set ("sinefoldAccent", true);
         addVst_.onClick = [this] { showPluginBrowser(); };
         addAndMakeVisible (addVst_);
 
         removeVst_.setButtonText ("Remove");
+        removeVst_.setTooltip ("Remove the selected plug-in from the chain.");
         removeVst_.onClick = [this] { removePlugin(); };
         addAndMakeVisible (removeVst_);
 
         openEditor_.setButtonText ("Open editor");
+        openEditor_.setTooltip ("Open the selected plug-in's editor.");
         openEditor_.onClick = [this] { openEditor(); };
         addAndMakeVisible (openEditor_);
 
-        saveState_.setButtonText ("Save chain state");
+        saveState_.setButtonText ("Save state");
+        saveState_.setTooltip ("Store the live plug-in state in the settings.");
         saveState_.onClick = [this] { savePluginStates(); };
         addAndMakeVisible (saveState_);
 
         bypass_.setButtonText ("Bypass");
+        bypass_.setTooltip ("Bypass the selected plug-in slot.");
         bypass_.onClick = [this] { applyBypass(); };
         addAndMakeVisible (bypass_);
 
-        error_.setColour (juce::Label::textColourId, juce::Colours::salmon);
-        error_.setJustificationType (juce::Justification::topLeft);
-        addAndMakeVisible (error_);
+        addAndMakeVisible (statusBar_);
+
+        tooltipWindow_ = std::make_unique<juce::TooltipWindow> (this, 600);
+        tooltipWindow_->setLookAndFeel (&sineFoldLookAndFeel());
 
         startTimer (500);
-        setWantsKeyboardFocus (true);
+        refreshChainSelector();
+        refreshEqPanel();
         refreshStatus();
-        updateHotKeyButton();
 
         debugLog ("ControlPanel::Content constructed");
     }
@@ -182,90 +433,296 @@ public:
 
     void paint (juce::Graphics& graphics) override
     {
-        graphics.fillAll (juce::Colour (0xff202024));
+        graphics.fillAll (palette::background);
+
+        auto header = headerArea_;
+        drawBrandMark (graphics, header.removeFromLeft (44));
+        header.removeFromLeft (12);
+
+        auto textArea = header.reduced (0, 5);
+        auto titleRow = textArea.removeFromTop (26);
+
+        graphics.setFont (uiFont (21.0f, juce::Font::bold));
+        graphics.setColour (palette::text);
+        graphics.drawText ("SineFold Monitor", titleRow, juce::Justification::centredLeft, false);
+
+        graphics.setFont (uiFont (11.5f));
+        graphics.setColour (palette::muted);
+        graphics.drawText ("Virtual ASIO monitor chain", textArea,
+                           juce::Justification::centredLeft, false);
+
+        drawSectionCard (graphics, deviceCard_, "DEVICE");
+        drawSectionCard (graphics, monitoringCard_, "MONITORING");
+        drawSectionCard (graphics, chainCard_, "CHAIN BANK");
+        drawSectionCard (graphics, pluginCard_, "PLUG-INS");
+
+        if (! pluginCard_.isEmpty())
+        {
+            auto titleArea = pluginCard_.reduced (14, 0).removeFromTop (26);
+            titleArea = titleArea.removeFromRight (titleArea.getWidth() / 2);
+            graphics.setFont (uiFont (10.5f, juce::Font::bold, 0.10f));
+            graphics.setColour (palette::accent);
+            graphics.drawText (juce::String (chainName (driver_.settings(), activeChainIndex())),
+                               titleArea, juce::Justification::centredRight, true);
+        }
     }
 
     void resized() override
     {
-        auto area = getLocalBounds().reduced (12);
+        auto area = getLocalBounds().reduced (18);
 
-        title_.setBounds (area.removeFromTop (28));
-        status_.setBounds (area.removeFromTop (72));
+        headerArea_ = area.removeFromTop (52);
 
-        auto deviceRow = area.removeFromTop (30);
-        device_.setBounds (deviceRow.removeFromLeft (300));
-        deviceRow.removeFromLeft (8);
-        applyDevice_.setBounds (deviceRow.removeFromLeft (110));
-        deviceRow.removeFromLeft (8);
-        realPanel_.setBounds (deviceRow.removeFromLeft (150));
+        auto headerButtons = headerArea_.withTrimmedLeft (headerArea_.getWidth() - 224);
+        headerButtons = headerButtons.withSizeKeepingCentre (224, 28);
+        exportConfig_.setBounds (headerButtons.removeFromLeft (110));
+        headerButtons.removeFromLeft (8);
+        importConfig_.setBounds (headerButtons.removeFromLeft (106));
 
-        area.removeFromTop (8);
-        auto profileRow = area.removeFromTop (30);
-        monitors_.setBounds (profileRow.removeFromLeft (110));
-        profileRow.removeFromLeft (8);
-        headphones_.setBounds (profileRow.removeFromLeft (110));
+        area.removeFromTop (10);
 
-        area.removeFromTop (4);
-        auto sliderRow = area.removeFromTop (30);
-        fadeLabel_.setBounds (sliderRow.removeFromLeft (40));
-        fade_.setBounds (sliderRow.removeFromLeft (140));
-        sliderRow.removeFromLeft (18);
-        trimLabel_.setBounds (sliderRow.removeFromLeft (40));
-        trim_.setBounds (sliderRow.removeFromLeft (120));
+        statusCard_ = area.removeFromBottom (62);
+        area.removeFromBottom (10);
+        statusBar_.setBounds (statusCard_);
 
-        area.removeFromTop (8);
-        auto utilityRow = area.removeFromTop (30);
-        trayToggle_.setBounds (utilityRow.removeFromLeft (100));
-        utilityRow.removeFromLeft (8);
-        hotkeyToggle_.setBounds (utilityRow.removeFromLeft (135));
-        utilityRow.removeFromLeft (8);
-        hotkeyButton_.setBounds (utilityRow.removeFromLeft (180));
-        utilityRow.removeFromLeft (8);
-        chainBypass_.setBounds (utilityRow.removeFromLeft (120));
+        auto topRow = area.removeFromTop (124);
+        constexpr int columnGap = 12;
+        const auto columnWidth = (topRow.getWidth() - columnGap) / 2;
+        deviceCard_ = topRow.removeFromLeft (columnWidth);
+        topRow.removeFromLeft (columnGap);
+        monitoringCard_ = topRow;
 
-        area.removeFromTop (8);
-        chainTitle_.setBounds (area.removeFromTop (24));
-        slots_.setBounds (area.removeFromTop (200));
-        chainHint_.setBounds (area.removeFromTop (20));
+        area.removeFromTop (12);
+        chainCard_ = area.removeFromTop (96);
+        area.removeFromTop (12);
+        eqCard_ = area.removeFromTop (240);
+        area.removeFromTop (12);
+        pluginCard_ = area;
 
-        auto buttonRow = area.removeFromTop (30);
-        addVst_.setBounds (buttonRow.removeFromLeft (120));
-        buttonRow.removeFromLeft (8);
-        removeVst_.setBounds (buttonRow.removeFromLeft (90));
-        buttonRow.removeFromLeft (8);
-        openEditor_.setBounds (buttonRow.removeFromLeft (110));
-        buttonRow.removeFromLeft (8);
-        saveState_.setBounds (buttonRow.removeFromLeft (130));
-        buttonRow.removeFromLeft (8);
-        bypass_.setBounds (buttonRow.removeFromLeft (80));
+        {
+            auto inner = deviceCard_.reduced (14);
+            inner.removeFromTop (26);
+            device_.setBounds (inner.removeFromTop (32));
+            inner.removeFromTop (6);
 
-        area.removeFromTop (8);
-        error_.setBounds (area);
+            auto buttonRow = inner.removeFromTop (30);
+            applyDevice_.setBounds (buttonRow.removeFromLeft (110));
+            buttonRow.removeFromLeft (8);
+            realPanel_.setBounds (buttonRow.removeFromLeft (130));
+        }
+
+        {
+            auto inner = monitoringCard_.reduced (14);
+            inner.removeFromTop (26);
+
+            auto toggles = inner.removeFromRight (126);
+            inner.removeFromRight (12);
+            chainBypass_.setBounds (toggles.removeFromTop (30));
+            toggles.removeFromTop (8);
+            trayToggle_.setBounds (toggles.removeFromTop (30));
+
+            auto fadeRow = inner.removeFromTop (30);
+            fadeLabel_.setBounds (fadeRow.removeFromLeft (34));
+            fade_.setBounds (fadeRow);
+            inner.removeFromTop (8);
+            auto trimRow = inner.removeFromTop (30);
+            trimLabel_.setBounds (trimRow.removeFromLeft (34));
+            trim_.setBounds (trimRow);
+        }
+
+        {
+            auto inner = chainCard_.reduced (14);
+            auto titleRow = inner.removeFromTop (22);
+            auto titleButtons = titleRow.removeFromRight (148);
+            exportChain_.setBounds (titleButtons.removeFromLeft (70).withSizeKeepingCentre (70, 22));
+            titleButtons.removeFromLeft (8);
+            importChain_.setBounds (titleButtons.removeFromLeft (70).withSizeKeepingCentre (70, 22));
+            inner.removeFromTop (6);
+
+            auto row = inner.removeFromTop (32);
+            constexpr int actionsWidth = 82 + 8 + 82 + 8 + 78;
+            auto actions = row.removeFromRight (actionsWidth);
+            row.removeFromRight (10);
+            chainSelector_.setBounds (row);
+            addChain_.setBounds (actions.removeFromLeft (82));
+            actions.removeFromLeft (8);
+            renameChain_.setBounds (actions.removeFromLeft (82));
+            actions.removeFromLeft (8);
+            removeChain_.setBounds (actions.removeFromLeft (78));
+        }
+
+        eqPanel_.setBounds (eqCard_);
+
+        {
+            auto inner = pluginCard_.reduced (14);
+            inner.removeFromTop (24);
+
+            auto toolbar = inner.removeFromTop (32);
+            bypass_.setBounds (toolbar.removeFromRight (104));
+            toolbar.removeFromRight (12);
+            addVst_.setBounds (toolbar.removeFromLeft (112));
+            toolbar.removeFromLeft (8);
+            removeVst_.setBounds (toolbar.removeFromLeft (84));
+            toolbar.removeFromLeft (8);
+            openEditor_.setBounds (toolbar.removeFromLeft (100));
+            toolbar.removeFromLeft (8);
+            saveState_.setBounds (toolbar.removeFromLeft (96));
+
+            inner.removeFromTop (8);
+            chainHint_.setBounds (inner.removeFromTop (18));
+            inner.removeFromTop (6);
+            slots_.setBounds (inner);
+
+            auto emptyArea = slots_.getBounds().reduced (24);
+            auto empty = emptyArea.withSizeKeepingCentre (
+                juce::jmin (emptyArea.getWidth(), 520), 42);
+            emptyTitle_.setBounds (empty.removeFromTop (22));
+            emptyHint_.setBounds (empty);
+        }
     }
 
 private:
-    ProfileSettings& currentProfile()
+    int chainCount() const
     {
-        return driver_.settings().activeProfile == "headphones"
-                   ? driver_.settings().headphones
-                   : driver_.settings().monitors;
+        return static_cast<int> (driver_.settings().chains.size());
     }
 
-    const ProfileSettings& currentProfile() const
+    int activeChainIndex() const
     {
-        return driver_.settings().activeProfile == "headphones"
-                   ? driver_.settings().headphones
-                   : driver_.settings().monitors;
+        if (chainCount() == 0)
+            return 0;
+
+        return std::clamp (driver_.settings().activeChain, 0, chainCount() - 1);
     }
 
-    int currentProfileIndex() const
+    ChainSettings& currentChain()
     {
-        return driver_.settings().activeProfile == "headphones" ? 1 : 0;
+        return driver_.settings().chains[static_cast<std::size_t> (activeChainIndex())];
+    }
+
+    const ChainSettings& currentChain() const
+    {
+        return driver_.settings().chains[static_cast<std::size_t> (activeChainIndex())];
+    }
+
+    void chainSelectionChanged()
+    {
+        const auto index = chainSelector_.getSelectedItemIndex();
+
+        if (index < 0 || index == activeChainIndex())
+            return;
+
+        driver_.setActiveChain (index);
+        refreshStatus();
+    }
+
+    void refreshChainSelector()
+    {
+        const auto& settings = driver_.settings();
+
+        chainSelector_.clear (juce::dontSendNotification);
+
+        for (int i = 0; i < static_cast<int> (settings.chains.size()); ++i)
+            chainSelector_.addItem (juce::String (chainName (settings, i)), i + 1);
+
+        chainSelector_.setSelectedItemIndex (activeChainIndex(), juce::dontSendNotification);
+        removeChain_.setEnabled (settings.chains.size() > 1);
+    }
+
+    // Loads the active chain's EQ into the card. The card does not edit
+    // anything until the user touches a control, so this is safe to call from
+    // the status timer.
+    void refreshEqPanel (double sampleRate = 0.0)
+    {
+        if (chainCount() == 0)
+            return;
+
+        if (sampleRate <= 0.0)
+        {
+            const auto status = driver_.status();
+            sampleRate = status.sampleRate > 0.0 ? status.sampleRate : 48000.0;
+        }
+
+        eqPanel_.setSettings (currentChain().eq, sampleRate);
+        eqChain_ = activeChainIndex();
+    }
+
+    void eqSettingsChanged()
+    {
+        if (chainCount() == 0)
+            return;
+
+        auto& chain = currentChain();
+        chain.eq = eqPanel_.settings();
+
+        // The EQ is parameter-only and zero latency, so unlike the VST slots it
+        // applies to the live chain immediately, even while the host streams.
+        driver_.syncEqSettings (activeChainIndex());
+
+        std::string error;
+
+        if (! driver_.saveSettings (error))
+            debugLog ("EQ settings save failed: %s", error.c_str());
+    }
+
+    void exportEqProfile()
+    {
+        if (chainCount() == 0)
+            return;
+
+        const auto eq = eqPanel_.settings();
+        const auto name = chainName (driver_.settings(), activeChainIndex());
+        const auto initial = defaultTransferFolder().getChildFile (
+            juce::File::createLegalFileName (juce::String (name) + " EQ") + ".json");
+
+        showSaveChooser ("Export EQ profile", initial,
+                         [this, eq, name] (const juce::File& file)
+                         {
+                             std::string error;
+
+                             if (! saveEqProfileToFile (eq, name, file, error))
+                             {
+                                 showError (error);
+                                 return;
+                             }
+
+                             showInfo ("EQ profile exported to\n"
+                                       + file.getFullPathName());
+                         });
+    }
+
+    void importEqProfile()
+    {
+        showOpenChooser ("Import EQ profile", defaultTransferFolder(),
+                         [this] (const juce::File& file)
+                         {
+                             EqSettings eq;
+                             std::string name;
+                             std::string error;
+
+                             if (! loadEqProfileFromFile (file, eq, name, error))
+                             {
+                                 showError ("Could not import the EQ profile:\n" + error);
+                                 return;
+                             }
+
+                             const auto status = driver_.status();
+                             eqPanel_.setSettings (eq, status.sampleRate > 0.0
+                                                           ? status.sampleRate
+                                                           : 48000.0);
+                             eqSettingsChanged();
+
+                             auto message = juce::String ("EQ profile imported");
+                             if (! name.empty())
+                                 message += ": " + juce::String (name);
+
+                             showInfo (message + ".");
+                         });
     }
 
     void reorderSlot (int from, int to)
     {
-        auto& profile = currentProfile();
+        auto& chain = currentChain();
 
         // Capture the live state before the first move of a drag, while the
         // slot indices still line up; the reload after the drag then keeps the
@@ -276,7 +733,7 @@ private:
             capturedForDrag_ = true;
         }
 
-        if (! moveSlot (profile, from, to))
+        if (! moveSlot (chain, from, to))
             return;
 
         std::string error;
@@ -294,9 +751,9 @@ private:
     void applyBypass()
     {
         const auto row = slots_.getSelectedRow();
-        auto& profile = currentProfile();
+        auto& chain = currentChain();
 
-        if (! setSlotBypassed (profile, row, bypass_.getToggleState()))
+        if (! setSlotBypassed (chain, row, bypass_.getToggleState()))
             return;
 
         std::string error;
@@ -313,101 +770,17 @@ private:
     void refreshBypassToggle()
     {
         const auto row = slots_.getSelectedRow();
-        auto& profile = currentProfile();
-        const auto valid = row >= 0 && row < static_cast<int> (profile.slots.size());
+        const auto& chain = currentChain();
+        const auto valid = row >= 0 && row < static_cast<int> (chain.slots.size());
 
         bypass_.setEnabled (valid);
-        bypass_.setToggleState (valid && profile.slots[static_cast<std::size_t> (row)].bypassed,
+        bypass_.setToggleState (valid && chain.slots[static_cast<std::size_t> (row)].bypassed,
                                 juce::dontSendNotification);
     }
 
     void updateTrayFromToggle()
     {
         driver_.setTrayEnabled (trayToggle_.getToggleState());
-    }
-
-    void updateHotKeyFromToggle()
-    {
-        if (! hotkeyToggle_.getToggleState())
-        {
-            driver_.disableHotKey();
-            updateHotKeyButton();
-            return;
-        }
-
-        const HotKeySpec spec { driver_.settings().hotkeyKeyCode,
-                                driver_.settings().hotkeyModifiers };
-
-        if (! spec.isUsable())
-        {
-            startHotKeyCapture();
-            return;
-        }
-
-        applyHotKey (spec);
-    }
-
-    void applyHotKey (const HotKeySpec& spec)
-    {
-        std::string error;
-
-        if (! driver_.setHotKey (spec, error))
-        {
-            capturingHotKey_ = false;
-            hotkeyToggle_.setToggleState (false, juce::dontSendNotification);
-            showError (error);
-            updateHotKeyButton();
-            return;
-        }
-
-        capturingHotKey_ = false;
-        hotkeyToggle_.setToggleState (true, juce::dontSendNotification);
-        updateHotKeyButton();
-    }
-
-    void updateHotKeyButton()
-    {
-        if (capturingHotKey_)
-            return;
-
-        const HotKeySpec spec { driver_.settings().hotkeyKeyCode,
-                                driver_.settings().hotkeyModifiers };
-
-        hotkeyButton_.setButtonText (spec.isUsable() ? juce::String (spec.description())
-                                                     : juce::String ("Set shortcut..."));
-    }
-
-    void startHotKeyCapture()
-    {
-        capturingHotKey_ = true;
-        hotkeyButton_.setButtonText ("Press shortcut...");
-        grabKeyboardFocus();
-    }
-
-    bool keyPressed (const juce::KeyPress& key) override
-    {
-        if (! capturingHotKey_)
-            return false;
-
-        if (key.getKeyCode() == juce::KeyPress::escapeKey)
-        {
-            capturingHotKey_ = false;
-            hotkeyToggle_.setToggleState (driver_.settings().hotkeyEnabled,
-                                          juce::dontSendNotification);
-            updateHotKeyButton();
-            return true;
-        }
-
-        const auto spec = HotKeySpec::fromKeyPress (key);
-
-        if (! spec.isUsable())
-        {
-            hotkeyButton_.setButtonText ("Use Ctrl or Alt + key");
-            return true;
-        }
-
-        applyHotKey (spec);
-        return true;
     }
 
     void selectedRowsChanged (int) override
@@ -417,9 +790,19 @@ private:
 
     void showError (const std::string& error)
     {
+        showWarning (juce::String (error));
+    }
+
+    void showInfo (const juce::String& message)
+    {
+        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon,
+                                                "SineFold Monitor", message, "OK", this);
+    }
+
+    void showWarning (const juce::String& message)
+    {
         juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon,
-                                                "SineFold Monitor",
-                                                juce::String (error));
+                                                "SineFold Monitor", message, "OK", this);
     }
 
     void refreshStatus()
@@ -428,22 +811,14 @@ private:
 
         const auto status = driver_.status();
 
-        juce::String text;
-        text << (status.initialized ? "Initialised" : "Not initialised")
-             << "  |  real driver: " << (status.realDriverOpen ? status.realDriverName : "not connected")
-             << "\nchannels: " << status.inputChannels << " in / " << status.outputChannels << " out"
-             << "  |  buffer: " << status.bufferSize
-             << "  |  rate: " << static_cast<int> (status.sampleRate) << " Hz"
-             << "\nlatency: " << status.inputLatency << " in / " << status.outputLatency << " out samples"
-             << "  |  chain: "
-             << (status.chainBypassed ? "bypassed" : (status.chainActive ? "active" : "dry"));
+        statusBar_.setStatus (status, chainOutOfSync_);
 
-        status_.setText (text, juce::dontSendNotification);
-        error_.setText (status.error, juce::dontSendNotification);
+        if (chainSelector_.getNumItems() != chainCount())
+            refreshChainSelector();
+        else if (chainSelector_.getSelectedItemIndex() != activeChainIndex())
+            chainSelector_.setSelectedItemIndex (activeChainIndex(), juce::dontSendNotification);
 
-        const auto profile = driver_.settings().activeProfile;
-        monitors_.setToggleState (profile != "headphones", juce::dontSendNotification);
-        headphones_.setToggleState (profile == "headphones", juce::dontSendNotification);
+        removeChain_.setEnabled (chainCount() > 1);
 
         if (! fade_.isMouseButtonDown())
             fade_.setValue (driver_.settings().fadeMs, juce::dontSendNotification);
@@ -452,10 +827,25 @@ private:
             trim_.setValue (driver_.settings().outputTrimDb, juce::dontSendNotification);
 
         trayToggle_.setToggleState (driver_.settings().trayEnabled, juce::dontSendNotification);
-        hotkeyToggle_.setToggleState (driver_.settings().hotkeyEnabled, juce::dontSendNotification);
         chainBypass_.setToggleState (status.chainBypassed, juce::dontSendNotification);
         refreshBypassToggle();
-        updateHotKeyButton();
+
+        if (activeChainIndex() != eqChain_)
+            refreshEqPanel (status.sampleRate);
+        else
+            eqPanel_.setSampleRate (status.sampleRate);
+
+        const auto noSlots = currentChain().slots.empty();
+        emptyTitle_.setVisible (noSlots);
+        emptyHint_.setVisible (noSlots);
+
+        const auto activeName = juce::String (chainName (driver_.settings(), activeChainIndex()));
+
+        if (activeName != paintedChainName_)
+        {
+            paintedChainName_ = activeName;
+            repaint (pluginCard_.withHeight (26));
+        }
 
         slots_.updateContent();
         slots_.repaint();
@@ -467,23 +857,17 @@ private:
 
         if (! driver_.updateRealDriverName (device_.getText().toStdString(), error))
         {
-            juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon,
-                                                    "SineFold Monitor",
-                                                    juce::String (error));
+            showWarning (juce::String (error));
             return;
         }
 
-        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon,
-                                                "SineFold Monitor",
-                                                "Saved. Restart the host to connect the new real driver.");
+        showInfo ("Saved. Restart the host to connect the new real driver.");
     }
 
     void openRealPanel()
     {
         if (driver_.openRealDriverPanel() != ASE_OK)
-            juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon,
-                                                    "SineFold Monitor",
-                                                    "The real driver is not connected.");
+            showInfo ("The real driver is not connected.");
     }
 
     void showPluginBrowser()
@@ -502,8 +886,8 @@ private:
         // changes, so the reload can restore it.
         capturePluginStates();
 
-        auto& profile = currentProfile();
-        profile.slots.push_back ({ description.fileOrIdentifier.toStdString(), "", false, 1.0f });
+        auto& chain = currentChain();
+        chain.slots.push_back ({ description.fileOrIdentifier.toStdString(), "", false, 1.0f });
 
         if (pluginBrowser_ != nullptr)
             pluginBrowser_->setVisible (false);
@@ -514,13 +898,13 @@ private:
     void removePlugin()
     {
         const auto row = slots_.getSelectedRow();
-        auto& profile = currentProfile();
+        auto& chain = currentChain();
 
-        if (row < 0 || row >= static_cast<int> (profile.slots.size()))
+        if (row < 0 || row >= static_cast<int> (chain.slots.size()))
             return;
 
         capturePluginStates();
-        profile.slots.erase (profile.slots.begin() + row);
+        chain.slots.erase (chain.slots.begin() + row);
         commitChainEdit();
     }
 
@@ -551,10 +935,7 @@ private:
 
         if (chainOutOfSync_)
         {
-            juce::AlertWindow::showMessageBoxAsync (
-                juce::MessageBoxIconType::InfoIcon,
-                "SineFold Monitor",
-                "Saved. The host is streaming, so reconnect the device or restart the host to apply the change.");
+            showInfo ("Saved. The host is streaming, so reconnect the device or restart the host to apply the change.");
         }
 
         refreshStatus();
@@ -564,19 +945,14 @@ private:
     {
         if (! capturePluginStates())
         {
-            juce::AlertWindow::showMessageBoxAsync (
-                juce::MessageBoxIconType::InfoIcon,
-                "SineFold Monitor",
-                "The chain has changes waiting for a reconnect, so the plugin state cannot be matched to the slots.");
+            showInfo ("The chain has changes waiting for a reconnect, so the plugin state cannot be matched to the slots.");
             return;
         }
 
         if (! persistSettings())
             return;
 
-        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon,
-                                                "SineFold Monitor",
-                                                "Chain state saved.");
+        showInfo ("Chain state saved.");
     }
 
     // Copies the live plugin state into the settings model. Returns false
@@ -588,14 +964,17 @@ private:
         if (chainOutOfSync_)
             return false;
 
-        auto capture = [this] (int index, ProfileSettings& profile)
+        auto& chains = driver_.settings().chains;
+
+        for (int index = 0; index < static_cast<int> (chains.size()); ++index)
         {
             auto* chain = driver_.getVstChain (index);
 
             if (chain == nullptr)
-                return;
+                continue;
 
-            const auto count = std::min (static_cast<int> (profile.slots.size()),
+            auto& settings = chains[static_cast<std::size_t> (index)];
+            const auto count = std::min (static_cast<int> (settings.slots.size()),
                                          chain->getNumSlots());
 
             for (int i = 0; i < count; ++i)
@@ -607,13 +986,11 @@ private:
 
                 juce::MemoryBlock state;
                 plugin->getStateInformation (state);
-                profile.slots[static_cast<std::size_t> (i)].stateBase64 =
+                settings.slots[static_cast<std::size_t> (i)].stateBase64 =
                     state.toBase64Encoding().toStdString();
             }
-        };
+        }
 
-        capture (0, driver_.settings().monitors);
-        capture (1, driver_.settings().headphones);
         return true;
     }
 
@@ -640,13 +1017,11 @@ private:
         syncChainGeneration();
 
         const auto row = slots_.getSelectedRow();
-        auto* chain = driver_.getVstChain (currentProfileIndex());
+        auto* chain = driver_.getVstChain (activeChainIndex());
 
         if (chain == nullptr || row < 0 || row >= chain->getNumSlots())
         {
-            juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon,
-                                                    "SineFold Monitor",
-                                                    "That slot is not loaded. Reconnect the device first.");
+            showInfo ("That slot is not loaded. Reconnect the device first.");
             return;
         }
 
@@ -654,9 +1029,7 @@ private:
 
         if (plugin == nullptr)
         {
-            juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon,
-                                                    "SineFold Monitor",
-                                                    "That slot is not loaded.");
+            showInfo ("That slot is not loaded.");
             return;
         }
 
@@ -684,9 +1057,7 @@ private:
 
         debugLog ("Open editor: no editor for '%s' hasEditor=%d",
                   plugin->getName().toRawUTF8(), plugin->hasEditor() ? 1 : 0);
-        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon,
-                                                "SineFold Monitor",
-                                                "This plugin did not provide an editor window.");
+        showInfo ("This plugin did not provide an editor window.");
     }
 
     // Rebuilding the chain destroys the plugin instances behind the editor
@@ -710,27 +1081,64 @@ private:
 
     int getNumRows() override
     {
-        return static_cast<int> (currentProfile().slots.size());
+        return static_cast<int> (currentChain().slots.size());
     }
 
     void paintListBoxItem (int row, juce::Graphics& graphics, int width, int height,
                            bool selected) override
     {
-        const auto& profile = currentProfile();
+        const auto& chain = currentChain();
 
-        if (row < 0 || row >= static_cast<int> (profile.slots.size()))
+        if (row < 0 || row >= static_cast<int> (chain.slots.size()))
             return;
 
+        const auto& slot = chain.slots[static_cast<std::size_t> (row)];
+        const auto bounds = juce::Rectangle<int> (0, 0, width, height);
+
         if (selected)
-            graphics.fillAll (juce::Colours::steelblue.withAlpha (0.4f));
+        {
+            graphics.setColour (palette::accent.withAlpha (0.11f));
+            graphics.fillRoundedRectangle (bounds.reduced (2, 1).toFloat(), 5.0f);
 
-        const auto& slot = profile.slots[static_cast<std::size_t> (row)];
-        juce::String text;
-        text << (row + 1) << ".  " << slotDisplayName (row);
-        text << (slot.bypassed ? "  [bypassed]" : "");
+            graphics.setColour (palette::accent);
+            graphics.fillRoundedRectangle (2.0f, (float) bounds.getY() + 7.0f, 3.0f,
+                                           (float) bounds.getHeight() - 14.0f, 1.5f);
+        }
+        else
+        {
+            graphics.setColour (palette::cardBorder.withAlpha (0.6f));
+            graphics.fillRect (10, height - 1, width - 20, 1);
+        }
 
-        graphics.setColour (juce::Colours::lightgrey);
-        graphics.drawText (text, 4, 0, width - 8, height, juce::Justification::centredLeft, true);
+        auto badge = juce::Rectangle<float> (12.0f, ((float) height - 22.0f) * 0.5f, 22.0f, 22.0f);
+        graphics.setColour (selected ? palette::accent.withAlpha (0.20f)
+                                     : palette::control.withAlpha (0.9f));
+        graphics.fillEllipse (badge);
+        graphics.setColour (selected ? palette::accent : palette::muted);
+        graphics.setFont (uiFont (10.5f, juce::Font::bold));
+        graphics.drawText (juce::String (row + 1), badge.toNearestInt(),
+                           juce::Justification::centred, false);
+
+        auto textArea = bounds.withTrimmedLeft (44).withTrimmedRight (12);
+
+        if (slot.bypassed)
+        {
+            auto chipArea = textArea.removeFromRight (72);
+            textArea.removeFromRight (10);
+
+            auto chip = chipArea.withSizeKeepingCentre (72, 18).toFloat();
+            graphics.setColour (palette::warning.withAlpha (0.13f));
+            graphics.fillRoundedRectangle (chip, 4.0f);
+            graphics.setColour (palette::warning);
+            graphics.setFont (uiFont (9.0f, juce::Font::bold, 0.10f));
+            graphics.drawText ("BYPASSED", chip.toNearestInt(), juce::Justification::centred,
+                               false);
+        }
+
+        graphics.setColour (selected ? palette::text : palette::text.withAlpha (0.9f));
+        graphics.setFont (uiFont (13.0f));
+        graphics.drawText (slotDisplayName (row), textArea,
+                           juce::Justification::centredLeft, true);
     }
 
     void listBoxItemDoubleClicked (int row, const juce::MouseEvent&) override
@@ -819,21 +1227,21 @@ private:
 
     juce::String slotDisplayName (int row) const
     {
-        const auto& profile = currentProfile();
+        const auto& chain = currentChain();
 
-        if (row < 0 || row >= static_cast<int> (profile.slots.size()))
+        if (row < 0 || row >= static_cast<int> (chain.slots.size()))
             return {};
 
-        const auto& slot = profile.slots[static_cast<std::size_t> (row)];
+        const auto& slot = chain.slots[static_cast<std::size_t> (row)];
 
         if (! slot.name.empty())
             return juce::String (slot.name);
 
-        if (auto* chain = driver_.getVstChain (currentProfileIndex()))
+        if (auto* live = driver_.getVstChain (activeChainIndex()))
         {
-            if (row < chain->getNumSlots())
+            if (row < live->getNumSlots())
             {
-                if (auto* plugin = chain->getPlugin (row))
+                if (auto* plugin = live->getPlugin (row))
                     return plugin->getName();
             }
         }
@@ -843,14 +1251,14 @@ private:
 
     void showSlotMenu (int row)
     {
-        if (row < 0 || row >= static_cast<int> (currentProfile().slots.size()))
+        if (row < 0 || row >= static_cast<int> (currentChain().slots.size()))
             return;
 
         slots_.selectRow (row);
 
         juce::PopupMenu menu;
         menu.addItem (1, "Open editor");
-        menu.addItem (2, "Rename...");
+        menu.addItem (2, "Rename");
 
         menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&slots_),
                             [this, row] (int result)
@@ -869,7 +1277,7 @@ private:
 
     void renameSlot (int row)
     {
-        if (row < 0 || row >= static_cast<int> (currentProfile().slots.size()))
+        if (row < 0 || row >= static_cast<int> (currentChain().slots.size()))
             return;
 
         auto* alert = new juce::AlertWindow (
@@ -887,12 +1295,12 @@ private:
                                         if (result != 1)
                                             return;
 
-                                        auto& profile = currentProfile();
+                                        auto& chain = currentChain();
 
-                                        if (row < 0 || row >= static_cast<int> (profile.slots.size()))
+                                        if (row < 0 || row >= static_cast<int> (chain.slots.size()))
                                             return;
 
-                                        profile.slots[static_cast<std::size_t> (row)].name =
+                                        chain.slots[static_cast<std::size_t> (row)].name =
                                             alert->getTextEditorContents ("name").trim().toStdString();
 
                                         persistSettings();
@@ -903,6 +1311,261 @@ private:
         // The modal window itself takes focus, so hand it to the text field.
         if (auto* text = alert->getTextEditor ("name"))
             text->grabKeyboardFocus();
+    }
+
+    void promptForChainName (const juce::String& title, const juce::String& message,
+                             const juce::String& initial,
+                             std::function<void (const juce::String&)> onAccepted)
+    {
+        auto* alert = new juce::AlertWindow (title, message, juce::MessageBoxIconType::NoIcon);
+
+        alert->addTextEditor ("name", initial, "Name");
+        alert->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey));
+        alert->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
+
+        alert->enterModalState (true, juce::ModalCallbackFunction::create (
+                                    [alert, onAccepted] (int result)
+                                    {
+                                        if (result == 1 && onAccepted != nullptr)
+                                            onAccepted (alert->getTextEditorContents ("name"));
+                                    }),
+                                true);
+
+        if (auto* text = alert->getTextEditor ("name"))
+            text->grabKeyboardFocus();
+    }
+
+    void addChain()
+    {
+        const auto initial = juce::String (uniqueChainName (driver_.settings(), "New chain"));
+
+        promptForChainName ("New chain", "Name for the new monitoring chain.", initial,
+                            [this] (const juce::String& name)
+                            {
+                                capturePluginStates();
+
+                                const auto index = sinefold::addChain (driver_.settings(),
+                                                                       name.toStdString());
+                                driver_.setActiveChain (index);
+                                refreshChainSelector();
+                                commitChainEdit();
+                            });
+    }
+
+    void renameActiveChain()
+    {
+        const auto index = activeChainIndex();
+        const auto initial = juce::String (chainName (driver_.settings(), index));
+
+        promptForChainName ("Rename chain",
+                            "Name shown in the chain selector and the tray menu.", initial,
+                            [this, index] (const juce::String& name)
+                            {
+                                sinefold::renameChain (driver_.settings(), index,
+                                                       name.toStdString());
+                                persistSettings();
+                                driver_.refreshTray();
+                                refreshChainSelector();
+                                refreshStatus();
+                            });
+    }
+
+    void removeActiveChain()
+    {
+        const auto index = activeChainIndex();
+        auto& settings = driver_.settings();
+
+        if (settings.chains.size() <= 1)
+        {
+            showInfo ("At least one chain is required.");
+            return;
+        }
+
+        const auto name = juce::String (chainName (settings, index));
+
+        juce::AlertWindow::showOkCancelBox (
+            juce::MessageBoxIconType::QuestionIcon,
+            "Remove chain",
+            "Remove \"" + name + "\" and its plug-in slots?",
+            "Remove", "Cancel", this,
+            juce::ModalCallbackFunction::create (
+                [this, index] (int result)
+                {
+                    if (result == 0)
+                        return;
+
+                    capturePluginStates();
+
+                    if (! sinefold::removeChain (driver_.settings(), index))
+                        return;
+
+                    driver_.refreshTray();
+                    refreshChainSelector();
+                    commitChainEdit();
+                }));
+    }
+
+    void showSaveChooser (const juce::String& title, const juce::File& initial,
+                          std::function<void (const juce::File&)> onFile)
+    {
+        fileChooser_ = std::make_unique<juce::FileChooser> (title, initial, "*.json",
+                                                            true, false, this);
+        fileChooser_->launchAsync (juce::FileBrowserComponent::saveMode
+                                       | juce::FileBrowserComponent::canSelectFiles
+                                       | juce::FileBrowserComponent::warnAboutOverwriting,
+                                   [onFile] (const juce::FileChooser& chooser)
+                                   {
+                                       const auto file = chooser.getResult();
+
+                                       if (file.getFullPathName().isNotEmpty())
+                                           onFile (file);
+                                   });
+    }
+
+    void showOpenChooser (const juce::String& title, const juce::File& initial,
+                          std::function<void (const juce::File&)> onFile)
+    {
+        fileChooser_ = std::make_unique<juce::FileChooser> (title, initial, "*.json",
+                                                            true, false, this);
+        fileChooser_->launchAsync (juce::FileBrowserComponent::openMode
+                                       | juce::FileBrowserComponent::canSelectFiles,
+                                   [onFile] (const juce::FileChooser& chooser)
+                                   {
+                                       const auto file = chooser.getResult();
+
+                                       if (file.getFullPathName().isNotEmpty())
+                                           onFile (file);
+                                   });
+    }
+
+    void exportConfiguration()
+    {
+        if (! capturePluginStates())
+        {
+            showInfo ("The chain has changes waiting for a reconnect, so the plugin state cannot be matched to the slots.");
+            return;
+        }
+
+        if (! persistSettings())
+            return;
+
+        showSaveChooser ("Export SineFold Monitor configuration",
+                         defaultTransferFolder().getChildFile ("sinefold-monitor-config.json"),
+                         [this] (const juce::File& file)
+                         {
+                             std::string error;
+
+                             if (! driver_.settings().saveToFile (file, error))
+                             {
+                                 showError (error);
+                                 return;
+                             }
+
+                             showInfo ("Configuration exported to\n" + file.getFullPathName());
+                         });
+    }
+
+    void importConfiguration()
+    {
+        showOpenChooser ("Import SineFold Monitor configuration", defaultTransferFolder(),
+                         [this] (const juce::File& file)
+                         {
+                             std::string error;
+                             auto loaded = Settings::loadFromFile (file, error);
+
+                             if (! error.empty())
+                             {
+                                 showError ("Could not import the configuration:\n" + error);
+                                 return;
+                             }
+
+                             juce::AlertWindow::showOkCancelBox (
+                                 juce::MessageBoxIconType::QuestionIcon,
+                                 "Import configuration",
+                                 "Replace the current configuration with \""
+                                     + file.getFileName() + "\"?",
+                                 "Import", "Cancel", this,
+                                 juce::ModalCallbackFunction::create (
+                                     [this, loaded] (int result)
+                                     {
+                                         if (result == 0)
+                                             return;
+
+                                         driver_.settings() = loaded;
+                                         driver_.setTrayEnabled (driver_.settings().trayEnabled);
+                                         device_.setText (driver_.settings().realDriverName,
+                                                          juce::dontSendNotification);
+                                         refreshChainSelector();
+                                         refreshEqPanel();
+                                         commitChainEdit();
+                                     }));
+                         });
+    }
+
+    void exportActiveChain()
+    {
+        if (! capturePluginStates())
+        {
+            showInfo ("The chain has changes waiting for a reconnect, so the plugin state cannot be matched to the slots.");
+            return;
+        }
+
+        if (! persistSettings())
+            return;
+
+        const auto index = activeChainIndex();
+        const auto name = juce::String (chainName (driver_.settings(), index));
+        const auto fileName = juce::File::createLegalFileName (name) + ".json";
+
+        showSaveChooser ("Export chain", defaultTransferFolder().getChildFile (fileName),
+                         [this, index] (const juce::File& file)
+                         {
+                             const auto& chains = driver_.settings().chains;
+
+                             if (index < 0 || index >= static_cast<int> (chains.size()))
+                                 return;
+
+                             std::string error;
+
+                             if (! saveChainToFile (chains[static_cast<std::size_t> (index)],
+                                                    file, error))
+                             {
+                                 showError (error);
+                                 return;
+                             }
+
+                             showInfo ("Chain exported to\n" + file.getFullPathName());
+                         });
+    }
+
+    void importChain()
+    {
+        showOpenChooser ("Import chain", defaultTransferFolder(),
+                         [this] (const juce::File& file)
+                         {
+                             ChainSettings imported;
+                             std::string error;
+
+                             if (! loadChainFromFile (file, imported, error))
+                             {
+                                 showError ("Could not import the chain:\n" + error);
+                                 return;
+                             }
+
+                             capturePluginStates();
+
+                             auto& settings = driver_.settings();
+                             const auto index = sinefold::addChain (settings, imported.name);
+                             settings.chains[static_cast<std::size_t> (index)].slots =
+                                 std::move (imported.slots);
+                             settings.chains[static_cast<std::size_t> (index)].eq =
+                                 std::move (imported.eq);
+
+                             driver_.setActiveChain (index);
+                             refreshChainSelector();
+                             refreshEqPanel();
+                             commitChainEdit();
+                         });
     }
 
     void timerCallback() override
@@ -917,56 +1580,73 @@ private:
         std::unique_ptr<EditorWindow> window;
     };
 
-    bool capturingHotKey_ = false;
     bool capturedForDrag_ = false;
     bool chainOutOfSync_ = false;
     int dragRow_ = -1;
     bool draggingRow_ = false;
     unsigned chainGeneration_ = 0;
-    juce::Label title_;
-    juce::Label status_;
+    juce::String paintedChainName_;
+    juce::Rectangle<int> headerArea_;
+    juce::Rectangle<int> deviceCard_;
+    juce::Rectangle<int> monitoringCard_;
+    juce::Rectangle<int> chainCard_;
+    juce::Rectangle<int> eqCard_;
+    juce::Rectangle<int> pluginCard_;
+    juce::Rectangle<int> statusCard_;
     juce::ComboBox device_;
     juce::TextButton applyDevice_;
     juce::TextButton realPanel_;
-    juce::ToggleButton monitors_ { "Monitors" };
-    juce::ToggleButton headphones_ { "Headphones" };
+    juce::ComboBox chainSelector_;
+    juce::TextButton addChain_;
+    juce::TextButton renameChain_;
+    juce::TextButton removeChain_;
+    juce::TextButton exportConfig_;
+    juce::TextButton importConfig_;
+    juce::TextButton exportChain_;
+    juce::TextButton importChain_;
     juce::Slider fade_;
     juce::Label fadeLabel_;
     juce::Slider trim_;
     juce::Label trimLabel_;
     juce::ToggleButton trayToggle_ { "Tray icon" };
-    juce::ToggleButton hotkeyToggle_ { "Global hotkey" };
-    juce::TextButton hotkeyButton_;
     juce::ToggleButton chainBypass_ { "Bypass chain" };
-    juce::Label chainTitle_;
+    EqPanel eqPanel_;
+    int eqChain_ = -1;
     juce::ListBox slots_;
+    juce::Label emptyTitle_;
+    juce::Label emptyHint_;
     juce::Label chainHint_;
     juce::TextButton addVst_;
     juce::TextButton removeVst_;
     juce::TextButton openEditor_;
     juce::TextButton saveState_;
     juce::ToggleButton bypass_ { "Bypass" };
-    juce::Label error_;
+    StatusBar statusBar_;
+    std::unique_ptr<juce::TooltipWindow> tooltipWindow_;
+    std::unique_ptr<juce::FileChooser> fileChooser_;
     std::unique_ptr<PluginBrowser> pluginBrowser_;
     std::vector<EditorEntry> editorWindows_;
 };
 
 ControlPanel::ControlPanel (ShimDriver& driver)
-    : juce::DocumentWindow ("SineFold Monitor", juce::Colours::darkgrey,
+    : juce::DocumentWindow ("SineFold Monitor", palette::background,
                             juce::DocumentWindow::allButtons)
 {
     debugLog ("ControlPanel::ControlPanel enter");
+    setLookAndFeel (&sineFoldLookAndFeel());
     setUsingNativeTitleBar (true);
     content_ = std::make_unique<Content> (driver);
     setContentOwned (content_.release(), true);
     setResizable (true, false);
-    centreWithSize (680, 620);
+    setResizeLimits (820, 860, 1400, 1200);
+    centreWithSize (920, 930);
     debugLog ("ControlPanel::ControlPanel exit");
 }
 
 ControlPanel::~ControlPanel()
 {
     debugLog ("ControlPanel::~ControlPanel");
+    setLookAndFeel (nullptr);
 }
 
 void ControlPanel::closeButtonPressed()

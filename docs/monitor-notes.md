@@ -1,33 +1,51 @@
 # SineFold Monitor - source map
 
 - `Source/asio/ShimDriver.*` - `IASIO` implementation, state forwarding,
-  zero-copy buffer sharing, degraded startup, profile/chain wiring.
+  zero-copy buffer sharing, degraded startup, chain-bank wiring.
 - `Source/asio/RealDriverHost.*` - enumerates and opens the real ASIO driver
   through the SDK's COM loader.
 - `Source/asio/SampleConvert.*` - ASIO native sample formats to/from float.
 - `Source/asio/Registration.*`, `Source/asio/ComEntry.cpp` - COM class factory
   and `HKLM\SOFTWARE\ASIO` registration.
 - `Source/chain/OutputChain.h` - audio-thread processing boundary.
-- `Source/chain/ProfileChain.*` - monitors/headphones crossfade, pinned
-  latency, per-profile delay, and a dry A/B bypass that keeps the pinned
-  delay.
+- `Source/chain/ChainBank.*` - the named chain bank: crossfade between the
+  active and requested chain, pinned latency, per-chain delay, and a dry A/B
+  bypass that keeps the pinned delay.
+- `Source/chain/MonitorChain.*` - one named chain: the VST3 slots followed by
+  the native zero-latency EQ. Latency is the VST slots' latency plus zero.
 - `Source/chain/VstChain.*` - VST3 hosting and in-place processing. Uses the
-  GUI-enabled formats so the panel can open plugin editors.
+  GUI-enabled formats so the panel can open plugin editors. Plug-ins with
+  auxiliary/sidechain input buses get a prepared multichannel buffer with the
+  extra inputs silent, as JUCE requires.
+- `Source/dsp/Eq.*` - the native per-chain EQ: RBJ/AutoEq-compatible peaking
+  and shelving biquads, magnitude response, peak/overshoot calculation and
+  preamp normalisation. `EqProcessor` is audio-thread safe, parameter-only
+  (settings are atomics picked up at a block boundary) and zero latency.
 - `Source/config/Settings.*` - JSON settings under
-  `%APPDATA%\SineFold\Monitor`.
-- `Source/config/ChainModel.*` - slot reorder and bypass edits shared by the
-  panel and tests.
-- `Source/platform/HotKey.*` - shortcut description, Windows virtual-key
-  mapping and global hotkey registration.
+  `%APPDATA%\SineFold\Monitor`, including the chain list, per-chain EQ, legacy
+  profile migration, single-chain import/export files and standalone
+  `sinefold-eq` profile files.
+- `Source/config/ChainModel.*` - slot reorder and bypass edits plus chain
+  add/remove/rename helpers shared by the panel and tests.
 - `Source/ui/ControlPanel.*` - in-process control panel; opens on the host's
-  ASIO control-panel thread. Owns the tray icon and hotkey. The chain list shows
-  slot names, opens editors on double-click, renames on right-click and reorders
-  by dragging.
-- `Source/ui/PluginBrowser.*` - "Select VST3..." window: incremental scan of the
+  ASIO control-panel thread. Owns the tray icon. The panel uses a card layout:
+  device picker, monitoring controls, chain bank, native EQ and the plug-in
+  chain, with a live status strip at the bottom. The chain list shows slot
+  names, opens editors on double-click, renames on right-click and reorders by
+  dragging; the chain selector adds, removes and renames chains and imports or
+  exports chains and the complete configuration.
+- `Source/ui/EqPanel.*` - the EQ card above the chain list: log-frequency graph
+  with above-0 dB shading and overshoot readout, preamp, Normalise button,
+  ten band editors (type, frequency, gain, Q) and Import/Export for standalone
+  EQ profiles. Edits are pushed to the live `EqProcessor` immediately.
+- `Source/ui/PluginBrowser.*` - "Add plug-in" window: incremental scan of the
   VST3 default locations with search, cached in `known-plugins.xml` next to the
   settings file. Querying a plugin loads it in the host process.
-- `Source/ui/TrayIcon.*` - taskbar icon with profile switching and "Open
-  control panel".
+- `Source/ui/SineFoldLookAndFeel.*` - shared flat dark theme and palette for the
+  control panel and plug-in browser. Buttons, combo boxes, sliders, switches,
+  scrollbars and tooltips are drawn without gradients or bevels.
+- `Source/ui/TrayIcon.*` - taskbar icon listing every chain, plus "Open control
+  panel".
 - `tests/` - headless suite and `sinefold_hosttest` hardware smoke test.
 - `tools/install.ps1`, `tools/uninstall.ps1` - development install.
 
@@ -35,12 +53,19 @@
 
 - Inputs are never modified.
 - Output channels other than 1-2 are never modified.
-- An inactive/empty chain is bit-exact.
+- An inactive/empty chain is bit-exact, including a chain whose native EQ is
+  neutral (all band gains 0 dB and preamp 0 dB).
 - No allocation, locks, file I/O or logging on the audio thread.
-- Reported latency is the pinned maximum of both profiles.
+- The native EQ is zero latency, always processes after the VST slots, and has
+  no bypass. EQ and preamp edits apply immediately, even under a running
+  stream; slot order and bypass still wait for a reconnect.
+- Reported latency is the pinned maximum of every chain's VST latency; the EQ
+  contributes no latency.
+- The device picker lists real ASIO drivers only; the shim never offers itself as
+  its own hardware source.
 - Chain order and bypass are persisted. Add, remove, reorder and bypass changes
   apply on the next device reconnect; when the host has no buffers open the panel
-  also rebuilds the chain right away after an add, remove or reorder, so pinned
+  also rebuilds the chain bank right away after structural edits, so pinned
   latency cannot change under a running stream.
 - Plugin state is captured into the settings before a rebuild, when an editor
   window closes, and when slots are added or reordered, so a rebuild keeps the
@@ -49,9 +74,9 @@
 - Editor windows are hidden on close, not destroyed; the panel re-shows the same
   window instead of asking the plugin for a second editor. Windows are dropped
   whenever a chain rebuild creates new plugin instances.
-- The tray icon and hotkey live in the host process and are created when the
-  driver initialises, so opening the panel is not required. A hotkey is owned
-  by the first host that registers it.
+- The tray icon lives in the host process and is created when the driver
+  initialises, so opening the panel is not required. Its menu lists the current
+  chains.
 - The chain A/B bypass is transient: it delays the dry signal by the pinned
   latency and resets when the driver is reloaded.
 - Sample-rate change under a running stream gates the chain dry until the

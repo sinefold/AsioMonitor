@@ -15,9 +15,8 @@ namespace sinefold
 
 class ControlPanel;
 class VstChain;
+class EqProcessor;
 class TrayIcon;
-class GlobalHotKey;
-struct HotKeySpec;
 
 struct DriverStatus
 {
@@ -53,24 +52,26 @@ public:
     std::vector<std::string> availableDrivers();
     bool updateRealDriverName (const std::string& name, std::string& error);
     bool saveSettings (std::string& error);
-    // Rebuilds both profile chains from the current settings and loads their
-    // plugins. Only allowed while the host has no buffers open; returns false
-    // when the chain is live and the edit must wait for the next reconnect.
+    // Rebuilds the chain bank from the current settings and loads the plugins.
+    // Only allowed while the host has no buffers open; returns false when the
+    // chain is live and the edit must wait for the next reconnect.
     bool reloadChainIfIdle();
     bool isChainIdle() const noexcept { return ! buffersCreated_; }
     unsigned chainGeneration() const noexcept
     {
         return chainGeneration_.load (std::memory_order_acquire);
     }
-    void setActiveProfile (int index);
+    void setActiveChain (int index);
     void setChainBypassed (bool bypassed);
     void setTrayEnabled (bool enabled);
-    bool setHotKey (const HotKeySpec& spec, std::string& error);
-    void disableHotKey();
     void refreshTray();
     void setFadeMs (int fadeMs);
     void setOutputTrimDb (double decibels);
     VstChain* getVstChain (int index) const;
+    EqProcessor* getEqProcessor (int index) const;
+    // Pushes the chain's stored EQ settings into the live processor. Safe under
+    // a running stream because the EQ is zero latency and parameter-only.
+    void syncEqSettings (int index);
     ASIOError openRealDriverPanel();
     Settings& settings() noexcept { return settings_; }
     const Settings& settings() const noexcept { return settings_; }
@@ -122,7 +123,6 @@ private:
     void showControlPanel();
     void startUi();
     void createUiObjects();
-    void toggleProfile();
     void setError (const std::string& error);
 
     std::atomic<ULONG> refCount_ { 1 };
@@ -130,7 +130,6 @@ private:
     std::unique_ptr<OutputChain> chain_;
     std::unique_ptr<ControlPanel> panel_;
     std::unique_ptr<TrayIcon> tray_;
-    std::unique_ptr<GlobalHotKey> hotkey_;
     IASIO* real_ = nullptr;
     std::string realDriverName_;
     std::string error_;

@@ -6,11 +6,12 @@ chain processes outputs only, so correction is heard but never recorded.
 
 ## Status
 
-Working pass-through driver, VST3 chain, two profiles, and an in-process
-control panel with drag reordering, per-slot bypass, a tray switcher and an
-optional global hotkey. Verified against the MOTU M Series ASIO driver with
-the headless host test; manual integration in Dorico, Bitwig and Eclectic is
-still to do.
+Working pass-through driver, VST3 chain, a user-defined list of named chains,
+a native zero-latency per-chain EQ, and an in-process control panel with drag
+reordering, per-slot bypass, chain management, configuration/chain import and
+export, and a tray switcher.
+Verified against the MOTU M Series ASIO driver with the headless host test;
+manual integration in Dorico, Bitwig and Eclectic is still to do.
 
 Design and plan:
 
@@ -42,29 +43,49 @@ any ASIO host using the driver first. No reboot is required.
 
 1. In the ASIO host, select **SineFold Monitor** as the ASIO device.
 2. Open the host's ASIO control panel to show the SineFold Monitor panel.
-3. Add VST3 plug-ins to the Monitors and Headphones chains, open their
-   editors, and click **Save chain state** to persist what you changed.
-4. Drag chain rows to reorder them; select a row and use **Bypass** to
+3. Use the **Chain bank** selector to choose the active chain. **New chain**
+   adds another chain (for example one per headphone model), **Rename**
+   renames it and **Remove** deletes it. At least one chain always remains.
+4. Add VST3 plug-ins to the active chain with **Add plug-in**, open their
+   editors, and click **Save state** to persist what you changed. Plug-ins
+   with auxiliary or sidechain input buses are supported; the extra inputs are
+   fed silence.
+5. Each chain also has a native EQ above the plug-in list. It always runs
+   after the VST slots and adds no latency. Use the ten bands to enter an
+   Oratory1990-style profile: choose **PEAK**, **LOW SHELF** or **HIGH SHELF**,
+   then type the frequency, gain and Q. The graph shades any part above 0 dB
+   and the readout shows the overshoot; **Normalise** sets the preamp so the
+   highest point sits at 0 dB. **Import** and **Export** in the EQ card move a
+   standalone EQ profile (JSON); importing replaces the active chain's EQ.
+   EQ edits apply immediately, even while audio is playing. Chain and
+   configuration import/export also carry the EQ.
+6. Drag chain rows to reorder them; select a row and use **Bypass** to
    exclude it. Order and bypass are saved and take effect when the device is
    reconnected, so the pinned latency never changes under a running stream.
-5. Switch profiles from the panel, from the tray icon, or with the optional
-   global hotkey. Switching crossfades and keeps latency pinned to the slower
-   profile.
-6. Use **Bypass chain** for an instant A/B against uncorrected audio. The dry
+7. Switch chains from the panel or the tray icon. Switching crossfades and
+   keeps latency pinned to the slowest chain.
+8. Use **Bypass chain** for an instant A/B against uncorrected audio. The dry
    path keeps the same pinned delay, so timing does not jump.
-7. Restart the host (or reconnect the device) after adding/removing/reordering
-   plug-ins, changing bypass, or changing the real driver; the chain is loaded
-   when the device opens.
+9. **Export config** and **Import config** move the complete
+   configuration (real driver, chains, slot states, EQ and global settings) as
+   one JSON file. **Export** and **Import** in the chain card move a single
+   chain, including its EQ; importing adds it under a unique name and makes it
+   active.
+10. Restart the host (or reconnect the device) after adding/removing/reordering
+    plug-ins or chains, changing bypass, importing a configuration, or changing
+    the real driver; the chain is loaded when the device opens. EQ edits do not
+    need a reconnect.
 
-The tray icon and global hotkey belong to the ASIO host process that loads the
-driver; the tray icon appears when a host initialises SineFold Monitor, even
-if the control panel has never been opened. Windows 11 usually puts new tray
-icons in the overflow menu, so check the `^` chevron or pin the icon. If
-several ASIO hosts use the driver at once, each host shows its own tray icon,
-and only the first host can own a given hotkey.
+The tray icon belongs to the ASIO host process that loads the driver; it
+appears when a host initialises SineFold Monitor, even if the control panel has
+never been opened. Windows 11 usually puts new tray icons in the overflow menu,
+so check the `^` chevron or pin the icon. If several ASIO hosts use the driver
+at once, each host shows its own tray icon.
 
 The driver processes output channels 1-2 and leaves every other channel and
-all inputs untouched. An empty chain is bit-exact.
+all inputs untouched. An empty chain is bit-exact. The native EQ is only
+active when a band has gain or the preamp is not 0 dB, so adding an unused EQ
+does not colour an otherwise empty chain.
 
 ## Settings
 
@@ -72,28 +93,73 @@ all inputs untouched. An empty chain is bit-exact.
 
 ```json
 {
-  "version": 1,
+  "version": 3,
   "realDriverName": "MOTU M Series",
-  "activeProfile": "monitors",
+  "activeChain": 0,
   "fadeMs": 20,
   "outputTrimDb": 0.0,
   "trayEnabled": true,
-  "hotkeyEnabled": false,
-  "hotkeyKeyCode": 0,
-  "hotkeyModifiers": 0,
-  "profiles": {
-    "monitors": { "slots": [] },
-    "headphones": { "slots": [] }
-  }
+  "chains": [
+    {
+      "name": "Monitors",
+      "slots": [],
+      "eq": {
+        "preampDb": 0.0,
+        "bands": [
+          { "type": "peak", "frequency": 40, "gainDb": -4.6, "q": 0.6 },
+          { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 }
+        ]
+      }
+    },
+    { "name": "Headphones", "slots": [] }
+  ]
 }
 ```
 
 Each slot is `{ "path": "...vst3", "state": "<base64>", "bypassed": false,
-"wetDry": 1.0 }`. The panel edits the paths and states; editing the file by
-hand works too.
+"wetDry": 1.0, "name": "" }`. A chain without an `eq` object gets the neutral
+ten-band layout; bands beyond those present in the array are filled with the
+same defaults. `type` accepts `peak`, `lowShelf` (or `LOW_SHELF`) and
+`highShelf` (or `HIGH_SHELF`), which covers the Oratory1990 filter types. The
+panel edits the paths, states and EQ; editing the file by hand works too.
+Version 1 files with `activeProfile` and `profiles` are migrated automatically
+on load.
 
-`hotkeyKeyCode` and `hotkeyModifiers` store the JUCE key code and modifier
-flags chosen in the panel; leave `hotkeyEnabled` false to disable the hotkey.
+Exported chain files use the same slot shape and include the EQ:
+
+```json
+{
+  "format": "sinefold-chain",
+  "version": 2,
+  "name": "HD 600",
+  "slots": [],
+  "eq": { "preampDb": 0.0, "bands": [] }
+}
+```
+
+The EQ card's **Export** writes a standalone profile, and **Import** reads one
+back. The shipped example is `profiles/Oratory1990-ATH-M50X.json` (shortened
+here):
+
+```json
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-ATH-M50X",
+  "eq": {
+    "preampDb": -4.3,
+    "bands": [
+      { "type": "peak", "frequency": 40, "gainDb": -4.6, "q": 0.6 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 }
+    ]
+  }
+}
+```
+
+A profile import accepts the full `sinefold-eq` file, a bare
+`{ "preampDb": ..., "bands": [...] }` object, or the `eq` object from a chain
+or configuration file. `gain` is accepted as an alias for `gainDb`, and
+`LOW_SHELF`/`HIGH_SHELF` are accepted for the filter type.
 
 ## Hardware smoke test
 

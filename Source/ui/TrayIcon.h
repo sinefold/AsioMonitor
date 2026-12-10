@@ -10,7 +10,7 @@ namespace sinefold
 class ShimDriver;
 
 // The taskbar icon. It owns no audio state; the menu only asks the driver to
-// switch profiles or to show the control panel.
+// switch chains or to show the control panel.
 class TrayIcon final : public juce::SystemTrayIconComponent
 {
 public:

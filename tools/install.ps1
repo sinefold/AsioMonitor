@@ -59,15 +59,16 @@ New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
 
 if ($Force -or -not (Test-Path $settingsFile)) {
     $settings = [ordered]@{
-        version = 1
+        version = 2
         realDriverName = $RealDriverName
-        activeProfile = "monitors"
+        activeChain = 0
         fadeMs = 20
         outputTrimDb = 0.0
-        profiles = [ordered]@{
-            monitors = [ordered]@{ slots = @() }
-            headphones = [ordered]@{ slots = @() }
-        }
+        trayEnabled = $true
+        chains = @(
+            [ordered]@{ name = "Monitors"; slots = @() },
+            [ordered]@{ name = "Headphones"; slots = @() }
+        )
     }
 
     $json = $settings | ConvertTo-Json -Depth 6

@@ -36,11 +36,14 @@ private:
     {
         PluginSlotSettings settings;
         std::unique_ptr<juce::AudioPluginInstance> plugin;
+        std::unique_ptr<juce::AudioBuffer<float>> scratch;
+        int bufferChannels = 2;
         bool failed = false;
         std::string error;
     };
 
     void loadPlugins (double sampleRate, int maxBlockSize);
+    void prepareSlotBuffers (Slot& slot, int maxBlockSize);
     void refreshState() noexcept;
 
     std::vector<Slot> slots_;

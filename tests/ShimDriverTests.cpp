@@ -3,9 +3,11 @@
 #include "asio/SampleConvert.h"
 #include "asio/ShimDriver.h"
 #include "chain/OutputChain.h"
-#include "chain/ProfileChain.h"
+#include "chain/ChainBank.h"
+#include "chain/MonitorChain.h"
 #include "chain/VstChain.h"
 #include "config/Settings.h"
+#include "dsp/Eq.h"
 #include "FakeAsioDriver.h"
 
 #include <juce_core/juce_core.h>
@@ -15,6 +17,7 @@
 #include <cstring>
 #include <memory>
 #include <string>
+#include <vector>
 
 using namespace sinefold;
 
@@ -346,7 +349,48 @@ TEST_CASE (shim_converts_integer_output_buffers)
     CHECK_NEAR (right, -0.25f, 1e-4);
 }
 
-TEST_CASE (driver_reports_pinned_profile_latency)
+TEST_CASE (eq_edit_after_buffers_takes_effect_without_reconnect)
+{
+    Fixture fixture;
+    auto chain = std::make_unique<MonitorChain> (std::vector<PluginSlotSettings> {},
+                                                EqSettings {});
+    auto* monitor = chain.get();
+    fixture.shim->setChain (std::move (chain));
+
+    CHECK (fixture.shim->init (nullptr) == ASIOTrue);
+    CHECK_EQ (fixture.create(), ASE_OK);
+
+    fixture.state.writeOutputs = true;
+    fixture.state.outputLeft = 0.25f;
+    fixture.state.outputRight = -0.25f;
+
+    // Neutral EQ: the driver's dry gate must leave the buffer untouched.
+    fixture.fake->fireBufferSwitch (0);
+
+    float left = 0.0f;
+    float right = 0.0f;
+    asioToFloat (fixture.fake->outputBuffer (0, 0), &left, 1, SampleFormat::Float32);
+    asioToFloat (fixture.fake->outputBuffer (1, 0), &right, 1, SampleFormat::Float32);
+    CHECK_NEAR (left, 0.25f, 1e-6);
+    CHECK_NEAR (right, -0.25f, 1e-6);
+
+    // Editing the native EQ while the stream runs must apply immediately; no
+    // createBuffers/disposeBuffers cycle is involved.
+    EqSettings preampOnly;
+    preampOnly.preampDb = -6.0;
+    monitor->eq().setSettings (preampOnly);
+    CHECK (fixture.shim->status().chainActive);
+
+    fixture.fake->fireBufferSwitch (0);
+    asioToFloat (fixture.fake->outputBuffer (0, 0), &left, 1, SampleFormat::Float32);
+    asioToFloat (fixture.fake->outputBuffer (1, 0), &right, 1, SampleFormat::Float32);
+
+    const auto expected = 0.25f * std::pow (10.0f, -6.0f / 20.0f);
+    CHECK_NEAR (left, expected, 1e-6);
+    CHECK_NEAR (right, -expected, 1e-6);
+}
+
+TEST_CASE (driver_reports_pinned_chain_latency)
 {
     Fixture fixture;
 
@@ -355,8 +399,11 @@ TEST_CASE (driver_reports_pinned_profile_latency)
     auto headphones = std::make_unique<TestChain>();
     headphones->latency = 300;
 
-    fixture.shim->setChain (std::make_unique<ProfileChain> (std::move (monitors),
-                                                            std::move (headphones)));
+    std::vector<std::unique_ptr<OutputChain>> chains;
+    chains.push_back (std::move (monitors));
+    chains.push_back (std::move (headphones));
+
+    fixture.shim->setChain (std::make_unique<ChainBank> (std::move (chains)));
 
     CHECK (fixture.shim->init (nullptr) == ASIOTrue);
     CHECK_EQ (fixture.create(), ASE_OK);
@@ -425,7 +472,7 @@ TEST_CASE (chain_edits_apply_immediately_only_when_idle)
     CHECK (fixture.shim->init (nullptr) == ASIOTrue);
 
     fixture.shim->settings() = Settings{};
-    fixture.shim->settings().monitors.slots.push_back ({ "Z:/missing-plugin.vst3", "", false, 1.0f });
+    fixture.shim->settings().chains[0].slots.push_back ({ "Z:/missing-plugin.vst3", "", false, 1.0f });
 
     // No buffers open: the edit is applied to the live chain at once.
     CHECK (fixture.shim->reloadChainIfIdle());
@@ -434,7 +481,7 @@ TEST_CASE (chain_edits_apply_immediately_only_when_idle)
 
     // With buffers created the chain must not change under the host.
     CHECK (fixture.create() == ASE_OK);
-    fixture.shim->settings().monitors.slots.push_back ({ "Z:/another-missing-plugin.vst3", "", false, 1.0f });
+    fixture.shim->settings().chains[0].slots.push_back ({ "Z:/another-missing-plugin.vst3", "", false, 1.0f });
     CHECK (! fixture.shim->reloadChainIfIdle());
     CHECK_EQ (fixture.shim->getVstChain (0)->getNumSlots(), 1);
 }
@@ -527,17 +574,20 @@ TEST_CASE (settings_round_trip_and_corrupt_recovery)
     file.deleteFile();
 }
 
-TEST_CASE (settings_round_trips_profiles_and_slots)
+TEST_CASE (settings_round_trips_chains_and_slots)
 {
     const auto file = juce::File::createTempFile (".json");
     Settings settings;
     settings.realDriverName = "MOTU M Series";
-    settings.activeProfile = "headphones";
+    settings.activeChain = 1;
     settings.fadeMs = 35;
     settings.outputTrimDb = -2.5;
-    settings.monitors.slots.push_back ({ "C:/monitors.vst3", "AAAA", false, 0.8f });
-    settings.monitors.slots[0].name = "Corrective EQ";
-    settings.headphones.slots.push_back ({ "C:/headphones.vst3", "BBBB", true, 1.0f });
+    settings.chains[0].name = "Monitors";
+    settings.chains[0].slots.push_back ({ "C:/monitors.vst3", "AAAA", false, 0.8f });
+    settings.chains[0].slots[0].name = "Corrective EQ";
+    settings.chains[1].name = "HD 600";
+    settings.chains[1].slots.push_back ({ "C:/headphones.vst3", "BBBB", true, 1.0f });
+    settings.chains.push_back ({ "HD 800", {} });
 
     std::string error;
     CHECK (settings.saveToFile (file, error));
@@ -546,16 +596,19 @@ TEST_CASE (settings_round_trips_profiles_and_slots)
     const auto loaded = Settings::loadFromFile (file, error);
     CHECK (error.empty());
     CHECK_EQ (loaded.realDriverName, std::string ("MOTU M Series"));
-    CHECK_EQ (loaded.activeProfile, std::string ("headphones"));
+    CHECK_EQ (loaded.activeChain, 1);
     CHECK_EQ (loaded.fadeMs, 35);
     CHECK_NEAR (loaded.outputTrimDb, -2.5, 1e-9);
-    CHECK_EQ (loaded.monitors.slots.size(), static_cast<std::size_t> (1));
-    CHECK_EQ (loaded.headphones.slots.size(), static_cast<std::size_t> (1));
-    CHECK_EQ (loaded.monitors.slots[0].path, std::string ("C:/monitors.vst3"));
-    CHECK_EQ (loaded.monitors.slots[0].stateBase64, std::string ("AAAA"));
-    CHECK_NEAR (loaded.monitors.slots[0].wetDry, 0.8f, 1e-6);
-    CHECK_EQ (loaded.monitors.slots[0].name, std::string ("Corrective EQ"));
-    CHECK (loaded.headphones.slots[0].bypassed);
+    CHECK_EQ (loaded.chains.size(), static_cast<std::size_t> (3));
+    CHECK_EQ (loaded.chains[1].name, std::string ("HD 600"));
+    CHECK_EQ (loaded.chains[2].name, std::string ("HD 800"));
+    CHECK_EQ (loaded.chains[0].slots.size(), static_cast<std::size_t> (1));
+    CHECK_EQ (loaded.chains[1].slots.size(), static_cast<std::size_t> (1));
+    CHECK_EQ (loaded.chains[0].slots[0].path, std::string ("C:/monitors.vst3"));
+    CHECK_EQ (loaded.chains[0].slots[0].stateBase64, std::string ("AAAA"));
+    CHECK_NEAR (loaded.chains[0].slots[0].wetDry, 0.8f, 1e-6);
+    CHECK_EQ (loaded.chains[0].slots[0].name, std::string ("Corrective EQ"));
+    CHECK (loaded.chains[1].slots[0].bypassed);
 
     file.deleteFile();
 }

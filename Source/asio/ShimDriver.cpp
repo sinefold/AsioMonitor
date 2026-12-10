@@ -1,12 +1,12 @@
 #include "asio/ShimDriver.h"
 
 #include "asio/DriverIds.h"
-#include "chain/ProfileChain.h"
+#include "chain/ChainBank.h"
+#include "chain/MonitorChain.h"
 #include "chain/VstChain.h"
 #include "config/Settings.h"
 #include "asio/RealDriverHost.h"
 #include "platform/DebugLog.h"
-#include "platform/HotKey.h"
 #include "ui/ControlPanel.h"
 #include "ui/TrayIcon.h"
 
@@ -48,13 +48,6 @@ ShimDriver::~ShimDriver()
     debugLog ("ShimDriver::~ShimDriver panel=%p chain=%p", static_cast<void*> (panel_.get()),
               static_cast<void*> (chain_.get()));
 
-    if (hotkey_ != nullptr)
-    {
-        hotkey_->setCallback ({});
-        hotkey_->unregister();
-    }
-
-    hotkey_.reset();
     tray_.reset();
     panel_.reset();
 
@@ -575,32 +568,6 @@ void ShimDriver::createUiObjects()
 {
     if (settings_.trayEnabled && tray_ == nullptr)
         tray_ = std::make_unique<TrayIcon> (*this, [this] { showControlPanel(); });
-
-    if (hotkey_ == nullptr)
-    {
-        hotkey_ = std::make_unique<GlobalHotKey>();
-        hotkey_->setCallback ([this] { toggleProfile(); });
-    }
-
-    if (settings_.hotkeyEnabled && ! hotkey_->isRegistered())
-    {
-        const HotKeySpec spec { settings_.hotkeyKeyCode, settings_.hotkeyModifiers };
-        std::string error;
-
-        if (! spec.isUsable() || ! hotkey_->registerHotKey (spec, error))
-        {
-            settings_.hotkeyEnabled = false;
-            std::string saveError;
-            settings_.save (saveError);
-            debugLog ("Global hotkey unavailable: %s", error.c_str());
-        }
-    }
-}
-
-void ShimDriver::toggleProfile()
-{
-    setActiveProfile (settings_.activeProfile == "headphones" ? 0 : 1);
-    refreshTray();
 }
 
 void ShimDriver::setTrayEnabled (bool enabled)
@@ -617,51 +584,6 @@ void ShimDriver::setTrayEnabled (bool enabled)
 
     startUi();
     refreshTray();
-}
-
-bool ShimDriver::setHotKey (const HotKeySpec& spec, std::string& error)
-{
-    if (! enableUi_)
-    {
-        error = "The user interface is disabled.";
-        return false;
-    }
-
-    if (hotkey_ == nullptr)
-    {
-        hotkey_ = std::make_unique<GlobalHotKey>();
-        hotkey_->setCallback ([this] { toggleProfile(); });
-    }
-
-    if (! hotkey_->registerHotKey (spec, error))
-        return false;
-
-    settings_.hotkeyKeyCode = spec.keyCode;
-    settings_.hotkeyModifiers = spec.modifiers;
-    settings_.hotkeyEnabled = true;
-
-    std::string saveError;
-
-    if (! settings_.save (saveError))
-    {
-        error = saveError;
-        hotkey_->unregister();
-        settings_.hotkeyEnabled = false;
-        return false;
-    }
-
-    return true;
-}
-
-void ShimDriver::disableHotKey()
-{
-    if (hotkey_ != nullptr)
-        hotkey_->unregister();
-
-    settings_.hotkeyEnabled = false;
-
-    std::string error;
-    settings_.save (error);
 }
 
 void ShimDriver::refreshTray()
@@ -696,7 +618,12 @@ DriverStatus ShimDriver::status() const
 std::vector<std::string> ShimDriver::availableDrivers()
 {
     RealDriverHost host;
-    return host.listDrivers();
+    auto drivers = host.listDrivers();
+
+    // Never offer the shim itself as the hardware driver to monitor.
+    drivers.erase (std::remove (drivers.begin(), drivers.end(), std::string ("SineFold Monitor")),
+                   drivers.end());
+    return drivers;
 }
 
 bool ShimDriver::updateRealDriverName (const std::string& name, std::string& error)
@@ -710,23 +637,32 @@ bool ShimDriver::saveSettings (std::string& error)
     return settings_.save (error);
 }
 
-void ShimDriver::setActiveProfile (int index)
+void ShimDriver::setActiveChain (int index)
 {
-    if (auto* profile = dynamic_cast<ProfileChain*> (chain_.get()))
+    if (settings_.chains.empty())
+        return;
+
+    index = std::clamp (index, 0, static_cast<int> (settings_.chains.size()) - 1);
+    settings_.activeChain = index;
+
+    // When a structural edit is waiting for the next reconnect, the live bank
+    // can hold fewer chains than the settings. Persist the choice and leave the
+    // audio on the chain that is currently loaded.
+    if (auto* bank = dynamic_cast<ChainBank*> (chain_.get()))
     {
-        profile->setActiveProfile (index == 1 ? Profile::Headphones : Profile::Monitors);
-        settings_.activeProfile = index == 1 ? "headphones" : "monitors";
-        std::string error;
-        settings_.save (error);
+        if (index < bank->numChains())
+            bank->setActiveChain (index);
     }
 
+    std::string error;
+    settings_.save (error);
     refreshTray();
 }
 
 void ShimDriver::setChainBypassed (bool bypassed)
 {
-    if (auto* profile = dynamic_cast<ProfileChain*> (chain_.get()))
-        profile->setBypassed (bypassed);
+    if (auto* bank = dynamic_cast<ChainBank*> (chain_.get()))
+        bank->setBypassed (bypassed);
 }
 
 void ShimDriver::setFadeMs (int fadeMs)
@@ -734,8 +670,8 @@ void ShimDriver::setFadeMs (int fadeMs)
     fadeMs = std::clamp (fadeMs, 0, 1000);
     settings_.fadeMs = fadeMs;
 
-    if (auto* profile = dynamic_cast<ProfileChain*> (chain_.get()))
-        profile->setFadeMs (fadeMs);
+    if (auto* bank = dynamic_cast<ChainBank*> (chain_.get()))
+        bank->setFadeMs (fadeMs);
 
     std::string error;
     settings_.save (error);
@@ -753,10 +689,37 @@ void ShimDriver::setOutputTrimDb (double decibels)
 
 VstChain* ShimDriver::getVstChain (int index) const
 {
-    if (auto* profile = dynamic_cast<ProfileChain*> (chain_.get()))
-        return dynamic_cast<VstChain*> (profile->getChain (index));
+    if (auto* bank = dynamic_cast<ChainBank*> (chain_.get()))
+    {
+        auto* chain = bank->getChain (index);
+
+        if (auto* monitor = dynamic_cast<MonitorChain*> (chain))
+            return &monitor->vstChain();
+
+        return dynamic_cast<VstChain*> (chain);
+    }
 
     return nullptr;
+}
+
+EqProcessor* ShimDriver::getEqProcessor (int index) const
+{
+    if (auto* bank = dynamic_cast<ChainBank*> (chain_.get()))
+    {
+        if (auto* monitor = dynamic_cast<MonitorChain*> (bank->getChain (index)))
+            return &monitor->eq();
+    }
+
+    return nullptr;
+}
+
+void ShimDriver::syncEqSettings (int index)
+{
+    if (index < 0 || index >= static_cast<int> (settings_.chains.size()))
+        return;
+
+    if (auto* eq = getEqProcessor (index))
+        eq->setSettings (settings_.chains[static_cast<std::size_t> (index)].eq);
 }
 
 ASIOError ShimDriver::openRealDriverPanel()
@@ -962,16 +925,25 @@ void ShimDriver::buildChainFromSettings()
     outputGain_.store (static_cast<float> (std::pow (10.0, settings_.outputTrimDb / 20.0)),
                        std::memory_order_relaxed);
 
-    auto monitors = std::make_unique<VstChain> (settings_.monitors.slots);
-    auto headphones = std::make_unique<VstChain> (settings_.headphones.slots);
-    auto profile = std::make_unique<ProfileChain> (std::move (monitors), std::move (headphones));
+    std::vector<std::unique_ptr<OutputChain>> chains;
 
-    profile->setFadeMs (settings_.fadeMs);
-    profile->setActiveProfile (settings_.activeProfile == "headphones"
-                                   ? Profile::Headphones
-                                   : Profile::Monitors);
+    if (settings_.chains.empty())
+    {
+        chains.push_back (std::make_unique<NullChain>());
+    }
+    else
+    {
+        chains.reserve (settings_.chains.size());
 
-    setChain (std::move (profile));
+        for (const auto& chain : settings_.chains)
+            chains.push_back (std::make_unique<MonitorChain> (chain.slots, chain.eq));
+    }
+
+    auto bank = std::make_unique<ChainBank> (std::move (chains));
+    bank->setFadeMs (settings_.fadeMs);
+    bank->setActiveChain (settings_.activeChain);
+
+    setChain (std::move (bank));
 
     chainGeneration_.fetch_add (1, std::memory_order_acq_rel);
 }

@@ -1,26 +1,28 @@
 # SineFold Monitor - Design
 
 **Date:** 2026-12-09
-**Status:** Implemented through Phase 3 (full panel, tray and hotkey); Phase 4 hardening pending
+**Status:** Implemented through Phase 3 (full panel, tray, named chains and the
+native zero-latency per-chain EQ); Phase 4 hardening pending
 **Project:** `H:\Projects\SineFoldMonitor`
 
 ## Current status
 
 - Phase 0/1 complete: pass-through ASIO shim, zero-copy buffers, registration,
   install scripts, degraded startup.
-- Phase 2 complete: VST3 chain, monitors/headphones profiles, pinned latency,
+- Phase 2 complete: VST3 chain, named chains, pinned latency,
   fail-open, sample-rate dry gate.
 - Phase 3 complete: in-process control panel on the host's control-panel thread,
-  device/profile/chain/status controls, plugin editors, save chain state,
-  output trim, drag reorder, per-slot bypass, tray switching and a configurable
-  global hotkey.
-- Headless suite: 34 cases, 318 checks, 0 failures.
+  device/chain/status controls, plugin editors, save chain state,
+  output trim, drag reorder, per-slot bypass, chain add/remove/rename,
+  configuration and chain import/export, tray switching, and a native
+  zero-latency EQ per chain with an Oratory1990-compatible ten-band editor.
+- Headless suite: 59 cases, 470 checks, 0 failures.
 - Hardware smoke test against MOTU M Series: 6 in / 2 out, 48 kHz, 256-frame
   buffer, 100+ callbacks, reported latency 305 in / 342 out samples with a
   test chain loaded.
 - Installed and registered on this machine. `sinefold_hosttest --registered`
   loads the driver through `HKLM\SOFTWARE\ASIO` and runs the MOTU stream.
-- Not yet done: manual Dorico/Bitwig/Eclectic matrix, hotkey/tray, install
+- Not yet done: manual Dorico/Bitwig/Eclectic matrix, tray, install
   testing on a clean machine, crash matrix.
 
 ## Intent
@@ -36,8 +38,13 @@ The first user is the author. The design should not prevent later distribution, 
 - Register as a normal ASIO driver visible to 64-bit ASIO hosts on Windows 10/11.
 - Load and drive a selected real ASIO driver (MOTU M2 first).
 - Host a VST3 effect chain on the output path, in-process, with editors available from the control panel.
-- Provide two independently configured profiles: monitors and headphones.
-- Switch profiles manually, without a click, from the control panel and a global hotkey.
+- Provide a native, zero-latency EQ on every chain that accepts the parameters
+  of an Oratory1990 corrective profile (peaking and shelving bands with
+  frequency, gain and Q), so correction does not require a VST.
+- Provide any number of independently configured named chains (for example one
+  per headphone model).
+- Switch chains manually, without a click, from the control panel or the tray
+  icon.
 - Preserve input signals bit-exactly.
 - Add no buffering of its own; added latency is only the chain's own latency.
 - Fail open: a chain problem produces dry audio, never silence.
@@ -90,8 +97,8 @@ SineFoldMonitorAsio.dll          (in the host process)
   +-- AsioDriver        implements IASIO, forwards the real buffer pointers
   +-- RealDriverHost    loads the MOTU ASIO DLL, owns the real IASIO*
   +-- Router            bridges the real callback to the host callback
-  +-- Chain             VST3 slots for the active profile
-  +-- ProfileManager    monitors/headphones state and switching
+  +-- ChainBank         named chains, active-chain crossfade and switching
+  +-- MonitorChain      VST3 slots followed by the native zero-latency EQ
   +-- Settings          JSON configuration
   +-- ControlPanel      HWND opened through controlPanel()
         |
@@ -115,7 +122,7 @@ The cost is crash isolation: a plugin that crashes the process takes the DAW wit
 5. `start()` starts the real driver. The real driver calls the shim's `bufferSwitch`/`bufferSwitchTimeInfo` from its audio thread.
 6. On each real callback:
    - Call the host's `bufferSwitch` (or `bufferSwitchTimeInfo`) with the same double-buffer index and time info. The host reads and writes the real driver's buffers directly.
-   - Run the active profile's VST3 chain on output channels 1-2, in place.
+   - Run the active chain's VST3 slots on output channels 1-2, in place.
    - Return to the real driver, which sends the buffers to hardware.
 7. `stop()`, `disposeBuffers()`, `release()` and the real driver's release are forwarded in order.
 
@@ -130,11 +137,14 @@ Because the host callback happens inside the real callback and shares the hardwa
 - The chain is stereo and processes real output channels 1-2 (zero-based 0-1). Other output channels pass through untouched.
 - Input channels are read by the host directly from the real driver's input buffers and are never processed.
 - A dry path is bit-exact: if the chain is empty, inactive or failed open, the shim does not touch the buffers at all. Only an active chain pays the cost of format conversion and processing.
+- Each chain ends with a native EQ: ten RBJ biquads in series (peaking and low/high shelf), with the same Q convention as AutoEq/JUCE, so Oratory1990-style values give the expected response. The EQ has no oversampling, no look-ahead and no latency. It is always present (there is no EQ bypass), but it is skipped when every band gain and the preamp are 0 dB, keeping an otherwise empty chain bit-exact.
+- The EQ preamp is applied before the bands. The panel graphs the summed response, fills the part above 0 dB and reports the maximum overshoot; Normalise sets the preamp so that maximum lands at 0 dB.
+- EQ parameters live in atomics and are picked up at a block boundary. Editing the EQ does not require a reconnect, unlike adding, removing or reordering VST slots.
 - The driver never changes the host's buffer size. It forwards the host's request to the real driver. If the real driver cannot accept it, `createBuffers` fails and the host shows the error. The control panel exposes the real driver's control panel for buffer-size changes.
 - Sample rate changes are forwarded. A reset request from the real driver is forwarded to the host as `kAsioResetRequest`. If the real driver changes rate under a running stream, the chain is gated dry (`chainPrepared_ = false`) and is not re-prepared on the audio thread. The host's next `createBuffers` prepares it again. This avoids allocation on the audio thread and satisfies the "breaks after a sample-rate change" anti-goal.
 - `getSamplePosition` is forwarded.
-- `getLatencies` reports the real driver's input latency and the real output latency plus the pinned chain latency. The pinned value is the maximum latency of the two configured profiles, not the active one. The active profile is delayed to that same value even when dry, so reported latency and audible timing do not move when switching or failing open. `kAsioLatenciesChanged` is sent only when the configured chain changes the pinned value.
-- The profile switch runs a 20 ms equal-power fade between the two chain outputs to avoid clicks. Both profiles are loaded at `start()` so switching does not allocate or load plugins on the audio thread.
+- `getLatencies` reports the real driver's input latency and the real output latency plus the pinned chain latency. The pinned value is the maximum latency of all configured chains, not the active one. The active chain is delayed to that same value even when dry, so reported latency and audible timing do not move when switching or failing open. `kAsioLatenciesChanged` is sent only when the configured chains change the pinned value.
+- A chain switch runs a 20 ms equal-power fade between the two chain outputs to avoid clicks. All chains are loaded at `start()` so switching does not allocate or load plugins on the audio thread.
 - If the matched latency exceeds 10 ms, the control panel warns.
 
 ### Threading
@@ -154,7 +164,7 @@ Driver-to-host messages (the real driver calling the shim's `asioMessage` callba
 
 ### VST3 hosting
 
-JUCE `AudioPluginFormatManager` with the GUI-enabled VST3 format (`addDefaultFormatsToManager`), so plugin editors can be opened from the control panel. Each profile is an ordered list of slots:
+JUCE `AudioPluginFormatManager` with the GUI-enabled VST3 format (`addDefaultFormatsToManager`), so plugin editors can be opened from the control panel. Each chain is an ordered list of slots:
 
 ```
 Slot { pluginPath, pluginState, bypassed, wetDry, name }
@@ -162,7 +172,7 @@ Slot { pluginPath, pluginState, bypassed, wetDry, name }
 
 `name` is an optional user label for the chain list; when it is empty the panel shows the loaded plugin's name, or the bundle's file name when the plugin did not load.
 
-The chain prepares all slots with the current sample rate and maximum buffer size from the real driver. Processing is in place, stereo, with the plugin's reported latency queried after preparation.
+The chain prepares all slots with the current sample rate and maximum buffer size from the real driver. Processing is in place, stereo, with the plugin's reported latency queried after preparation. A plug-in that exposes auxiliary or sidechain input buses (for example ZL Equalizer) is processed through a prepared buffer sized to `max(total inputs, total outputs)` channels, with the auxiliary inputs silent; JUCE requires that buffer shape, and a two-channel buffer makes such plug-ins output silence.
 
 Plugin scanning is incremental on the panel's message thread: a cached `KnownPluginList` in `%APPDATA%\SineFold\Monitor\known-plugins.xml` is shown immediately, and a `juce::PluginDirectoryScanner` re-checks the VST3 default locations in small timer slices (a "Rescan" forces a full reload). Querying a plugin loads it in-process, so a misbehaving plugin can take the host down; files that crash during a scan are blacklisted through `dead-mans-pedal.txt`. The driver itself never scans: it loads only the paths stored in settings. A failed load marks the slot unavailable and passes audio through it. A separate control-panel executable is not required for v1; settings and the panel live in-process on the driver's UI thread.
 
@@ -172,38 +182,70 @@ Plugin scanning is incremental on the panel's message thread: a cached `KnownPlu
 
 ```json
 {
-  "version": 1,
+  "version": 3,
   "realDriverName": "MOTU M Series",
-  "activeProfile": "monitors",
+  "activeChain": 0,
   "fadeMs": 20,
   "outputTrimDb": 0.0,
-  "profiles": {
-    "monitors": {
+  "trayEnabled": true,
+  "chains": [
+    {
       "name": "Monitors",
       "slots": [
         { "path": "C:/.../Pro-Q 3.vst3", "state": "...", "bypassed": false, "name": "Corrective EQ" }
-      ]
+      ],
+      "eq": {
+        "preampDb": 0.0,
+        "bands": [
+          { "type": "peak", "frequency": 40, "gainDb": -4.6, "q": 0.6 },
+          { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 }
+        ]
+      }
     },
-    "headphones": {
+    {
       "name": "Headphones",
       "slots": []
     }
-  }
+  ]
 }
 ```
 
-Settings are written atomically (temporary file + replace). Invalid or missing settings produce a valid default with the chain empty and the real driver unset; the control panel explains what is missing.
+Settings are written atomically (temporary file + replace). Version 1 files
+with `activeProfile` and `profiles` are migrated to the chain list on load.
+Invalid or missing settings produce a valid default with empty chains and the
+real driver unset; the control panel explains what is missing. A missing `eq`
+object loads the neutral ten-band layout, and missing bands are filled from
+that same default, so older files and imported chains keep working.
+
+Standalone EQ profiles use `"format": "sinefold-eq"`, a `name` and the same
+`eq` object. The profile reader also accepts a bare `preampDb`/`bands` object
+or the `eq` member of a chain/configuration file. An Oratory example ships as
+`profiles/Oratory1990-ATH-M50X.json`.
 
 ### Control panel
 
 Opened from the host's ASIO control-panel button, on the driver-owned UI thread. It also opens in degraded mode so the user can see why the real driver is missing.
 
 - **Device:** choose the real ASIO driver, show its sample rate/buffer/latency, open the real driver's control panel.
-- **Chain:** add slots from a browser that lists the installed VST3s, remove/reorder slots, open plugin editors (button, double-click or context menu), rename slots, bypass slots, show load errors. Chain edits apply at once while the host has no buffers open and otherwise at the next reconnect; plugin state is captured automatically before the rebuild, when an editor closes, and when slots are added or reordered. A chain-wide A/B bypass keeps the pinned delay.
-- **Profiles:** edit monitors and headphones chains, switch active profile, set fade time, output trim, show latency and clip state.
+- **Chain:** choose the active chain; add, rename or remove chains; add slots
+  from a browser that lists the installed VST3s, remove/reorder slots, open
+  plugin editors (button, double-click or context menu), rename slots, bypass
+  slots, show load errors. Chain edits apply at once while the host has no
+  buffers open and otherwise at the next reconnect; plugin state is captured
+  automatically before the rebuild, when an editor closes, and when slots are
+  added or reordered. A chain-wide A/B bypass keeps the pinned delay.
+- **EQ:** a card above the plug-in list shows the active chain's native EQ:
+  response graph, overshoot above 0 dB, preamp, Normalise and ten band editors
+  with Oratory1990 filter types. It is always active and always processes after
+  the VST slots; edits apply immediately under a running stream. **Import** and
+  **Export** transfer a standalone `sinefold-eq` JSON profile; chain and
+  configuration transfer keep embedding the same EQ object.
+- **Switching:** fade time and output trim controls, latency and clip state.
+- **Transfer:** export or import the complete configuration, or one chain as a
+  standalone JSON file.
 - **Status:** chain loaded/bypassed/failed, real driver connected, last error.
 
-Switching is also available through a global hotkey owned by the driver's hidden message window, and through a tray icon if the host allows it.
+Switching is also available through a tray icon if the host allows it.
 
 ### Failure behavior
 
@@ -211,7 +253,7 @@ Switching is also available through a global hotkey owned by the driver's hidden
 - Real driver disappears or stops: forward the notification; audio cannot continue without hardware, so report the error. Do not silently switch to another device.
 - A plugin fails to load or prepare: bypass that slot, keep the rest of the chain running, show the error.
 - The whole chain fails: bypass the chain, pass audio through dry, show the error. Never mute the host.
-- A profile is missing: use the empty chain for that profile.
+- A chain is missing: fall back to an empty chain.
 - Settings are corrupt: back up the file, start with an empty chain, report it.
 
 ### Driver registration and installation
@@ -242,9 +284,13 @@ A small lock-free ring buffer on the audio thread is drained by the message thre
 - Sample-rate and buffer-size queries are forwarded.
 - Reset and latency-change messages are forwarded.
 - A missing real driver yields degraded init, zero channels and a useful error.
-- Profile switching crossfades and does not click.
+- Chain switching crossfades and does not click.
 - Missing plugin leaves the slot bypassed and audio flowing.
-- `getLatencies` reports real latency plus the pinned maximum profile latency.
+- `getLatencies` reports real latency plus the pinned maximum chain latency.
+- The native EQ matches the RBJ/AutoEq response for peak and shelf bands, is
+  bit-exact when neutral, scales by the preamp, normalises to 0 dB peak, and
+  accepts parameter changes while a stream is running. An EQ-only chain is
+  active but reports zero latency.
 - Settings round-trip and corrupt-settings recovery.
 - Registration functions produce the expected registry values (tested against a temporary key).
 
@@ -255,7 +301,7 @@ A small lock-free ring buffer on the audio thread is drained by the message thre
 - A recorded take is bit-identical to the input (no correction printed).
 - Buffer sizes 64/128/256/512 and sample rates 44.1/48/96 kHz.
 - Pull the USB cable, close and reopen the host, change sample rate while running.
-- Switch profiles while audio is playing; no click, no crash.
+- Switch chains while audio is playing; no click, no crash.
 - Verify reported latency against a loopback measurement.
 
 ## Phases
@@ -270,13 +316,15 @@ CMake project, presets, JUCE and ASIO SDK submodules, test runner, docs. Exit: `
 
 **Status:** implemented and covered by the headless suite. Manual host integration is pending installation.
 
-### Phase 2 - Chain and profiles
+### Phase 2 - Chain and named chains
 
-VST3 chain, two profiles, fade switching, latency reporting, fail-open. Exit: a corrective EQ is audible in all three apps and a recorded take is unprocessed.
+VST3 chain, user-named chains, fade switching, latency reporting, fail-open. Exit: a corrective EQ is audible in all three apps and a recorded take is unprocessed.
 
 ### Phase 3 - Control panel and settings
 
-Device/chain/profile UI, plugin editors, persistence, hotkey/tray switching. Exit: the user can configure the whole tool without editing JSON.
+Device/chain UI, plugin editors, persistence, chain and configuration
+import/export, tray switching. Exit: the user can configure the whole tool
+without editing JSON.
 
 ### Phase 4 - Hardening
 
@@ -287,7 +335,7 @@ Sample-rate/buffer churn, device disconnect, plugin failures, long-run stability
 | Risk | Mitigation |
 |------|------------|
 | Plugin crash takes down the DAW | Start with known-good EQ plugins; design the chain boundary so an out-of-process engine can replace it later |
-| Added latency unpleasant | Prefer minimum-phase EQ; match profile latencies; warn above 10 ms; keep no buffers of our own |
+| Added latency unpleasant | Prefer minimum-phase EQ; match chain latencies; warn above 10 ms; keep no buffers of our own |
 | Real driver rejects our buffer size | Forward exactly; expose the real control panel; fail with a clear error |
 | Host refuses the virtual driver | Test Dorico/Bitwig/Eclectic early in Phase 1, before DSP work |
 | Chain edits glitch audio | Publish changes at buffer boundaries; never load/allocate on the audio thread |
@@ -301,7 +349,13 @@ Sample-rate/buffer churn, device disconnect, plugin failures, long-run stability
 - In-process chain hosting for v1. Out-of-process only if crash isolation or multi-client becomes a requirement.
 - Output-only processing; inputs bit-exact.
 - Stereo chain on output channels 1-2; other channels pass through.
-- Two profiles, manual switch, 20 ms fade, latency pinned to the maximum profile latency.
+- User-named chains (any number), manual switch, 20 ms fade, latency pinned to the maximum chain latency.
+- Chains and the complete configuration can be exported to and imported from JSON; a chain import adds a uniquely named chain.
+- A native ten-band EQ is built into every chain and runs after the VST slots.
+  It uses RBJ biquad coefficients with the AutoEq/JUCE Q convention, targeted at
+  Oratory1990 profiles, and is zero latency. It has no bypass; a neutral EQ is
+  skipped for bit-exactness. Its parameters apply immediately at a block
+  boundary, unlike structural VST changes.
 - Degraded init when the real driver is missing, so the control panel remains reachable.
 - The panel opens on the host's ASIO control-panel thread; v1 assumes that thread pumps messages (true for Dorico, Bitwig and Eclectic).
 - Dry path is bit-exact; an active chain converts through float.

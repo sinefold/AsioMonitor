@@ -1,8 +1,10 @@
 #include "ui/TrayIcon.h"
 
 #include "asio/ShimDriver.h"
+#include "config/ChainModel.h"
 #include "platform/DebugLog.h"
 
+#include <algorithm>
 #include <cmath>
 #include <utility>
 
@@ -10,6 +12,8 @@ namespace sinefold
 {
 namespace
 {
+
+constexpr int openPanelMenuId = 10000;
 
 juce::Image makeIconImage()
 {
@@ -49,10 +53,14 @@ TrayIcon::TrayIcon (ShimDriver& driver, std::function<void()> openPanel)
 
 void TrayIcon::refresh()
 {
-    const auto profile = driver_.settings().activeProfile == "headphones"
-                             ? "Headphones"
-                             : "Monitors";
-    setIconTooltip (juce::String ("SineFold Monitor - ") + profile);
+    const auto& settings = driver_.settings();
+    const auto active = settings.chains.empty()
+                            ? 0
+                            : std::clamp (settings.activeChain, 0,
+                                          static_cast<int> (settings.chains.size()) - 1);
+
+    setIconTooltip (juce::String ("SineFold Monitor - ")
+                    + juce::String (chainName (settings, active)));
 }
 
 void TrayIcon::mouseDown (const juce::MouseEvent&)
@@ -62,25 +70,35 @@ void TrayIcon::mouseDown (const juce::MouseEvent&)
 
 void TrayIcon::showMenu()
 {
-    const auto headphones = driver_.settings().activeProfile == "headphones";
+    const auto& settings = driver_.settings();
+    const auto active = settings.chains.empty()
+                            ? -1
+                            : std::clamp (settings.activeChain, 0,
+                                          static_cast<int> (settings.chains.size()) - 1);
 
     juce::PopupMenu menu;
-    menu.addItem (1, "Monitors", true, ! headphones);
-    menu.addItem (2, "Headphones", true, headphones);
+
+    for (int i = 0; i < static_cast<int> (settings.chains.size()); ++i)
+        menu.addItem (i + 1, juce::String (chainName (settings, i)), true, i == active);
+
     menu.addSeparator();
-    menu.addItem (3, "Open control panel");
+    menu.addItem (openPanelMenuId, "Open control panel");
 
     menu.showMenuAsync (juce::PopupMenu::Options(),
                         [this] (int result)
                         {
-                            if (result == 1 || result == 2)
+                            if (result == openPanelMenuId)
                             {
-                                driver_.setActiveProfile (result - 1);
-                                refresh();
+                                if (openPanel_)
+                                    openPanel_();
+
+                                return;
                             }
-                            else if (result == 3 && openPanel_)
+
+                            if (result > 0)
                             {
-                                openPanel_();
+                                driver_.setActiveChain (result - 1);
+                                refresh();
                             }
                         });
 }

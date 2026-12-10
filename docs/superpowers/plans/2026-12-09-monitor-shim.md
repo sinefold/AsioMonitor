@@ -4,7 +4,7 @@
 
 **Goal:** Build a Windows virtual ASIO driver that hosts a monitoring VST3 chain between an ASIO host and a real interface, without processing inputs.
 
-**Architecture:** A user-mode COM DLL implements `IASIO`, loads the real ASIO driver, and passes the real driver's buffer pointers straight through to the host. The host fills outputs, then the shim runs the active profile's chain in place before returning to the real driver. Two profiles share a pinned maximum latency; the dry path is bit-exact.
+**Architecture:** A user-mode COM DLL implements `IASIO`, loads the real ASIO driver, and passes the real driver's buffer pointers straight through to the host. The host fills outputs, then the shim runs the active named chain in place before returning to the real driver. All chains share a pinned maximum latency; the dry path is bit-exact.
 
 **Tech Stack:** C++17, CMake 3.27+, JUCE 8.0.15, Steinberg ASIO SDK 2.3, Visual Studio 2026, Windows 10/11 x64.
 
@@ -27,7 +27,7 @@
 1. **`controlPanel()` from the host's UI thread.** A reasonable person expects the panel and plugin editors to open and stay responsive in Dorico, Bitwig and Eclectic. v1 creates the panel on the calling thread; all three targets call it from their GUI thread and pump messages. Manual verification is required, with a helper-process fallback if a host does not pump.
 2. **Missing or wrong real driver.** A reasonable person expects the host to still show the device and explain the problem. `init` must succeed degraded with zero channels, not fail and hide the control panel.
 3. **Sample-rate change under a running stream.** A reasonable person expects dry audio at the new rate, not silence or a crash. The chain is gated dry and never prepared on the audio thread.
-4. **Profile switch.** A reasonable person expects no click and no timing jump. Both profiles are prepared, the inactive one is faded, and reported/actual latency is pinned to the maximum.
+4. **Chain switch.** A reasonable person expects no click and no timing jump. Every chain is prepared, the target chain is faded in, and reported/actual latency is pinned to the maximum.
 5. **Sample format.** A reasonable person expects the dry path to stay bit-exact and the chain to work on Int32 or Float64 interfaces. Unsupported formats bypass the chain rather than emit garbage.
 
 ---
@@ -132,7 +132,7 @@
 **Files:**
 - Test: `tests/ShimDriverTests.cpp`
 
-- [x] Run `ctest --preset win-x64`. Expected: all cases pass (currently `34 cases, 318 checks`).
+- [x] Run `ctest --preset win-x64`. Expected: all cases pass (currently `59 cases, 470 checks`).
 - [x] Confirm release output: `build/win-x64/Release/SineFoldMonitorAsio.dll`.
 
 ### Task 8: Install and host matrix (manual)
@@ -151,35 +151,34 @@
 
 ---
 
-## Phase 2 - Chain and profiles
+## Phase 2 - Chain and named chains
 
-### Task 9: Profile chain with pinned latency and fade
+### Task 9: Chain bank with pinned latency and fade
 
 **Files:**
-- Create: `Source/chain/ProfileChain.h`, `Source/chain/ProfileChain.cpp`
-- Test: `tests/ProfileChainTests.cpp`
+- Create: `Source/chain/ChainBank.h`, `Source/chain/ChainBank.cpp`
+- Test: `tests/ChainBankTests.cpp`
 
 **Interfaces:**
 - Produces:
   ```cpp
-  enum class Profile { Monitors, Headphones };
-
-  class ProfileChain final : public OutputChain {
+  class ChainBank final : public OutputChain {
   public:
-      ProfileChain(std::unique_ptr<OutputChain> monitors,
-                   std::unique_ptr<OutputChain> headphones);
+      explicit ChainBank(std::vector<std::unique_ptr<OutputChain>> chains);
       void prepare(double sampleRate, int maxBlockSize) override;
       void process(float* left, float* right, int numSamples) noexcept override;
-      int latencySamples() const noexcept override; // max(monitors, headphones)
-      bool isActive() const noexcept override;      // either profile active
-      void setActiveProfile(Profile profile) noexcept; // audio-thread safe
+      int latencySamples() const noexcept override; // max over all chains
+      bool isActive() const noexcept override;      // any chain active
+      void setActiveChain(int index) noexcept;      // audio-thread safe
       void setFadeMs(int fadeMs) noexcept;
+      int numChains() const noexcept;
+      OutputChain* getChain(int index) const noexcept;
   };
   ```
-- Behavior: inactive profile is still processed during a fade; the active profile is delayed to the pinned maximum; both profiles are prepared in `prepare`; switch requests are atomic and consumed at buffer boundaries.
+- Behavior: only the active chain is processed outside a fade; the active and requested chains are both processed during a fade; each chain is delayed to the pinned maximum; every chain is prepared in `prepare`; switch requests are atomic and consumed at buffer boundaries.
 
 - [x] Write failing tests: pinned latency is the max; switching produces a monotonic crossfade; no sample exceeds the source range; both-inactive returns false.
-- [x] Implement `ProfileChain` with a preallocated fade ramp.
+- [x] Implement `ChainBank` with a preallocated fade ramp.
 - [x] Run tests. Expected: pass.
 
 ### Task 10: VST3 chain
@@ -216,31 +215,31 @@
 - [x] Implement `VstChain`; verified by loading `Fullsend Curve.vst3` through `SINEFOLD_TEST_VST3`.
 - [x] Run tests. Expected: pass.
 
-### Task 11: Settings for chain and profiles
+### Task 11: Settings for chains
 
 **Files:**
 - Modify: `Source/config/Settings.h`, `Source/config/Settings.cpp`
 - Test: `tests/ShimDriverTests.cpp::settings_round_trip_and_corrupt_recovery`
 
 **Interfaces:**
-- Produces: `Settings { realDriverName; activeProfile; fadeMs; outputTrimDb; ProfileSettings monitors, headphones; }`; `ProfileSettings { std::vector<PluginSlot> slots; }`.
+- Produces: `Settings { realDriverName; std::vector<ChainSettings> chains; int activeChain; fadeMs; outputTrimDb; trayEnabled; }`; `ChainSettings { std::string name; std::vector<PluginSlotSettings> slots; }`.
 
-- [x] Write failing nested round-trip test (two profiles, two slots, state strings).
-- [x] Implement serialization; keep unknown keys ignored; corrupt file still recovers.
+- [x] Write failing round-trip test (three named chains, slots, state strings).
+- [x] Implement serialization; migrate version 1 `profiles`; corrupt file still recovers.
 - [x] Run tests. Expected: pass.
 
 ### Task 12: Wire chain into the driver
 
 **Files:**
 - Modify: `Source/asio/ShimDriver.cpp`
-- Test: `tests/ShimDriverTests.cpp::profile_switch_keeps_latency_pinned`
+- Test: `tests/ShimDriverTests.cpp::driver_reports_pinned_chain_latency`
 
 **Interfaces:**
-- Uses: `ProfileChain`, `VstChain`, `Settings`.
-- `init` builds both profiles; `createBuffers` prepares; `getLatencies` uses `ProfileChain::latencySamples()`.
+- Uses: `ChainBank`, `VstChain`, `Settings`.
+- `init` builds every chain; `createBuffers` prepares; `getLatencies` uses `ChainBank::latencySamples()`.
 
 - [x] Write failing test using two fake chains: reported latency is the max and does not change on switch.
-- [x] Wire `ProfileChain` as the default chain; keep `NullChain` for degraded mode.
+- [x] Wire `ChainBank` as the default chain; keep `NullChain` for degraded mode.
 - [x] Run tests. Expected: pass.
 
 ---
@@ -274,23 +273,52 @@
 - [x] Apply chain edits immediately when the host has no buffers open, and load plugins through the GUI-enabled VST3 format so editors open.
 - [x] Re-show hidden editor windows and capture plugin state before rebuilds, on editor close, and on add/reorder.
 - [x] Chain list shows plugin names, double-click opens the editor, right-click renames a slot, and drag reordering drives the list from a mouse listener (ListBox rows handle their own mouse events).
-- [x] Profiles: switch monitors/headphones, fade time, latency and chain state.
+- [x] Chains: switch the active chain, fade time, latency and chain state.
+- [x] Add/remove/rename chains and import/export chains and the configuration.
 - [x] Status: real driver, channels, buffer, rate, latency, error text.
 - [x] Save settings on change; tell the user to restart the host after changing the real driver.
 - [x] Add output trim and a **Save chain state** button for plugin state.
 - [x] Add bypass toggles and drag-reorder.
 - [x] Add a chain-wide A/B bypass that delays the dry path by the pinned latency.
 
-### Task 15: Hotkey and tray switching
+### Task 15: Tray switching and chain management
 
 **Files:**
-- Create: `Source/ui/TrayIcon.*`, `Source/platform/HotKey.*`
-- Modify: `Source/ui/ControlPanel.cpp`, `Source/config/Settings.cpp`
-- Test: manual
+- Create: `Source/ui/TrayIcon.*`
+- Modify: `Source/ui/ControlPanel.cpp`, `Source/config/Settings.cpp`, `Source/config/ChainModel.*`
+- Test: `tests/FeatureTests.cpp`
 
-- [x] Register a global hotkey; toggle monitors/headphones.
-- [x] Add a tray icon with the same toggle and "Open control panel".
-- [x] Persist the chosen hotkey and tray preference.
+- [x] Add a tray icon listing every chain and "Open control panel".
+- [x] Persist the active chain and tray preference.
+- [x] Add, remove and rename chains from the panel.
+- [x] Export/import the complete configuration and individual chains.
+- [x] Remove the global-shortcut feature and its persisted settings.
+
+### Task 15b: Native per-chain EQ
+
+**Files:**
+- Create: `Source/dsp/Eq.*`, `Source/chain/MonitorChain.*`, `Source/ui/EqPanel.*`
+- Modify: `Source/config/Settings.*`, `Source/asio/ShimDriver.*`,
+  `Source/ui/ControlPanel.cpp`, `Source/ui/SineFoldLookAndFeel.*`,
+  `CMakeLists.txt`
+- Test: `tests/EqTests.cpp`
+
+- [x] Add ten RBJ biquad bands per chain (PEAK, LOW_SHELF, HIGH_SHELF) using
+  the AutoEq/JUCE Q convention, plus a preamp. Zero latency, no bypass.
+- [x] Run the EQ after the VST slots in `MonitorChain`; a neutral EQ is skipped
+  so an empty chain stays bit-exact.
+- [x] Persist the EQ in settings and chain files, defaulting older files to the
+  neutral layout.
+- [x] Add the EQ card above the plug-in list: graph, above-0 dB shading and
+  overshoot readout, preamp, Normalise and ten band editors.
+- [x] Export/import a standalone EQ profile and ship an Oratory example
+  profile; chain and configuration transfer keep embedding the EQ.
+- [x] Process multi-input VST3s (auxiliary/sidechain buses) through a prepared
+  buffer sized to the plug-in's channel count, so plug-ins such as ZL
+  Equalizer do not silence the chain.
+- [x] Apply EQ edits to the live chain immediately, with no reconnect.
+- [x] Cover response accuracy, normalisation, neutral bit-exactness, live
+  parameter changes, JSON round-trips and zero latency in the headless suite.
 
 ---
 

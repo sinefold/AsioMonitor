@@ -1,5 +1,7 @@
 #pragma once
 
+#include "dsp/Eq.h"
+
 #include <string>
 #include <vector>
 
@@ -17,23 +19,24 @@ struct PluginSlotSettings
     std::string name; // user label shown in the chain list; empty means derive it
 };
 
-struct ProfileSettings
+// One named monitoring chain. Users can keep a chain per set of headphones and
+// switch between them without rebuilding the plugin graph.
+struct ChainSettings
 {
+    std::string name;
     std::vector<PluginSlotSettings> slots;
+    EqSettings eq;
 };
 
 struct Settings
 {
     std::string realDriverName;
-    std::string activeProfile = "monitors";
+    std::vector<ChainSettings> chains { ChainSettings { "Monitors", {} },
+                                        ChainSettings { "Headphones", {} } };
+    int activeChain = 0;
     int fadeMs = 20;
     double outputTrimDb = 0.0;
     bool trayEnabled = true;
-    bool hotkeyEnabled = false;
-    int hotkeyKeyCode = 0;
-    int hotkeyModifiers = 0;
-    ProfileSettings monitors;
-    ProfileSettings headphones;
 
     // Returns defaults when the file is missing or invalid; error describes
     // what happened without preventing startup.
@@ -44,5 +47,24 @@ struct Settings
 
     static juce::File defaultFile();
 };
+
+// Writes one chain, including its slot state, as a standalone JSON file. Used
+// by the panel's chain export.
+bool saveChainToFile (const ChainSettings& chain, const juce::File& file, std::string& error);
+
+// Reads a file written by saveChainToFile. A full settings file is not accepted;
+// use Settings::loadFromFile for that.
+bool loadChainFromFile (const juce::File& file, ChainSettings& chain, std::string& error);
+
+// Writes an EQ as a standalone, reusable profile. Chains and full
+// configurations keep embedding the same EQ object, so profiles also survive
+// chain/configuration transfer.
+bool saveEqProfileToFile (const EqSettings& eq, const std::string& name,
+                          const juce::File& file, std::string& error);
+
+// Reads a file written by saveEqProfileToFile. Also accepts a bare object with
+// "preampDb"/"bands", or a chain file that contains an "eq" object.
+bool loadEqProfileFromFile (const juce::File& file, EqSettings& eq, std::string& name,
+                            std::string& error);
 
 } // namespace sinefold
