@@ -53,6 +53,15 @@ public:
     std::vector<std::string> availableDrivers();
     bool updateRealDriverName (const std::string& name, std::string& error);
     bool saveSettings (std::string& error);
+    // Rebuilds both profile chains from the current settings and loads their
+    // plugins. Only allowed while the host has no buffers open; returns false
+    // when the chain is live and the edit must wait for the next reconnect.
+    bool reloadChainIfIdle();
+    bool isChainIdle() const noexcept { return ! buffersCreated_; }
+    unsigned chainGeneration() const noexcept
+    {
+        return chainGeneration_.load (std::memory_order_acquire);
+    }
     void setActiveProfile (int index);
     void setChainBypassed (bool bypassed);
     void setTrayEnabled (bool enabled);
@@ -141,6 +150,7 @@ private:
     long bufferSize_ = 0;
     double sampleRate_ = 48000.0;
     std::atomic<float> outputGain_ { 1.0f };
+    std::atomic<unsigned> chainGeneration_ { 0 };
     bool initialized_ = false;
     bool buffersCreated_ = false;
     bool chainPrepared_ = false;

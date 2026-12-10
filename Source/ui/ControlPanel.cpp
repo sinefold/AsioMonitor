@@ -23,8 +23,10 @@ namespace
 class EditorWindow final : public juce::DocumentWindow
 {
 public:
-    EditorWindow (const juce::String& name, juce::AudioProcessorEditor* editor)
+    EditorWindow (const juce::String& name, juce::AudioProcessorEditor* editor,
+                  std::function<void()> onClosed)
         : juce::DocumentWindow (name, juce::Colours::darkgrey, juce::DocumentWindow::allButtons)
+        , onClosed_ (std::move (onClosed))
     {
         setUsingNativeTitleBar (true);
         setContentOwned (editor, true);
@@ -36,53 +38,13 @@ public:
     {
         debugLog ("EditorWindow::closeButtonPressed");
         setVisible (false);
-    }
-};
 
-class ReorderableListBox final : public juce::ListBox
-{
-public:
-    ReorderableListBox (const juce::String& name, juce::ListBoxModel* model)
-        : juce::ListBox (name, model)
-    {
-    }
-
-    std::function<void (int, int)> onReorder;
-
-    void mouseDown (const juce::MouseEvent& event) override
-    {
-        dragRow_ = getRowContainingPosition (event.x, event.y);
-        juce::ListBox::mouseDown (event);
-    }
-
-    void mouseDrag (const juce::MouseEvent& event) override
-    {
-        if (dragRow_ < 0)
-            return;
-
-        if (! dragging_ && event.getDistanceFromDragStart() < 4)
-            return;
-
-        dragging_ = true;
-        const auto target = getRowContainingPosition (event.x, event.y);
-
-        if (target >= 0 && target != dragRow_ && onReorder != nullptr)
-        {
-            onReorder (dragRow_, target);
-            dragRow_ = target;
-        }
-    }
-
-    void mouseUp (const juce::MouseEvent& event) override
-    {
-        dragRow_ = -1;
-        dragging_ = false;
-        juce::ListBox::mouseUp (event);
+        if (onClosed_ != nullptr)
+            onClosed_();
     }
 
 private:
-    int dragRow_ = -1;
-    bool dragging_ = false;
+    std::function<void()> onClosed_;
 };
 
 } // namespace
@@ -172,7 +134,7 @@ public:
         addAndMakeVisible (chainTitle_);
 
         slots_.setRowHeight (24);
-        slots_.onReorder = [this] (int from, int to) { reorderSlot (from, to); };
+        slots_.addMouseListener (this, true);
         addAndMakeVisible (slots_);
 
         chainHint_.setText ("Drag rows to reorder. Order and bypass apply after reconnecting the device.",
@@ -289,6 +251,13 @@ private:
                    : driver_.settings().monitors;
     }
 
+    const ProfileSettings& currentProfile() const
+    {
+        return driver_.settings().activeProfile == "headphones"
+                   ? driver_.settings().headphones
+                   : driver_.settings().monitors;
+    }
+
     int currentProfileIndex() const
     {
         return driver_.settings().activeProfile == "headphones" ? 1 : 0;
@@ -297,6 +266,15 @@ private:
     void reorderSlot (int from, int to)
     {
         auto& profile = currentProfile();
+
+        // Capture the live state before the first move of a drag, while the
+        // slot indices still line up; the reload after the drag then keeps the
+        // current plugin state.
+        if (! capturedForDrag_)
+        {
+            capturePluginStates();
+            capturedForDrag_ = true;
+        }
 
         if (! moveSlot (profile, from, to))
             return;
@@ -446,6 +424,8 @@ private:
 
     void refreshStatus()
     {
+        syncChainGeneration();
+
         const auto status = driver_.status();
 
         juce::String text;
@@ -518,25 +498,17 @@ private:
 
     void addPlugin (const juce::PluginDescription& description)
     {
+        // Keep the current plugin state in the settings before the slot list
+        // changes, so the reload can restore it.
+        capturePluginStates();
+
         auto& profile = currentProfile();
         profile.slots.push_back ({ description.fileOrIdentifier.toStdString(), "", false, 1.0f });
-
-        std::string error;
-
-        if (! driver_.saveSettings (error))
-        {
-            showError (error);
-            return;
-        }
 
         if (pluginBrowser_ != nullptr)
             pluginBrowser_->setVisible (false);
 
-        refreshStatus();
-        juce::AlertWindow::showMessageBoxAsync (
-            juce::MessageBoxIconType::InfoIcon,
-            "SineFold Monitor",
-            "Added. Reconnect the device or restart the host to load the chain.");
+        commitChainEdit();
     }
 
     void removePlugin()
@@ -547,26 +519,76 @@ private:
         if (row < 0 || row >= static_cast<int> (profile.slots.size()))
             return;
 
+        capturePluginStates();
         profile.slots.erase (profile.slots.begin() + row);
+        commitChainEdit();
+    }
+
+    // Saves the chain edit and applies it to the live chain when the host has
+    // no buffers open, so adding, removing or reordering does not always need
+    // a reconnect. With a live stream the edit waits for the next reconnect.
+    void commitChainEdit()
+    {
         std::string error;
 
         if (! driver_.saveSettings (error))
         {
-            juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon,
-                                                    "SineFold Monitor",
-                                                    juce::String (error));
+            showError (error);
             return;
         }
 
+        applyChainToDriver();
+    }
+
+    void applyChainToDriver()
+    {
+        // A rebuild recreates the plugin instances, so release their windows
+        // first. When the host holds buffers nothing is rebuilt.
+        if (driver_.isChainIdle())
+            closeEditorWindows();
+
+        chainOutOfSync_ = ! driver_.reloadChainIfIdle();
+
+        if (chainOutOfSync_)
+        {
+            juce::AlertWindow::showMessageBoxAsync (
+                juce::MessageBoxIconType::InfoIcon,
+                "SineFold Monitor",
+                "Saved. The host is streaming, so reconnect the device or restart the host to apply the change.");
+        }
+
         refreshStatus();
-        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon,
-                                                "SineFold Monitor",
-                                                "Removed. Reconnect the device or restart the host to apply.");
     }
 
     void savePluginStates()
     {
-        auto saveProfile = [this] (int index, ProfileSettings& profile)
+        if (! capturePluginStates())
+        {
+            juce::AlertWindow::showMessageBoxAsync (
+                juce::MessageBoxIconType::InfoIcon,
+                "SineFold Monitor",
+                "The chain has changes waiting for a reconnect, so the plugin state cannot be matched to the slots.");
+            return;
+        }
+
+        if (! persistSettings())
+            return;
+
+        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon,
+                                                "SineFold Monitor",
+                                                "Chain state saved.");
+    }
+
+    // Copies the live plugin state into the settings model. Returns false
+    // without touching anything when the live chain no longer matches the
+    // settings slot list (an edit waiting for the next reconnect), because the
+    // slot indices would not line up.
+    bool capturePluginStates()
+    {
+        if (chainOutOfSync_)
+            return false;
+
+        auto capture = [this] (int index, ProfileSettings& profile)
         {
             auto* chain = driver_.getVstChain (index);
 
@@ -590,26 +612,33 @@ private:
             }
         };
 
-        saveProfile (0, driver_.settings().monitors);
-        saveProfile (1, driver_.settings().headphones);
+        capture (0, driver_.settings().monitors);
+        capture (1, driver_.settings().headphones);
+        return true;
+    }
 
+    bool persistSettings()
+    {
         std::string error;
 
-        if (! driver_.saveSettings (error))
-        {
-            juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon,
-                                                    "SineFold Monitor",
-                                                    juce::String (error));
-            return;
-        }
+        if (driver_.saveSettings (error))
+            return true;
 
-        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon,
-                                                "SineFold Monitor",
-                                                "Chain state saved.");
+        showError (error);
+        return false;
+    }
+
+    // Auto-save used when an editor closes; never posts an alert on success.
+    void autoSaveChainState()
+    {
+        if (capturePluginStates())
+            persistSettings();
     }
 
     void openEditor()
     {
+        syncChainGeneration();
+
         const auto row = slots_.getSelectedRow();
         auto* chain = driver_.getVstChain (currentProfileIndex());
 
@@ -631,12 +660,52 @@ private:
             return;
         }
 
-        if (auto* editor = plugin->createEditorIfNeeded())
+        // Closing an editor window only hides it, so the editor is still the
+        // plugin's active one; show that window again instead of asking the
+        // plugin for a second editor, which it would refuse.
+        for (auto& entry : editorWindows_)
         {
-            auto window = std::make_unique<EditorWindow> (plugin->getName(), editor);
-            window->setVisible (true);
-            editorWindows_.push_back (std::move (window));
+            if (entry.plugin == plugin && entry.window != nullptr)
+            {
+                entry.window->setVisible (true);
+                entry.window->toFront (true);
+                return;
+            }
         }
+
+        if (auto* editor = plugin->createEditorAndMakeActive())
+        {
+            auto window = std::make_unique<EditorWindow> (plugin->getName(), editor,
+                                                          [this] { autoSaveChainState(); });
+            window->setVisible (true);
+            editorWindows_.push_back ({ plugin, std::move (window) });
+            return;
+        }
+
+        debugLog ("Open editor: no editor for '%s' hasEditor=%d",
+                  plugin->getName().toRawUTF8(), plugin->hasEditor() ? 1 : 0);
+        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon,
+                                                "SineFold Monitor",
+                                                "This plugin did not provide an editor window.");
+    }
+
+    // Rebuilding the chain destroys the plugin instances behind the editor
+    // windows, so drop the windows whenever a rebuild is noticed.
+    void syncChainGeneration()
+    {
+        const auto generation = driver_.chainGeneration();
+
+        if (generation == chainGeneration_)
+            return;
+
+        chainGeneration_ = generation;
+        chainOutOfSync_ = false;
+        editorWindows_.clear();
+    }
+
+    void closeEditorWindows()
+    {
+        editorWindows_.clear();
     }
 
     int getNumRows() override
@@ -657,11 +726,183 @@ private:
 
         const auto& slot = profile.slots[static_cast<std::size_t> (row)];
         juce::String text;
-        text << (row + 1) << ".  " << slot.path;
+        text << (row + 1) << ".  " << slotDisplayName (row);
         text << (slot.bypassed ? "  [bypassed]" : "");
 
         graphics.setColour (juce::Colours::lightgrey);
-        graphics.drawText (text, 4, 0, width - 8, height, juce::Justification::centredLeft);
+        graphics.drawText (text, 4, 0, width - 8, height, juce::Justification::centredLeft, true);
+    }
+
+    void listBoxItemDoubleClicked (int row, const juce::MouseEvent&) override
+    {
+        slots_.selectRow (row);
+        openEditor();
+    }
+
+    // Row components handle their own mouse events, so reordering is driven by
+    // a listener registered on the whole list instead of ListBox::mouseDrag.
+    void mouseDown (const juce::MouseEvent& event) override
+    {
+        if (! isChainListEvent (event))
+            return;
+
+        const auto row = rowForEvent (event);
+
+        if (event.mods.isPopupMenu())
+        {
+            showSlotMenu (row);
+            return;
+        }
+
+        dragRow_ = row;
+    }
+
+    void mouseDrag (const juce::MouseEvent& event) override
+    {
+        if (! isChainListEvent (event) || dragRow_ < 0)
+            return;
+
+        if (! draggingRow_ && event.getDistanceFromDragStart() < 4)
+            return;
+
+        draggingRow_ = true;
+        const auto target = rowForEvent (event);
+
+        if (target >= 0 && target != dragRow_)
+        {
+            reorderSlot (dragRow_, target);
+            dragRow_ = target;
+        }
+    }
+
+    void mouseUp (const juce::MouseEvent& event) override
+    {
+        if (! isChainListEvent (event))
+            return;
+
+        const auto finishedDragging = draggingRow_;
+        dragRow_ = -1;
+        draggingRow_ = false;
+
+        if (finishedDragging)
+        {
+            capturedForDrag_ = false;
+            applyChainToDriver();
+        }
+    }
+
+    bool isChainListEvent (const juce::MouseEvent& event) const
+    {
+        auto* source = event.eventComponent;
+
+        if (source == nullptr || (source != &slots_ && ! slots_.isParentOf (source)))
+            return false;
+
+        // Ignore the list's scrollbars; only the visible rows take part in
+        // drag reordering.
+        auto* viewport = slots_.getViewport();
+        const auto local = slots_.getLocalPoint (source, event.getPosition());
+
+        return viewport == nullptr
+               || (juce::isPositiveAndBelow (local.x, viewport->getMaximumVisibleWidth())
+                   && juce::isPositiveAndBelow (local.y, viewport->getMaximumVisibleHeight()));
+    }
+
+    int rowForEvent (const juce::MouseEvent& event) const
+    {
+        if (event.eventComponent == nullptr)
+            return -1;
+
+        const auto local = slots_.getLocalPoint (event.eventComponent, event.getPosition());
+        return slots_.getRowContainingPosition (local.x, local.y);
+    }
+
+    juce::String slotDisplayName (int row) const
+    {
+        const auto& profile = currentProfile();
+
+        if (row < 0 || row >= static_cast<int> (profile.slots.size()))
+            return {};
+
+        const auto& slot = profile.slots[static_cast<std::size_t> (row)];
+
+        if (! slot.name.empty())
+            return juce::String (slot.name);
+
+        if (auto* chain = driver_.getVstChain (currentProfileIndex()))
+        {
+            if (row < chain->getNumSlots())
+            {
+                if (auto* plugin = chain->getPlugin (row))
+                    return plugin->getName();
+            }
+        }
+
+        return juce::File (juce::String (slot.path)).getFileNameWithoutExtension();
+    }
+
+    void showSlotMenu (int row)
+    {
+        if (row < 0 || row >= static_cast<int> (currentProfile().slots.size()))
+            return;
+
+        slots_.selectRow (row);
+
+        juce::PopupMenu menu;
+        menu.addItem (1, "Open editor");
+        menu.addItem (2, "Rename...");
+
+        menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&slots_),
+                            [this, row] (int result)
+                            {
+                                if (result == 1)
+                                {
+                                    slots_.selectRow (row);
+                                    openEditor();
+                                }
+                                else if (result == 2)
+                                {
+                                    renameSlot (row);
+                                }
+                            });
+    }
+
+    void renameSlot (int row)
+    {
+        if (row < 0 || row >= static_cast<int> (currentProfile().slots.size()))
+            return;
+
+        auto* alert = new juce::AlertWindow (
+            "Rename VST",
+            "Name shown in the chain list. Leave it empty to use the plugin's name.",
+            juce::MessageBoxIconType::NoIcon);
+
+        alert->addTextEditor ("name", slotDisplayName (row), "Name");
+        alert->addButton ("Rename", 1, juce::KeyPress (juce::KeyPress::returnKey));
+        alert->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
+
+        alert->enterModalState (true, juce::ModalCallbackFunction::create (
+                                    [this, row, alert] (int result)
+                                    {
+                                        if (result != 1)
+                                            return;
+
+                                        auto& profile = currentProfile();
+
+                                        if (row < 0 || row >= static_cast<int> (profile.slots.size()))
+                                            return;
+
+                                        profile.slots[static_cast<std::size_t> (row)].name =
+                                            alert->getTextEditorContents ("name").trim().toStdString();
+
+                                        persistSettings();
+                                        refreshStatus();
+                                    }),
+                                true);
+
+        // The modal window itself takes focus, so hand it to the text field.
+        if (auto* text = alert->getTextEditor ("name"))
+            text->grabKeyboardFocus();
     }
 
     void timerCallback() override
@@ -670,7 +911,18 @@ private:
     }
 
     ShimDriver& driver_;
+    struct EditorEntry
+    {
+        juce::AudioPluginInstance* plugin = nullptr;
+        std::unique_ptr<EditorWindow> window;
+    };
+
     bool capturingHotKey_ = false;
+    bool capturedForDrag_ = false;
+    bool chainOutOfSync_ = false;
+    int dragRow_ = -1;
+    bool draggingRow_ = false;
+    unsigned chainGeneration_ = 0;
     juce::Label title_;
     juce::Label status_;
     juce::ComboBox device_;
@@ -687,7 +939,7 @@ private:
     juce::TextButton hotkeyButton_;
     juce::ToggleButton chainBypass_ { "Bypass chain" };
     juce::Label chainTitle_;
-    ReorderableListBox slots_;
+    juce::ListBox slots_;
     juce::Label chainHint_;
     juce::TextButton addVst_;
     juce::TextButton removeVst_;
@@ -696,7 +948,7 @@ private:
     juce::ToggleButton bypass_ { "Bypass" };
     juce::Label error_;
     std::unique_ptr<PluginBrowser> pluginBrowser_;
-    std::vector<std::unique_ptr<EditorWindow>> editorWindows_;
+    std::vector<EditorEntry> editorWindows_;
 };
 
 ControlPanel::ControlPanel (ShimDriver& driver)

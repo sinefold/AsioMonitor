@@ -14,6 +14,7 @@ struct PluginSlotSettings
     std::string stateBase64;
     bool bypassed = false;
     float wetDry = 1.0f;
+    std::string name; // user label shown in the chain list; empty means derive it
 };
 
 struct ProfileSettings

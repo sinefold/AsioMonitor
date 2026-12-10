@@ -154,11 +154,13 @@ Driver-to-host messages (the real driver calling the shim's `asioMessage` callba
 
 ### VST3 hosting
 
-JUCE `AudioPluginFormatManager` with the VST3 format. Each profile is an ordered list of slots:
+JUCE `AudioPluginFormatManager` with the GUI-enabled VST3 format (`addDefaultFormatsToManager`), so plugin editors can be opened from the control panel. Each profile is an ordered list of slots:
 
 ```
-Slot { pluginPath, pluginState, bypassed, wetDry }
+Slot { pluginPath, pluginState, bypassed, wetDry, name }
 ```
+
+`name` is an optional user label for the chain list; when it is empty the panel shows the loaded plugin's name, or the bundle's file name when the plugin did not load.
 
 The chain prepares all slots with the current sample rate and maximum buffer size from the real driver. Processing is in place, stereo, with the plugin's reported latency queried after preparation.
 
@@ -179,7 +181,7 @@ Plugin scanning is incremental on the panel's message thread: a cached `KnownPlu
     "monitors": {
       "name": "Monitors",
       "slots": [
-        { "path": "C:/.../Pro-Q 3.vst3", "state": "...", "bypassed": false }
+        { "path": "C:/.../Pro-Q 3.vst3", "state": "...", "bypassed": false, "name": "Corrective EQ" }
       ]
     },
     "headphones": {
@@ -197,7 +199,7 @@ Settings are written atomically (temporary file + replace). Invalid or missing s
 Opened from the host's ASIO control-panel button, on the driver-owned UI thread. It also opens in degraded mode so the user can see why the real driver is missing.
 
 - **Device:** choose the real ASIO driver, show its sample rate/buffer/latency, open the real driver's control panel.
-- **Chain:** add slots from a browser that lists the installed VST3s, remove/reorder slots, open plugin editors, bypass slots, show load errors. A chain-wide A/B bypass keeps the pinned delay.
+- **Chain:** add slots from a browser that lists the installed VST3s, remove/reorder slots, open plugin editors (button, double-click or context menu), rename slots, bypass slots, show load errors. Chain edits apply at once while the host has no buffers open and otherwise at the next reconnect; plugin state is captured automatically before the rebuild, when an editor closes, and when slots are added or reordered. A chain-wide A/B bypass keeps the pinned delay.
 - **Profiles:** edit monitors and headphones chains, switch active profile, set fade time, output trim, show latency and clip state.
 - **Status:** chain loaded/bypassed/failed, real driver connected, last error.
 

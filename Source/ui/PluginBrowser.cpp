@@ -96,7 +96,7 @@ public:
     {
         setSize (640, 470);
 
-        juce::addHeadlessDefaultFormatsToManager (formats_);
+        juce::addDefaultFormatsToManager (formats_);
         loadCache();
 
         title_.setText ("Installed VST3 plugins", juce::dontSendNotification);

@@ -1,5 +1,7 @@
 #include "chain/VstChain.h"
 
+#include <juce_audio_processors/juce_audio_processors.h>
+
 #include <algorithm>
 
 namespace sinefold
@@ -82,7 +84,10 @@ void VstChain::loadPlugins (double sampleRate, int maxBlockSize)
         return;
 
     formats_ = std::make_unique<juce::AudioPluginFormatManager>();
-    juce::addHeadlessDefaultFormatsToManager (*formats_);
+
+    // The full formats, not the headless ones: instances need hasEditor() for
+    // the control panel's "Open editor".
+    juce::addDefaultFormatsToManager (*formats_);
 
     for (auto& slot : slots_)
     {

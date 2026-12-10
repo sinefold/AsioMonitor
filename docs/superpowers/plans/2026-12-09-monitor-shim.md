@@ -271,6 +271,9 @@
 - [x] Device row: list real drivers, save selection, open the real driver panel.
 - [x] Chain list: add/remove VST3 slots, open editors, show load errors. Reorder and bypass controls remain.
 - [x] Replace the file dialog with a plugin browser that lists the installed VST3s (searchable, rescan, cached).
+- [x] Apply chain edits immediately when the host has no buffers open, and load plugins through the GUI-enabled VST3 format so editors open.
+- [x] Re-show hidden editor windows and capture plugin state before rebuilds, on editor close, and on add/reorder.
+- [x] Chain list shows plugin names, double-click opens the editor, right-click renames a slot, and drag reordering drives the list from a mouse listener (ListBox rows handle their own mouse events).
 - [x] Profiles: switch monitors/headphones, fade time, latency and chain state.
 - [x] Status: real driver, channels, buffer, rate, latency, error text.
 - [x] Save settings on change; tell the user to restart the host after changing the real driver.

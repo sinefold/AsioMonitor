@@ -972,6 +972,37 @@ void ShimDriver::buildChainFromSettings()
                                    : Profile::Monitors);
 
     setChain (std::move (profile));
+
+    chainGeneration_.fetch_add (1, std::memory_order_acq_rel);
+}
+
+bool ShimDriver::reloadChainIfIdle()
+{
+    if (buffersCreated_)
+        return false;
+
+    buildChainFromSettings();
+
+    if (chain_ != nullptr)
+    {
+        // Load the plugins now so their editors can be opened before the host
+        // starts a stream; createBuffers prepares them again with the real
+        // sample rate and block size.
+        chain_->prepare (sampleRate_, bufferSize_ > 0 ? bufferSize_ : 512);
+        chainPrepared_ = false;
+        error_ = chain_->lastError();
+    }
+    else
+    {
+        error_.clear();
+    }
+
+    debugLog ("ShimDriver::reloadChainIfIdle ok slots=%d latency=%d error='%s'",
+              getVstChain (0) != nullptr ? getVstChain (0)->getNumSlots() : 0,
+              chain_ != nullptr ? chain_->latencySamples() : 0,
+              error_.c_str());
+
+    return true;
 }
 
 void ShimDriver::setError (const std::string& error)

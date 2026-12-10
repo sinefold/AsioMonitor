@@ -42,6 +42,26 @@ TEST_CASE (vst_chain_loads_a_real_plugin_when_configured)
     chain.process (left.data(), right.data(), 128);
 }
 
+TEST_CASE (vst_chain_plugin_exposes_an_editor)
+{
+    const auto* path = std::getenv ("SINEFOLD_TEST_VST3");
+
+    if (path == nullptr || *path == 0)
+        return;
+
+    std::vector<PluginSlotSettings> slots;
+    slots.push_back ({ path, "", false, 1.0f });
+
+    VstChain chain (slots);
+    chain.prepare (48000.0, 128);
+
+    auto* plugin = chain.getPlugin (0);
+    CHECK (plugin != nullptr);
+
+    if (plugin != nullptr)
+        CHECK (plugin->hasEditor());
+}
+
 TEST_CASE (vst_chain_with_missing_plugin_fails_open)
 {
     std::vector<PluginSlotSettings> slots;

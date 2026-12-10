@@ -4,6 +4,7 @@
 #include "asio/ShimDriver.h"
 #include "chain/OutputChain.h"
 #include "chain/ProfileChain.h"
+#include "chain/VstChain.h"
 #include "config/Settings.h"
 #include "FakeAsioDriver.h"
 
@@ -418,6 +419,26 @@ TEST_CASE (missing_real_driver_opens_in_degraded_mode)
     CHECK_EQ (shim.createBuffers (nullptr, 0, 128, nullptr), ASE_NotPresent);
 }
 
+TEST_CASE (chain_edits_apply_immediately_only_when_idle)
+{
+    Fixture fixture;
+    CHECK (fixture.shim->init (nullptr) == ASIOTrue);
+
+    fixture.shim->settings() = Settings{};
+    fixture.shim->settings().monitors.slots.push_back ({ "Z:/missing-plugin.vst3", "", false, 1.0f });
+
+    // No buffers open: the edit is applied to the live chain at once.
+    CHECK (fixture.shim->reloadChainIfIdle());
+    CHECK (fixture.shim->getVstChain (0) != nullptr);
+    CHECK_EQ (fixture.shim->getVstChain (0)->getNumSlots(), 1);
+
+    // With buffers created the chain must not change under the host.
+    CHECK (fixture.create() == ASE_OK);
+    fixture.shim->settings().monitors.slots.push_back ({ "Z:/another-missing-plugin.vst3", "", false, 1.0f });
+    CHECK (! fixture.shim->reloadChainIfIdle());
+    CHECK_EQ (fixture.shim->getVstChain (0)->getNumSlots(), 1);
+}
+
 TEST_CASE (sample_rate_change_gates_chain_dry_until_recreate)
 {
     Fixture fixture;
@@ -515,6 +536,7 @@ TEST_CASE (settings_round_trips_profiles_and_slots)
     settings.fadeMs = 35;
     settings.outputTrimDb = -2.5;
     settings.monitors.slots.push_back ({ "C:/monitors.vst3", "AAAA", false, 0.8f });
+    settings.monitors.slots[0].name = "Corrective EQ";
     settings.headphones.slots.push_back ({ "C:/headphones.vst3", "BBBB", true, 1.0f });
 
     std::string error;
@@ -532,6 +554,7 @@ TEST_CASE (settings_round_trips_profiles_and_slots)
     CHECK_EQ (loaded.monitors.slots[0].path, std::string ("C:/monitors.vst3"));
     CHECK_EQ (loaded.monitors.slots[0].stateBase64, std::string ("AAAA"));
     CHECK_NEAR (loaded.monitors.slots[0].wetDry, 0.8f, 1e-6);
+    CHECK_EQ (loaded.monitors.slots[0].name, std::string ("Corrective EQ"));
     CHECK (loaded.headphones.slots[0].bypassed);
 
     file.deleteFile();

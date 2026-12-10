@@ -17,6 +17,7 @@ juce::var toVar (const PluginSlotSettings& slot)
     object->setProperty ("state", juce::String (slot.stateBase64));
     object->setProperty ("bypassed", slot.bypassed);
     object->setProperty ("wetDry", slot.wetDry);
+    object->setProperty ("name", juce::String (slot.name));
     return juce::var (object.get());
 }
 
@@ -43,6 +44,7 @@ PluginSlotSettings slotFromVar (const juce::var& value)
     slot.stateBase64 = value.getProperty ("state", "").toString().toStdString();
     slot.bypassed = static_cast<bool> (value.getProperty ("bypassed", false));
     slot.wetDry = static_cast<float> (static_cast<double> (value.getProperty ("wetDry", 1.0)));
+    slot.name = value.getProperty ("name", "").toString().toStdString();
     return slot;
 }
 
