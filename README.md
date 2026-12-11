@@ -7,9 +7,10 @@ chain processes outputs only, so correction is heard but never recorded.
 ## Status
 
 Working pass-through driver, VST3 chain, a user-defined list of named chains,
-a native zero-latency per-chain EQ, and an in-process control panel with drag
-reordering, per-slot bypass, chain management, configuration/chain import and
-export, and a tray switcher.
+a native zero-latency per-chain EQ, an optional zero-latency per-chain
+convolution stage, and an in-process control panel with drag reordering,
+per-slot bypass, chain management, configuration/chain import and export, and a
+tray switcher.
 Verified against the MOTU M Series ASIO driver with the headless host test;
 manual integration in Dorico, Bitwig and Eclectic is still to do.
 
@@ -59,22 +60,29 @@ any ASIO host using the driver first. No reboot is required.
    standalone EQ profile (JSON); importing replaces the active chain's EQ.
    EQ edits apply immediately, even while audio is playing. Chain and
    configuration import/export also carry the EQ.
-6. Drag chain rows to reorder them; select a row and use **Bypass** to
+6. Below the EQ, the convolution card loads a WAV, AIFF or FLAC impulse
+   response with **Load IR**. It runs after the EQ and adds no latency. The
+   graph shows the magnitude response, the readout shows the peak, and
+   **Normalise** scales the response so its highest point sits at 0 dB.
+   **Clear** removes it. Loading, clearing and normalising apply immediately,
+   even while audio is playing. Chain and configuration import/export carry the
+   impulse-response path and gain.
+7. Drag chain rows to reorder them; select a row and use **Bypass** to
    exclude it. Order and bypass are saved and take effect when the device is
    reconnected, so the pinned latency never changes under a running stream.
-7. Switch chains from the panel or the tray icon. Switching crossfades and
+8. Switch chains from the panel or the tray icon. Switching crossfades and
    keeps latency pinned to the slowest chain.
-8. Use **Bypass chain** for an instant A/B against uncorrected audio. The dry
+9. Use **Bypass chain** for an instant A/B against uncorrected audio. The dry
    path keeps the same pinned delay, so timing does not jump.
-9. **Export config** and **Import config** move the complete
-   configuration (real driver, chains, slot states, EQ and global settings) as
-   one JSON file. **Export** and **Import** in the chain card move a single
-   chain, including its EQ; importing adds it under a unique name and makes it
-   active.
-10. Restart the host (or reconnect the device) after adding/removing/reordering
+10. **Export config** and **Import config** move the complete
+    configuration (real driver, chains, slot states, EQ, convolution and global
+    settings) as one JSON file. **Export** and **Import** in the chain card move
+    a single chain, including its EQ and convolution; importing adds it under a
+    unique name and makes it active.
+11. Restart the host (or reconnect the device) after adding/removing/reordering
     plug-ins or chains, changing bypass, importing a configuration, or changing
-    the real driver; the chain is loaded when the device opens. EQ edits do not
-    need a reconnect.
+    the real driver; the chain is loaded when the device opens. EQ and
+    convolution edits do not need a reconnect.
 
 The tray icon belongs to the ASIO host process that loads the driver; it
 appears when a host initialises SineFold Monitor, even if the control panel has
@@ -84,7 +92,8 @@ at once, each host shows its own tray icon.
 
 The driver processes output channels 1-2 and leaves every other channel and
 all inputs untouched. An empty chain is bit-exact. The native EQ is only
-active when a band has gain or the preamp is not 0 dB, so adding an unused EQ
+active when a band has gain or the preamp is not 0 dB, and the convolution is
+only active when an impulse response is loaded, so adding unused native stages
 does not colour an otherwise empty chain.
 
 ## Settings
@@ -93,7 +102,7 @@ does not colour an otherwise empty chain.
 
 ```json
 {
-  "version": 3,
+  "version": 4,
   "realDriverName": "MOTU M Series",
   "activeChain": 0,
   "fadeMs": 20,
@@ -109,9 +118,13 @@ does not colour an otherwise empty chain.
           { "type": "peak", "frequency": 40, "gainDb": -4.6, "q": 0.6 },
           { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 }
         ]
+      },
+      "convolution": {
+        "path": "C:/Impulse Responses/harman.wav",
+        "gainDb": -2.4
       }
     },
-    { "name": "Headphones", "slots": [] }
+    { "name": "Headphones", "slots": [], "convolution": { "path": "", "gainDb": 0.0 } }
   ]
 }
 ```
@@ -120,20 +133,24 @@ Each slot is `{ "path": "...vst3", "state": "<base64>", "bypassed": false,
 "wetDry": 1.0, "name": "" }`. A chain without an `eq` object gets the neutral
 ten-band layout; bands beyond those present in the array are filled with the
 same defaults. `type` accepts `peak`, `lowShelf` (or `LOW_SHELF`) and
-`highShelf` (or `HIGH_SHELF`), which covers the Oratory1990 filter types. The
-panel edits the paths, states and EQ; editing the file by hand works too.
-Version 1 files with `activeProfile` and `profiles` are migrated automatically
-on load.
+`highShelf` (or `HIGH_SHELF`), which covers the Oratory1990 filter types. A
+chain without a `convolution` object gets an empty path, which keeps the stage
+inactive; `gainDb` is the Normalise/trim applied to the loaded impulse
+response. The panel edits the paths, states, EQ and convolution; editing the
+file by hand works too. Version 1 files with `activeProfile` and `profiles` are
+migrated automatically on load.
 
-Exported chain files use the same slot shape and include the EQ:
+Exported chain files use the same slot shape and include the EQ and
+convolution:
 
 ```json
 {
   "format": "sinefold-chain",
-  "version": 2,
+  "version": 3,
   "name": "HD 600",
   "slots": [],
-  "eq": { "preampDb": 0.0, "bands": [] }
+  "eq": { "preampDb": 0.0, "bands": [] },
+  "convolution": { "path": "C:/Impulse Responses/hd600.wav", "gainDb": -5.5 }
 }
 ```
 

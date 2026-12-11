@@ -1,8 +1,9 @@
 # SineFold Monitor - Design
 
 **Date:** 2026-12-09
-**Status:** Implemented through Phase 3 (full panel, tray, named chains and the
-native zero-latency per-chain EQ); Phase 4 hardening pending
+**Status:** Implemented through Phase 3.5 (full panel, tray, named chains, the
+native zero-latency per-chain EQ and the optional per-chain convolution
+stage); Phase 4 hardening pending
 **Project:** `H:\Projects\SineFoldMonitor`
 
 ## Current status
@@ -14,9 +15,10 @@ native zero-latency per-chain EQ); Phase 4 hardening pending
 - Phase 3 complete: in-process control panel on the host's control-panel thread,
   device/chain/status controls, plugin editors, save chain state,
   output trim, drag reorder, per-slot bypass, chain add/remove/rename,
-  configuration and chain import/export, tray switching, and a native
-  zero-latency EQ per chain with an Oratory1990-compatible ten-band editor.
-- Headless suite: 59 cases, 470 checks, 0 failures.
+  configuration and chain import/export, tray switching, a native
+  zero-latency EQ per chain with an Oratory1990-compatible ten-band editor,
+  and an optional zero-latency convolution stage after the EQ.
+- Headless suite: 72 cases, 562 checks, 0 failures.
 - Hardware smoke test against MOTU M Series: 6 in / 2 out, 48 kHz, 256-frame
   buffer, 100+ callbacks, reported latency 305 in / 342 out samples with a
   test chain loaded.
@@ -41,6 +43,9 @@ The first user is the author. The design should not prevent later distribution, 
 - Provide a native, zero-latency EQ on every chain that accepts the parameters
   of an Oratory1990 corrective profile (peaking and shelving bands with
   frequency, gain and Q), so correction does not require a VST.
+- Provide an optional, zero-latency convolution stage after the EQ that loads
+  WAV/AIFF/FLAC impulse responses, graphs their magnitude response, reports the
+  peak and can normalise it.
 - Provide any number of independently configured named chains (for example one
   per headphone model).
 - Switch chains manually, without a click, from the control panel or the tray
@@ -98,7 +103,7 @@ SineFoldMonitorAsio.dll          (in the host process)
   +-- RealDriverHost    loads the MOTU ASIO DLL, owns the real IASIO*
   +-- Router            bridges the real callback to the host callback
   +-- ChainBank         named chains, active-chain crossfade and switching
-  +-- MonitorChain      VST3 slots followed by the native zero-latency EQ
+  +-- MonitorChain      VST3 slots, native EQ, then optional convolution
   +-- Settings          JSON configuration
   +-- ControlPanel      HWND opened through controlPanel()
         |
@@ -140,6 +145,8 @@ Because the host callback happens inside the real callback and shares the hardwa
 - Each chain ends with a native EQ: ten RBJ biquads in series (peaking and low/high shelf), with the same Q convention as AutoEq/JUCE, so Oratory1990-style values give the expected response. The EQ has no oversampling, no look-ahead and no latency. It is always present (there is no EQ bypass), but it is skipped when every band gain and the preamp are 0 dB, keeping an otherwise empty chain bit-exact.
 - The EQ preamp is applied before the bands. The panel graphs the summed response, fills the part above 0 dB and reports the maximum overshoot; Normalise sets the preamp so that maximum lands at 0 dB.
 - EQ parameters live in atomics and are picked up at a block boundary. Editing the EQ does not require a reconnect, unlike adding, removing or reordering VST slots.
+- Each chain ends with an optional convolution stage after the EQ. It loads WAV/AIFF/FLAC impulse responses, keeps the first two channels, resamples them to the stream rate and uses JUCE's zero-latency uniform partitioned convolution engine. The engine adds no latency; an empty impulse-response path skips the stage. The panel graphs the impulse response magnitude, reports its peak and Normalise scales the response so the peak lands at 0 dB.
+- Impulse responses are read and resampled on the message thread. New responses are prepared into preallocated slots and installed by the audio thread at a block boundary, with JUCE's short engine crossfade, so loading or normalising under a running stream never allocates, locks or reads a file on the audio thread.
 - The driver never changes the host's buffer size. It forwards the host's request to the real driver. If the real driver cannot accept it, `createBuffers` fails and the host shows the error. The control panel exposes the real driver's control panel for buffer-size changes.
 - Sample rate changes are forwarded. A reset request from the real driver is forwarded to the host as `kAsioResetRequest`. If the real driver changes rate under a running stream, the chain is gated dry (`chainPrepared_ = false`) and is not re-prepared on the audio thread. The host's next `createBuffers` prepares it again. This avoids allocation on the audio thread and satisfies the "breaks after a sample-rate change" anti-goal.
 - `getSamplePosition` is forwarded.
@@ -182,7 +189,7 @@ Plugin scanning is incremental on the panel's message thread: a cached `KnownPlu
 
 ```json
 {
-  "version": 3,
+  "version": 4,
   "realDriverName": "MOTU M Series",
   "activeChain": 0,
   "fadeMs": 20,
@@ -200,11 +207,16 @@ Plugin scanning is incremental on the panel's message thread: a cached `KnownPlu
           { "type": "peak", "frequency": 40, "gainDb": -4.6, "q": 0.6 },
           { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 }
         ]
+      },
+      "convolution": {
+        "path": "C:/Impulse Responses/harman.wav",
+        "gainDb": -2.4
       }
     },
     {
       "name": "Headphones",
-      "slots": []
+      "slots": [],
+      "convolution": { "path": "", "gainDb": 0.0 }
     }
   ]
 }
@@ -215,7 +227,9 @@ with `activeProfile` and `profiles` are migrated to the chain list on load.
 Invalid or missing settings produce a valid default with empty chains and the
 real driver unset; the control panel explains what is missing. A missing `eq`
 object loads the neutral ten-band layout, and missing bands are filled from
-that same default, so older files and imported chains keep working.
+that same default, so older files and imported chains keep working. A missing
+`convolution` object loads an empty path, which keeps the stage inactive.
+Chain files embed the same `eq` and `convolution` objects.
 
 Standalone EQ profiles use `"format": "sinefold-eq"`, a `name` and the same
 `eq` object. The profile reader also accepts a bare `preampDb`/`bands` object
@@ -240,6 +254,12 @@ Opened from the host's ASIO control-panel button, on the driver-owned UI thread.
   the VST slots; edits apply immediately under a running stream. **Import** and
   **Export** transfer a standalone `sinefold-eq` JSON profile; chain and
   configuration transfer keep embedding the same EQ object.
+- **Convolution:** a card below the EQ shows the active chain's convolution
+  stage: the loaded impulse-response file name, a log-frequency magnitude graph
+  with above-0 dB shading, the peak readout, **Load IR**, **Clear** and
+  **Normalise**. It processes after the EQ, adds no latency and is skipped when
+  no file is loaded. Load, clear and normalise apply immediately under a
+  running stream; chain and configuration transfer keep the path and gain.
 - **Switching:** fade time and output trim controls, latency and clip state.
 - **Transfer:** export or import the complete configuration, or one chain as a
   standalone JSON file.
@@ -291,7 +311,12 @@ A small lock-free ring buffer on the audio thread is drained by the message thre
   bit-exact when neutral, scales by the preamp, normalises to 0 dB peak, and
   accepts parameter changes while a stream is running. An EQ-only chain is
   active but reports zero latency.
-- Settings round-trip and corrupt-settings recovery.
+- The convolution analysis resolves a delta impulse as flat and 0 dB, tracks a
+  scaled delta, normalises the peak to 0 dB and resamples across rates. The
+  processor is bit-exact when inactive, passes a delta IR, applies the stored
+  gain, reports a missing file, and keeps zero latency in a monitor chain.
+- Settings and chain files round-trip the convolution path and gain; corrupt
+  settings recovery is unchanged.
 - Registration functions produce the expected registry values (tested against a temporary key).
 
 ### Manual integration
@@ -326,6 +351,12 @@ Device/chain UI, plugin editors, persistence, chain and configuration
 import/export, tray switching. Exit: the user can configure the whole tool
 without editing JSON.
 
+### Phase 3.5 - Convolution stage
+
+Optional per-chain impulse-response convolution after the EQ, with a magnitude
+graph, peak readout and Normalise, plus immediate live updates. Exit: an IR
+loaded from the panel is audible after the EQ with no added latency.
+
 ### Phase 4 - Hardening
 
 Sample-rate/buffer churn, device disconnect, plugin failures, long-run stability, latency measurement, installer. Exit: a full working day without a crash or a silent failure.
@@ -335,7 +366,7 @@ Sample-rate/buffer churn, device disconnect, plugin failures, long-run stability
 | Risk | Mitigation |
 |------|------------|
 | Plugin crash takes down the DAW | Start with known-good EQ plugins; design the chain boundary so an out-of-process engine can replace it later |
-| Added latency unpleasant | Prefer minimum-phase EQ; match chain latencies; warn above 10 ms; keep no buffers of our own |
+| Added latency unpleasant | Prefer minimum-phase EQ and zero-latency convolution; match chain latencies; warn above 10 ms; keep no buffers of our own |
 | Real driver rejects our buffer size | Forward exactly; expose the real control panel; fail with a clear error |
 | Host refuses the virtual driver | Test Dorico/Bitwig/Eclectic early in Phase 1, before DSP work |
 | Chain edits glitch audio | Publish changes at buffer boundaries; never load/allocate on the audio thread |
@@ -356,6 +387,11 @@ Sample-rate/buffer churn, device disconnect, plugin failures, long-run stability
   Oratory1990 profiles, and is zero latency. It has no bypass; a neutral EQ is
   skipped for bit-exactness. Its parameters apply immediately at a block
   boundary, unlike structural VST changes.
+- An optional convolution stage follows the EQ on every chain. It uses JUCE's
+  zero-latency partitioned engine, supports mono or stereo IRs, and is skipped
+  when no path is stored. IR files are loaded and analysed on the message
+  thread; the audio thread only installs preallocated responses. The panel
+  graphs the magnitude response, reports the peak and normalises it to 0 dB.
 - Degraded init when the real driver is missing, so the control panel remains reachable.
 - The panel opens on the host's ASIO control-panel thread; v1 assumes that thread pumps messages (true for Dorico, Bitwig and Eclectic).
 - Dry path is bit-exact; an active chain converts through float.

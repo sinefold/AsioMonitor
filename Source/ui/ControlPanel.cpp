@@ -6,6 +6,7 @@
 #include "chain/VstChain.h"
 #include "config/ChainModel.h"
 #include "platform/DebugLog.h"
+#include "ui/ConvolutionPanel.h"
 #include "ui/EqPanel.h"
 #include "ui/PluginBrowser.h"
 #include "ui/SineFoldLookAndFeel.h"
@@ -256,7 +257,7 @@ public:
         : driver_ (driver)
         , slots_ ("chain", this)
     {
-        setSize (920, 930);
+        setSize (920, 1000);
 
         juce::StringArray driverNames;
 
@@ -359,6 +360,10 @@ public:
         eqPanel_.onExportProfile = [this] { exportEqProfile(); };
         addAndMakeVisible (eqPanel_);
 
+        convolutionPanel_.onSettingsChanged = [this] { convolutionSettingsChanged(); };
+        convolutionPanel_.onBrowse = [this] { browseConvolutionFile(); };
+        addAndMakeVisible (convolutionPanel_);
+
         slots_.setRowHeight (36);
         slots_.setColour (juce::ListBox::backgroundColourId, palette::background);
         slots_.setColour (juce::ListBox::outlineColourId, palette::cardBorder);
@@ -421,6 +426,7 @@ public:
         startTimer (500);
         refreshChainSelector();
         refreshEqPanel();
+        refreshConvolutionPanel();
         refreshStatus();
 
         debugLog ("ControlPanel::Content constructed");
@@ -495,7 +501,9 @@ public:
         area.removeFromTop (12);
         chainCard_ = area.removeFromTop (96);
         area.removeFromTop (12);
-        eqCard_ = area.removeFromTop (240);
+        eqCard_ = area.removeFromTop (220);
+        area.removeFromTop (12);
+        convolutionCard_ = area.removeFromTop (150);
         area.removeFromTop (12);
         pluginCard_ = area;
 
@@ -552,6 +560,7 @@ public:
         }
 
         eqPanel_.setBounds (eqCard_);
+        convolutionPanel_.setBounds (convolutionCard_);
 
         {
             auto inner = pluginCard_.reduced (14);
@@ -663,6 +672,61 @@ private:
 
         if (! driver_.saveSettings (error))
             debugLog ("EQ settings save failed: %s", error.c_str());
+    }
+
+    // Loads the active chain's convolution settings into the card. The file is
+    // read on the message thread only when the path or sample rate changes.
+    void refreshConvolutionPanel (double sampleRate = 0.0)
+    {
+        if (chainCount() == 0)
+            return;
+
+        if (sampleRate <= 0.0)
+        {
+            const auto status = driver_.status();
+            sampleRate = status.sampleRate > 0.0 ? status.sampleRate : 48000.0;
+        }
+
+        convolutionPanel_.setSettings (currentChain().convolution, sampleRate);
+        convolutionChain_ = activeChainIndex();
+    }
+
+    void convolutionSettingsChanged()
+    {
+        if (chainCount() == 0)
+            return;
+
+        auto& chain = currentChain();
+        chain.convolution = convolutionPanel_.settings();
+
+        // Like the EQ, the convolution stage is zero latency and swaps its
+        // impulse response at a block boundary, so it applies immediately.
+        driver_.syncConvolutionSettings (activeChainIndex());
+
+        std::string error;
+
+        if (! driver_.saveSettings (error))
+            debugLog ("Convolution settings save failed: %s", error.c_str());
+    }
+
+    void browseConvolutionFile()
+    {
+        showOpenChooser ("Load impulse response", defaultTransferFolder(),
+                         [this] (const juce::File& file)
+                         {
+                             std::string error;
+
+                             if (! convolutionPanel_.loadFile (file, error))
+                             {
+                                 showError ("Could not load the impulse response:\n" + error);
+                                 return;
+                             }
+
+                             convolutionSettingsChanged();
+                             showInfo ("Impulse response loaded:\n"
+                                       + file.getFullPathName());
+                         },
+                         "*.wav;*.aif;*.aiff;*.flac");
     }
 
     void exportEqProfile()
@@ -834,6 +898,11 @@ private:
             refreshEqPanel (status.sampleRate);
         else
             eqPanel_.setSampleRate (status.sampleRate);
+
+        if (activeChainIndex() != convolutionChain_)
+            refreshConvolutionPanel (status.sampleRate);
+        else
+            convolutionPanel_.setSampleRate (status.sampleRate);
 
         const auto noSlots = currentChain().slots.empty();
         emptyTitle_.setVisible (noSlots);
@@ -1423,9 +1492,10 @@ private:
     }
 
     void showOpenChooser (const juce::String& title, const juce::File& initial,
-                          std::function<void (const juce::File&)> onFile)
+                          std::function<void (const juce::File&)> onFile,
+                          const juce::String& wildcard = "*.json")
     {
-        fileChooser_ = std::make_unique<juce::FileChooser> (title, initial, "*.json",
+        fileChooser_ = std::make_unique<juce::FileChooser> (title, initial, wildcard,
                                                             true, false, this);
         fileChooser_->launchAsync (juce::FileBrowserComponent::openMode
                                        | juce::FileBrowserComponent::canSelectFiles,
@@ -1497,6 +1567,7 @@ private:
                                                           juce::dontSendNotification);
                                          refreshChainSelector();
                                          refreshEqPanel();
+                                         refreshConvolutionPanel();
                                          commitChainEdit();
                                      }));
                          });
@@ -1560,10 +1631,13 @@ private:
                                  std::move (imported.slots);
                              settings.chains[static_cast<std::size_t> (index)].eq =
                                  std::move (imported.eq);
+                             settings.chains[static_cast<std::size_t> (index)].convolution =
+                                 std::move (imported.convolution);
 
                              driver_.setActiveChain (index);
                              refreshChainSelector();
                              refreshEqPanel();
+                             refreshConvolutionPanel();
                              commitChainEdit();
                          });
     }
@@ -1591,6 +1665,7 @@ private:
     juce::Rectangle<int> monitoringCard_;
     juce::Rectangle<int> chainCard_;
     juce::Rectangle<int> eqCard_;
+    juce::Rectangle<int> convolutionCard_;
     juce::Rectangle<int> pluginCard_;
     juce::Rectangle<int> statusCard_;
     juce::ComboBox device_;
@@ -1612,6 +1687,8 @@ private:
     juce::ToggleButton chainBypass_ { "Bypass chain" };
     EqPanel eqPanel_;
     int eqChain_ = -1;
+    ConvolutionPanel convolutionPanel_;
+    int convolutionChain_ = -1;
     juce::ListBox slots_;
     juce::Label emptyTitle_;
     juce::Label emptyHint_;
@@ -1638,8 +1715,8 @@ ControlPanel::ControlPanel (ShimDriver& driver)
     content_ = std::make_unique<Content> (driver);
     setContentOwned (content_.release(), true);
     setResizable (true, false);
-    setResizeLimits (820, 860, 1400, 1200);
-    centreWithSize (920, 930);
+    setResizeLimits (820, 960, 1400, 1400);
+    centreWithSize (920, 1000);
     debugLog ("ControlPanel::ControlPanel exit");
 }
 

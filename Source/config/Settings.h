@@ -1,5 +1,6 @@
 #pragma once
 
+#include "dsp/Convolution.h"
 #include "dsp/Eq.h"
 
 #include <string>
@@ -26,6 +27,7 @@ struct ChainSettings
     std::string name;
     std::vector<PluginSlotSettings> slots;
     EqSettings eq;
+    ConvolutionSettings convolution;
 };
 
 struct Settings

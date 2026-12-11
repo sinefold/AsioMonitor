@@ -57,9 +57,11 @@ add_library(sinefold_core STATIC
     Source/chain/VstChain.cpp
     Source/config/ChainModel.cpp
     Source/config/Settings.cpp
+    Source/dsp/Convolution.cpp
     Source/dsp/Eq.cpp
     Source/platform/DebugLog.cpp
     Source/ui/ControlPanel.cpp
+    Source/ui/ConvolutionPanel.cpp
     Source/ui/EqPanel.cpp
     Source/ui/PluginBrowser.cpp
     Source/ui/SineFoldLookAndFeel.cpp
@@ -68,8 +70,11 @@ target_include_directories(sinefold_core PUBLIC Source)
 target_link_libraries(sinefold_core PUBLIC
     sinefold_asio_host
     juce::juce_core
+    juce::juce_audio_basics
+    juce::juce_audio_formats
     juce::juce_audio_processors
     juce::juce_audio_processors_headless
+    juce::juce_dsp
     juce::juce_gui_basics
     juce::juce_gui_extra
     advapi32)
@@ -97,6 +102,7 @@ if (SINEFOLD_BUILD_TESTS)
     add_executable(sinefold_tests
         tests/FakeAsioDriver.cpp
         tests/ChainBankTests.cpp
+        tests/ConvolutionTests.cpp
         tests/EqTests.cpp
         tests/FeatureTests.cpp
         tests/ShimDriverTests.cpp

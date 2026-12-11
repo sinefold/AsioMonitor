@@ -9,8 +9,8 @@ namespace sinefold
 namespace
 {
 
-constexpr int settingsVersion = 3;
-constexpr int chainFileVersion = 2;
+constexpr int settingsVersion = 4;
+constexpr int chainFileVersion = 3;
 constexpr int eqProfileVersion = 1;
 
 juce::String eqTypeToString (EqFilterType type)
@@ -111,6 +111,29 @@ EqSettings eqFromVar (const juce::var& value)
     return eq;
 }
 
+juce::var toVar (const ConvolutionSettings& convolution)
+{
+    juce::DynamicObject::Ptr object = new juce::DynamicObject();
+    object->setProperty ("path", juce::String (convolution.path));
+    object->setProperty ("gainDb", std::clamp (convolution.gainDb, kConvolutionMinGainDb,
+                                               kConvolutionMaxGainDb));
+    return juce::var (object.get());
+}
+
+ConvolutionSettings convolutionFromVar (const juce::var& value)
+{
+    ConvolutionSettings convolution;
+
+    if (! value.isObject())
+        return convolution;
+
+    convolution.path = value.getProperty ("path", "").toString().toStdString();
+    convolution.gainDb = std::clamp (
+        static_cast<double> (value.getProperty ("gainDb", 0.0)),
+        kConvolutionMinGainDb, kConvolutionMaxGainDb);
+    return convolution;
+}
+
 juce::var toVar (const PluginSlotSettings& slot)
 {
     juce::DynamicObject::Ptr object = new juce::DynamicObject();
@@ -133,6 +156,7 @@ juce::var toVar (const ChainSettings& chain)
     object->setProperty ("name", juce::String (chain.name));
     object->setProperty ("slots", slots);
     object->setProperty ("eq", toVar (chain.eq));
+    object->setProperty ("convolution", toVar (chain.convolution));
     return juce::var (object.get());
 }
 
@@ -174,6 +198,7 @@ ChainSettings chainFromVar (const juce::var& value)
     chain.name = value.getProperty ("name", "").toString().trim().toStdString();
     chain.slots = slotsFromVar (value.getProperty ("slots", juce::var()));
     chain.eq = eqFromVar (value.getProperty ("eq", juce::var()));
+    chain.convolution = convolutionFromVar (value.getProperty ("convolution", juce::var()));
     return chain;
 }
 
@@ -347,6 +372,8 @@ bool saveChainToFile (const ChainSettings& chain, const juce::File& file, std::s
     const auto chainObject = toVar (chain);
     object->setProperty ("slots", chainObject.getProperty ("slots", juce::var()));
     object->setProperty ("eq", chainObject.getProperty ("eq", juce::var()));
+    object->setProperty ("convolution",
+                         chainObject.getProperty ("convolution", juce::var()));
 
     if (! file.replaceWithText (juce::JSON::toString (juce::var (object.get()), false)))
     {

@@ -713,6 +713,17 @@ EqProcessor* ShimDriver::getEqProcessor (int index) const
     return nullptr;
 }
 
+ConvolutionProcessor* ShimDriver::getConvolutionProcessor (int index) const
+{
+    if (auto* bank = dynamic_cast<ChainBank*> (chain_.get()))
+    {
+        if (auto* monitor = dynamic_cast<MonitorChain*> (bank->getChain (index)))
+            return &monitor->convolution();
+    }
+
+    return nullptr;
+}
+
 void ShimDriver::syncEqSettings (int index)
 {
     if (index < 0 || index >= static_cast<int> (settings_.chains.size()))
@@ -720,6 +731,16 @@ void ShimDriver::syncEqSettings (int index)
 
     if (auto* eq = getEqProcessor (index))
         eq->setSettings (settings_.chains[static_cast<std::size_t> (index)].eq);
+}
+
+void ShimDriver::syncConvolutionSettings (int index)
+{
+    if (index < 0 || index >= static_cast<int> (settings_.chains.size()))
+        return;
+
+    if (auto* convolution = getConvolutionProcessor (index))
+        convolution->setSettings (
+            settings_.chains[static_cast<std::size_t> (index)].convolution);
 }
 
 ASIOError ShimDriver::openRealDriverPanel()
@@ -936,7 +957,8 @@ void ShimDriver::buildChainFromSettings()
         chains.reserve (settings_.chains.size());
 
         for (const auto& chain : settings_.chains)
-            chains.push_back (std::make_unique<MonitorChain> (chain.slots, chain.eq));
+            chains.push_back (std::make_unique<MonitorChain> (chain.slots, chain.eq,
+                                                             chain.convolution));
     }
 
     auto bank = std::make_unique<ChainBank> (std::move (chains));

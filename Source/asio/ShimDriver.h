@@ -16,6 +16,7 @@ namespace sinefold
 class ControlPanel;
 class VstChain;
 class EqProcessor;
+class ConvolutionProcessor;
 class TrayIcon;
 
 struct DriverStatus
@@ -69,9 +70,14 @@ public:
     void setOutputTrimDb (double decibels);
     VstChain* getVstChain (int index) const;
     EqProcessor* getEqProcessor (int index) const;
+    ConvolutionProcessor* getConvolutionProcessor (int index) const;
     // Pushes the chain's stored EQ settings into the live processor. Safe under
     // a running stream because the EQ is zero latency and parameter-only.
     void syncEqSettings (int index);
+    // Pushes the chain's stored convolution settings into the live processor.
+    // The impulse response is read on the message thread and handed to the
+    // audio thread through preallocated slots, so a running stream is safe.
+    void syncConvolutionSettings (int index);
     ASIOError openRealDriverPanel();
     Settings& settings() noexcept { return settings_; }
     const Settings& settings() const noexcept { return settings_; }

@@ -320,6 +320,29 @@
 - [x] Cover response accuracy, normalisation, neutral bit-exactness, live
   parameter changes, JSON round-trips and zero latency in the headless suite.
 
+### Task 15c: Per-chain convolution stage
+
+**Files:**
+- Create: `Source/dsp/Convolution.*`, `Source/ui/ConvolutionPanel.*`
+- Modify: `Source/chain/MonitorChain.*`, `Source/config/Settings.*`,
+  `Source/asio/ShimDriver.*`, `Source/ui/ControlPanel.cpp`, `CMakeLists.txt`
+- Test: `tests/ConvolutionTests.cpp`
+
+- [x] Add an optional convolution stage after the EQ in `MonitorChain`, using
+  JUCE's zero-latency partitioned convolution and keeping the empty path
+  bit-exact.
+- [x] Load WAV/AIFF/FLAC impulse responses, resample to the stream rate, analyse
+  the magnitude response and compute a peak/normalisation gain.
+- [x] Hand new responses to the audio thread through preallocated slots so
+  loading and normalising are safe under a running stream.
+- [x] Persist the impulse-response path and gain in settings and chain files,
+  defaulting older files to an empty stage.
+- [x] Add the convolution card below the EQ: response graph, above-0 dB shading,
+  peak readout, file name, Load IR, Clear and Normalise.
+- [x] Cover delta-response analysis, normalisation, resampling, inactive
+  bit-exactness, gain application, missing files, monitor-chain zero latency
+  and JSON round-trips in the headless suite.
+
 ---
 
 ## Phase 4 - Hardening

@@ -473,7 +473,7 @@ void EqPanel::paint (juce::Graphics& g)
 
     g.setFont (uiFont (10.0f));
     g.setColour (palette::muted.withAlpha (0.85f));
-    g.drawFittedText ("Zero latency  |  applied after the plug-ins",
+    g.drawFittedText ("Zero latency  |  applied after the plug-ins, before convolution",
                       titleArea.withTrimmedLeft (54).withTrimmedRight (340),
                       juce::Justification::centredLeft, 1);
 
