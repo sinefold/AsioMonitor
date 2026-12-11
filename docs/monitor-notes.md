@@ -71,6 +71,12 @@
   the signal-flow diagram; deployed by `.github/workflows/pages.yml`.
 - `tests/` - headless suite and `sinefold_hosttest` hardware smoke test.
 - `tools/install.ps1`, `tools/uninstall.ps1` - development install.
+- `tools/package.ps1` - local release packaging: builds and tests, stages the
+  driver with `packaging/`, the licence, notices and Visual C++ redistributable,
+  and writes the zip and SHA-256 under `dist/`.
+- `packaging/` - end-user `install.cmd`/`uninstall.cmd` and PowerShell scripts
+  plus the plain-text package README; copied into the release zip.
+- `docs/releases/` - release notes for published packages.
 - `tools/extract-oratory-preset.py` - turns one Oratory1990 preset PDF into a
   `sinefold-eq` profile, with `--preamp normalised` (the app's Normalise value,
   ported from `Source/dsp/Eq.cpp`) or `published` (as printed in the PDF). It

@@ -7,6 +7,10 @@ interface. Set it up once and every ASIO application hears the same correction.
 Correction you hear, never a correction you record: inputs and all output channels
 except 1–2 pass through untouched.
 
+[Download for Windows](https://github.com/sinefold/AsioMonitor/releases) ·
+[Project page](https://sinefold.github.io/AsioMonitor/) ·
+[Build from source](#build)
+
 <img src="web/images/signal-flow.svg" width="900" alt="Signal flow: an ASIO host such as a DAW calls SineFold Monitor, which loads the real ASIO driver for an interface such as a MOTU M2 and sends audio to monitors or headphones. Inputs and output channels 3 and above bypass the monitor chain untouched.">
 
 ## What it is
@@ -104,21 +108,49 @@ configuration/chain import and export, and a tray switcher. Verified against the
 Series ASIO driver with the headless host test; manual integration in Dorico, Bitwig and
 Eclectic is still to do.
 
-No binary releases are published yet: the JUCE and ASIO SDK licensing route for
-distribution has not been chosen, so build from source for now.
+A 0.1.0 pre-release is available as a zip on the
+[releases page](https://github.com/sinefold/AsioMonitor/releases). The build is unsigned,
+so expect a SmartScreen prompt. The first release focuses on the driver, chain bank, EQ,
+convolution and tray switcher; manual integration testing in Dorico, Bitwig and Eclectic
+is still to do.
 
 The static landing page for the repo is in [`web/`](web/index.html) and is deployed to
 GitHub Pages by `.github/workflows/pages.yml`; set the repository's Pages source to
 **GitHub Actions** once to enable it.
 
+## Download and install
+
+The packaged build is a zip with the driver, double-click install and uninstall scripts,
+the licence and notices, and the Visual C++ runtime. It needs no Git, Visual Studio or
+CMake.
+
+1. Download `SineFoldMonitor-<version>-win-x64.zip` from the
+   [releases page](https://github.com/sinefold/AsioMonitor/releases) and extract it.
+2. Double-click `install.cmd` and approve the administrator prompt.
+3. Choose your interface's ASIO driver when the installer asks.
+4. Select **SineFold Monitor** as the ASIO device in your host, then open its ASIO control
+   panel for the SineFold panel.
+
+The installer copies the driver to `%ProgramFiles%\SineFold\Monitor`, registers it under
+`HKLM\SOFTWARE\ASIO`, and updates the existing `settings.json` without replacing your
+chains. `uninstall.cmd` removes the driver but keeps your chains unless you ask it to
+delete them.
+
+Each release publishes a `.sha256` file for the zip. Packages are also built locally with
+`tools/package.ps1`; there is no packaging workflow.
+
 ## Requirements
+
+To run:
 
 - Windows 10 or 11, x64 (no 32-bit build in v1)
 - A 64-bit ASIO host application
 - An audio interface with an ASIO driver
-- Visual Studio 2022 and CMake 3.27+ to build
 - Administrator rights once, for installation
 - VST3 plug-ins are optional; the native EQ and convolution need none
+
+To build: Visual Studio 2022 and CMake 3.27+. The packaged installer includes
+the Microsoft Visual C++ 2015-2022 x64 runtime and adds it only if missing.
 
 ## Build
 
@@ -144,6 +176,21 @@ any ASIO host using the driver first. No reboot is required.
 The built DLL alone is not enough: hosts read the installed copy from
 `%ProgramFiles%\SineFold\Monitor` and the registration under
 `HKLM\SOFTWARE\ASIO`.
+
+## Package a release
+
+Packages are built locally, not by CI:
+
+```pwsh
+pwsh tools/package.ps1
+```
+
+This builds and tests Release, stages the driver with `packaging/install.cmd`,
+`packaging/install.ps1`, the uninstallers, the licence, third-party notices and
+`vc_redist.x64.exe`, then writes
+`dist/SineFoldMonitor-<version>-win-x64.zip` and its `.sha256`. Upload both to a
+GitHub release with `gh release create`. `-SkipBuild -SkipTests` reuses the
+current build, and `-NoRedist` leaves the runtime out of the zip.
 
 ## Use
 
@@ -317,3 +364,15 @@ DLL directly, so it does not need the driver to be registered.
 - `docs/superpowers/specs/2026-12-09-monitor-shim-design.md`
 - `docs/superpowers/plans/2026-12-09-monitor-shim.md`
 - `docs/monitor-notes.md` — source map and invariants
+
+## Licence
+
+SineFold Monitor is free software under the GNU Affero General Public License,
+version 3. See [LICENSE](LICENSE) for the full text.
+
+The corresponding source for a packaged build is this repository; check out the
+release tag and run `git submodule update --init --recursive` to fetch JUCE and
+the ASIO SDK. Third-party components and attribution are listed in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The Oratory1990 preset data is
+not covered by the AGPL, and commercial use of those measurements is not
+permitted.

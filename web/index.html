@@ -140,6 +140,12 @@
   }
   pre .c { color: #6e7d8d; }
   code.inline { font: 13px var(--mono); background: #0d131b; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  .dl-steps { margin: 14px 0 20px; padding-left: 20px; color: var(--muted); font-size: 14.5px; }
+  .dl-steps li { margin-bottom: 9px; padding-left: 4px; }
+  .dl-steps strong { color: var(--text); }
+  .dl-list { margin: 12px 0 0; padding-left: 20px; color: var(--muted); font-size: 14.5px; }
+  .dl-list li { margin-bottom: 7px; }
+  .small-note { font-size: 12.5px; color: var(--muted); margin-top: 16px; }
   .getstarted .grid { align-items: start; }
   .getstarted .card h3 { margin-bottom: 2px; }
   .getstarted .card p.mini { font-size: 13.5px; }
@@ -172,6 +178,7 @@
       <a href="#features">Features</a>
       <a href="#usecases">Use cases</a>
       <a href="#screenshots">Screenshots</a>
+      <a href="#download">Download</a>
       <a href="#build">Build</a>
     </nav>
   </div>
@@ -193,7 +200,8 @@
         channels except 1–2 pass through untouched.
       </p>
       <div class="hero-actions">
-        <a class="btn primary" href="https://github.com/sinefold/AsioMonitor">View on GitHub</a>
+        <a class="btn primary" href="https://github.com/sinefold/AsioMonitor/releases">Download 0.1.0</a>
+        <a class="btn" href="https://github.com/sinefold/AsioMonitor">View on GitHub</a>
         <a class="btn" href="#build">Build from source</a>
       </div>
 
@@ -401,18 +409,62 @@
       </div>
     </section>
 
+    <section id="download">
+      <div class="section-head">
+        <p class="eyebrow">Download</p>
+        <h2>Install without the toolchain</h2>
+        <p>
+          0.1.0 is available as a pre-release zip with the driver and a double-click
+          installer. No Git, Visual Studio or CMake needed.
+        </p>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card dl-card">
+          <h3>Install from the zip</h3>
+          <ol class="dl-steps">
+            <li>Download the zip from the releases page and extract it to a folder.</li>
+            <li>Double-click <strong>install.cmd</strong> and approve the administrator prompt.</li>
+            <li>Choose your audio interface's ASIO driver when the installer asks.</li>
+            <li>Select <strong>SineFold Monitor</strong> as the ASIO device in your host, then open its ASIO control panel.</li>
+          </ol>
+          <a class="btn primary" href="https://github.com/sinefold/AsioMonitor/releases">Download 0.1.0 for Windows</a>
+          <p class="small-note">
+            The build is unsigned, so SmartScreen may ask for confirmation. Each release
+            publishes a SHA-256 checksum alongside the zip.
+          </p>
+        </div>
+        <div class="card">
+          <h3>What you get</h3>
+          <ul class="dl-list">
+            <li>The 64-bit driver, installed to <code class="inline">%ProgramFiles%\SineFold\Monitor</code> and registered under <code class="inline">HKLM\SOFTWARE\ASIO</code>.</li>
+            <li>Install and uninstall scripts. Upgrading keeps your chains, EQ and convolution settings.</li>
+            <li>The Microsoft Visual C++ runtime, installed only if it is missing.</li>
+            <li>The AGPLv3 licence, third-party notices and a plain-text guide.</li>
+          </ul>
+          <p class="small-note">
+            Requirements: Windows 10 or 11 x64, a 64-bit ASIO host, your interface's ASIO
+            driver, and administrator rights once. VST3 plug-ins are optional.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section id="build" class="getstarted">
       <div class="section-head">
-        <p class="eyebrow">Get started</p>
-        <h2>Build it, install it, select it</h2>
-        <p>SineFold Monitor is built from source with CMake and Visual Studio 2022. There are no published binaries yet.</p>
+        <p class="eyebrow">Build from source</p>
+        <h2>For development</h2>
+        <p>
+          The driver builds with CMake and Visual Studio 2022. Use this route to work on the
+          code or to make your own package; ordinary users should take the zip above.
+        </p>
       </div>
 
       <ul class="req-list">
         <li>Windows 10 or 11, x64</li>
-        <li>A 64-bit ASIO host application</li>
-        <li>An audio interface with an ASIO driver</li>
         <li>Visual Studio 2022 and CMake 3.27+</li>
+        <li>Git, for the JUCE and ASIO SDK submodules</li>
+        <li>A 64-bit ASIO host and interface driver for testing</li>
         <li>Administrator rights once, for installation</li>
         <li>VST3 plug-ins optional — the native EQ and convolution need none</li>
       </ul>
@@ -435,27 +487,25 @@ pwsh tools/install.ps1 -RealDriverName "MOTU M2"</pre>
       </div>
 
       <div class="card" style="margin-top: 18px;">
-        <h3>3. Use it</h3>
+        <h3>3. Package a release</h3>
         <p style="margin-bottom: 10px;">
-          Open your ASIO host, select <strong>SineFold Monitor</strong> as the ASIO device, then open
-          its ASIO control panel to reach the SineFold panel. Choose the real driver under
-          <strong>Device</strong> and connect. Add VST3 plug-ins if you want them, pick a headphone
-          preset or dial in EQ bands, load a room-correction impulse response, and save your
-          configuration. Add or reorder chains and slots, then reconnect the device once for the
-          change to take effect; EQ and convolution edits apply live.
+          The downloadable zip is built locally, not by CI. The script builds and tests
+          Release, stages the driver with the installers, licence, notices and Visual C++
+          runtime, then writes the zip and its SHA-256:
         </p>
-        <p class="mini muted">
-          The full walkthrough, settings schema and JSON formats are in the
-          <a href="https://github.com/sinefold/AsioMonitor#readme">README</a>.
+        <pre>pwsh tools/package.ps1</pre>
+        <p class="mini muted" style="margin-top: 12px;">
+          Output lands in <code class="inline">dist/</code> and is uploaded to a GitHub release
+          with <code class="inline">gh release create</code>.
         </p>
       </div>
 
       <div class="status">
-        <strong>Development status.</strong> Working pass-through driver, VST3 chain, chain bank,
-        native EQ and convolution stage. Verified against the MOTU M Series ASIO driver with a
-        headless host test; manual integration in Dorico, Bitwig and Eclectic is still to do.
-        No binary releases are published yet. Licensing for distributing JUCE and ASIO SDK
-        binaries has not been chosen, so build from source for now.
+        <strong>Development status.</strong> 0.1.0 is a pre-release. The pass-through driver,
+        VST3 chain, chain bank, native EQ and convolution stage work against the MOTU M Series
+        ASIO driver in the headless host test; manual integration in Dorico, Bitwig and Eclectic
+        is still to do. Packaged builds are unsigned. The project is licensed under the AGPLv3,
+        with third-party notices in the package and the repository.
       </div>
     </section>
 
@@ -468,6 +518,7 @@ pwsh tools/install.ps1 -RealDriverName "MOTU M2"</pre>
       <div>
         <h4>SineFold Monitor</h4>
         <ul>
+          <li><a href="https://github.com/sinefold/AsioMonitor/releases">Downloads</a></li>
           <li><a href="https://github.com/sinefold/AsioMonitor">Source on GitHub</a></li>
           <li><a href="https://github.com/sinefold/AsioMonitor#readme">README &amp; settings</a></li>
           <li><a href="https://github.com/sinefold/AsioMonitor/tree/main/docs">Design notes</a></li>
@@ -490,7 +541,8 @@ pwsh tools/install.ps1 -RealDriverName "MOTU M2"</pre>
       </div>
     </div>
     <p class="fine">
-      Presets and measurements by Oratory1990; commercial use is not permitted. SineFold Monitor
+      SineFold Monitor is free software under the GNU AGPLv3. Presets and measurements by
+      Oratory1990; commercial use of those measurements is not permitted. SineFold Monitor
       is an independent project and is not affiliated with Oratory1990, REW, Steinberg or MOTU.
     </p>
   </div>
