@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Campfire-Audio-Clara",
+  "title": "Campfire Audio Clara",
   "eq": {
     "preampDb": -4.7,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-B-O-H9",
+  "title": "B&O H9",
   "eq": {
     "preampDb": -10.5,
     "bands": [

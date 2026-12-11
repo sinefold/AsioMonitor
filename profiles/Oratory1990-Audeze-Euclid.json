@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audeze-Euclid",
+  "title": "Audeze Euclid",
   "eq": {
     "preampDb": -3.9,
     "bands": [

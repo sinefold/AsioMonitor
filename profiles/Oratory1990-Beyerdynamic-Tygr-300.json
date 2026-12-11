@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-Tygr-300",
+  "title": "Beyerdynamic Tygr 300",
   "eq": {
     "preampDb": -4,
     "bands": [

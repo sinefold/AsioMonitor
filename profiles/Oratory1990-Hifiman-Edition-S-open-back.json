@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Hifiman-Edition-S-open-back",
+  "title": "Hifiman Edition S (open back)",
   "eq": {
     "preampDb": -4.7,
     "bands": [

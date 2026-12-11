@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Etymotic-Evo",
+  "title": "Etymotic Evo",
   "eq": {
     "preampDb": -3,
     "bands": [

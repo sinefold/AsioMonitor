@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Soranik-MEMS-2-with-EP0-energizer-oratory1990",
+  "title": "Soranik MEMS-2 (with EP0 energizer) (oratory1990)",
   "eq": {
     "preampDb": -9.8,
     "bands": [

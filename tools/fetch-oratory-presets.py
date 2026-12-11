@@ -219,6 +219,12 @@ def assign_names(entries: list[dict]) -> None:
             entry["profile"]["name"] = candidate
             taken.add(candidate.lower())
 
+            # Keep the display label readable: "Sennheiser HD660S (linear subbass)".
+            if suffix:
+                entry["profile"]["title"] = (
+                    f'{entry["profile"]["title"]} ({suffix.replace("-", " ")})'
+                )
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])

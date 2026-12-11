@@ -385,6 +385,12 @@ EqPanel::EqPanel()
     normaliseButton_->onClick = [this] { normalise(); };
     addAndMakeVisible (*normaliseButton_);
 
+    headphonesButton_ = std::make_unique<juce::TextButton> ("Headphones");
+    headphonesButton_->setTooltip ("Pick a headphone from the built-in Oratory1990 profiles "
+                                   "and load its EQ into this chain.");
+    headphonesButton_->onClick = [this] { if (onChooseProfile != nullptr) onChooseProfile(); };
+    addAndMakeVisible (*headphonesButton_);
+
     importProfileButton_ = std::make_unique<juce::TextButton> ("Import");
     importProfileButton_->setTooltip ("Load an EQ profile (JSON) into this chain, replacing the current EQ.");
     importProfileButton_->onClick = [this] { if (onImportProfile != nullptr) onImportProfile(); };
@@ -474,7 +480,7 @@ void EqPanel::paint (juce::Graphics& g)
     g.setFont (uiFont (10.0f));
     g.setColour (palette::muted.withAlpha (0.85f));
     g.drawFittedText ("Zero latency  |  applied after the plug-ins, before convolution",
-                      titleArea.withTrimmedLeft (54).withTrimmedRight (340),
+                      titleArea.withTrimmedLeft (54).withTrimmedRight (440),
                       juce::Justification::centredLeft, 1);
 
     if (peakOver_)
@@ -521,6 +527,9 @@ void EqPanel::resized()
     titleArea.removeFromRight (6);
     importProfileButton_->setBounds (titleArea.removeFromRight (66)
                                          .withSizeKeepingCentre (66, 22));
+    titleArea.removeFromRight (6);
+    headphonesButton_->setBounds (titleArea.removeFromRight (96)
+                                          .withSizeKeepingCentre (96, 22));
 
     const auto graphWidth = juce::jlimit (280, 320, area.getWidth() * 36 / 100);
     graph_->setBounds (area.removeFromLeft (graphWidth));

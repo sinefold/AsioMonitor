@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Stax-SR-404",
+  "title": "Stax SR-404",
   "eq": {
     "preampDb": -2.5,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Samsung-EO-IC500-ANC-Type-C-oratory1990-target",
+  "title": "Samsung EO-IC500 \"ANC Type-C\" (oratory1990 target)",
   "eq": {
     "preampDb": -5.9,
     "bands": [

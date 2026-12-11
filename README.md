@@ -52,14 +52,16 @@ any ASIO host using the driver first. No reboot is required.
    with auxiliary or sidechain input buses are supported; the extra inputs are
    fed silence.
 5. Each chain also has a native EQ above the plug-in list. It always runs
-   after the VST slots and adds no latency. Use the ten bands to enter an
-   Oratory1990-style profile: choose **PEAK**, **LOW SHELF** or **HIGH SHELF**,
-   then type the frequency, gain and Q. The graph shades any part above 0 dB
-   and the readout shows the overshoot; **Normalise** sets the preamp so the
-   highest point sits at 0 dB. **Import** and **Export** in the EQ card move a
-   standalone EQ profile (JSON); importing replaces the active chain's EQ.
-   EQ edits apply immediately, even while audio is playing. Chain and
-   configuration import/export also carry the EQ.
+   after the VST slots and adds no latency. The quickest way to set it up is
+   **Headphones**: pick a model from the built-in Oratory1990 list, searchable
+   by make or model, and its profile replaces the active chain's EQ. To enter
+   one by hand, use the ten bands: choose **PEAK**, **LOW SHELF** or
+   **HIGH SHELF**, then type the frequency, gain and Q. The graph shades any
+   part above 0 dB and the readout shows the overshoot; **Normalise** sets the
+   preamp so the highest point sits at 0 dB. **Import** and **Export** in the
+   EQ card move a standalone EQ profile (JSON); importing replaces the active
+   chain's EQ. EQ edits apply immediately, even while audio is playing. Chain
+   and configuration import/export also carry the EQ.
 6. Below the EQ, the convolution card loads a WAV, AIFF or FLAC impulse
    response with **Load IR**. It runs after the EQ and adds no latency. The
    graph shows the magnitude response, the readout shows the peak, and
@@ -155,23 +157,38 @@ convolution:
 ```
 
 The EQ card's **Export** writes a standalone profile, and **Import** reads one
-back. The shipped example is `profiles/Oratory1990-ATH-M50X.json` (shortened
+back. `profiles/` ships the full Oratory1990 preset list as profiles, one per
+preset, for example `profiles/Oratory1990-Sennheiser-HD600.json` (shortened
 here):
 
 ```json
 {
   "format": "sinefold-eq",
   "version": 1,
-  "name": "Oratory1990-ATH-M50X",
+  "name": "Oratory1990-Sennheiser-HD600",
+  "title": "Sennheiser HD600",
   "eq": {
-    "preampDb": -4.3,
+    "preampDb": -9.3,
     "bands": [
-      { "type": "peak", "frequency": 40, "gainDb": -4.6, "q": 0.6 },
+      { "type": "peak", "frequency": 20, "gainDb": 4.0, "q": 1.1 },
+      { "type": "peak", "frequency": 97, "gainDb": -2.5, "q": 0.7 },
       { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 }
     ]
   }
 }
 ```
+
+`title` is the label the **Headphones** picker shows; `name` matches the file
+name. The same profiles are also compiled into the driver, so the picker lists
+them without `profiles/` being installed. `Source/config/EmbeddedProfiles.cpp`
+is generated from `profiles/` by `tools/embed-oratory-profiles.py`; re-run that
+script after changing the profiles (the headless suite fails if the two copies
+disagree).
+
+Presets and measurements are by Oratory1990
+([preset list](https://www.reddit.com/r/oratory1990/wiki/index/list_of_presets/));
+the panel links to that list at the bottom of the window. Commercial use of
+those measurements is not permitted.
 
 A profile import accepts the full `sinefold-eq` file, a bare
 `{ "preampDb": ..., "bands": [...] }` object, or the `eq` object from a chain

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Bose-QC45",
+  "title": "Bose QC45",
   "eq": {
     "preampDb": -2.9,
     "bands": [

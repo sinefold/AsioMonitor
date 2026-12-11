@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Grell-OAE1",
+  "title": "Grell OAE1",
   "eq": {
     "preampDb": -10.6,
     "bands": [

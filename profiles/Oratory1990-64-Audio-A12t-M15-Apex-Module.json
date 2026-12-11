@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-64-Audio-A12t-M15-Apex-Module",
+  "title": "64 Audio A12t (M15 Apex Module)",
   "eq": {
     "preampDb": -6.5,
     "bands": [

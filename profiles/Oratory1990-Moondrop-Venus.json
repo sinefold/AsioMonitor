@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Moondrop-Venus",
+  "title": "Moondrop Venus",
   "eq": {
     "preampDb": -6.4,
     "bands": [

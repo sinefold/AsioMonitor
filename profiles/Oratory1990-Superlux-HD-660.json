@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Superlux-HD-660",
+  "title": "Superlux HD-660",
   "eq": {
     "preampDb": -3.2,
     "bands": [

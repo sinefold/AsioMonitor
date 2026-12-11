@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Etymotic-Research-hf5-USound-Target",
+  "title": "Etymotic Research hf5 (USound Target)",
   "eq": {
     "preampDb": -10.5,
     "bands": [

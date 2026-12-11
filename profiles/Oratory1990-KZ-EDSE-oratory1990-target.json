@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-KZ-EDSE-oratory1990-target",
+  "title": "KZ EDSE (oratory1990 target)",
   "eq": {
     "preampDb": -4.7,
     "bands": [

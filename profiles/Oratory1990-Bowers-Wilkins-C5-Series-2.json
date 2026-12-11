@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Bowers-Wilkins-C5-Series-2",
+  "title": "Bowers & Wilkins C5 Series 2",
   "eq": {
     "preampDb": -12.6,
     "bands": [

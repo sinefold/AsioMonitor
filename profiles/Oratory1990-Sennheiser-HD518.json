@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD518",
+  "title": "Sennheiser HD518",
   "eq": {
     "preampDb": -8.6,
     "bands": [

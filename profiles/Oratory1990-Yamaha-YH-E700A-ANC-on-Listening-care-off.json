@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Yamaha-YH-E700A-ANC-on-Listening-care-off",
+  "title": "Yamaha YH-E700A (ANC on, Listening care off)",
   "eq": {
     "preampDb": -5.5,
     "bands": [

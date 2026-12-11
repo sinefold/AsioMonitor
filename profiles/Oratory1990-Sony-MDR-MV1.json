@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-MDR-MV1",
+  "title": "Sony MDR-MV1",
   "eq": {
     "preampDb": -3.5,
     "bands": [

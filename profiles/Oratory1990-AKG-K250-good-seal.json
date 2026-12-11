@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-K250-good-seal",
+  "title": "AKG K250 (good seal)",
   "eq": {
     "preampDb": -4.5,
     "bands": [

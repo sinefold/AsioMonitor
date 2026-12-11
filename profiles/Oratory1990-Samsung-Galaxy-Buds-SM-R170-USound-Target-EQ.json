@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Samsung-Galaxy-Buds-SM-R170-USound-Target-EQ",
+  "title": "Samsung Galaxy Buds (SM R170 USound Target EQ)",
   "eq": {
     "preampDb": -3.4,
     "bands": [

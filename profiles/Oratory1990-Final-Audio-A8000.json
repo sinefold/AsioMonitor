@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Final-Audio-A8000",
+  "title": "Final Audio A8000",
   "eq": {
     "preampDb": -3,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Stax-SR-L500-blu-tac-mod",
+  "title": "Stax SR-L500 (blu-tac mod)",
   "eq": {
     "preampDb": -5.5,
     "bands": [

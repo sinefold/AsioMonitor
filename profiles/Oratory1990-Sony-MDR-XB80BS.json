@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-MDR-XB80BS",
+  "title": "Sony MDR-XB80BS",
   "eq": {
     "preampDb": -8,
     "bands": [

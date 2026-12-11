@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Shure-SE846-white-filter",
+  "title": "Shure SE846 (white filter)",
   "eq": {
     "preampDb": -11.9,
     "bands": [

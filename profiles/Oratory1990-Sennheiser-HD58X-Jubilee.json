@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD58X-Jubilee",
+  "title": "Sennheiser HD58X Jubilee",
   "eq": {
     "preampDb": -4.4,
     "bands": [

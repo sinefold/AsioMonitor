@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Philips-SHP9500-7-band-EQ-for-E1DA-Powerdac",
+  "title": "Philips SHP9500 (7 band EQ for E1DA Powerdac)",
   "eq": {
     "preampDb": -7.9,
     "bands": [

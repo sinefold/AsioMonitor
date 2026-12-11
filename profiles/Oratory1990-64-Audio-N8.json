@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-64-Audio-N8",
+  "title": "64 Audio N8",
   "eq": {
     "preampDb": -8.4,
     "bands": [

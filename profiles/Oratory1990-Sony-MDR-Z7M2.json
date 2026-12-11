@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-MDR-Z7M2",
+  "title": "Sony MDR-Z7M2",
   "eq": {
     "preampDb": -4.4,
     "bands": [

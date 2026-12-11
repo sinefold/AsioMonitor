@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-LZ-Audio-Z05A",
+  "title": "LZ Audio Z05A",
   "eq": {
     "preampDb": -10,
     "bands": [

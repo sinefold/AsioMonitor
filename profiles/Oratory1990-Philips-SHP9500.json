@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Philips-SHP9500",
+  "title": "Philips SHP9500",
   "eq": {
     "preampDb": -7.2,
     "bands": [

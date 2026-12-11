@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-IE80S",
+  "title": "Sennheiser IE80S",
   "eq": {
     "preampDb": -2.1,
     "bands": [

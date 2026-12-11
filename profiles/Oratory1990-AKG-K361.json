@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-K361",
+  "title": "AKG K361",
   "eq": {
     "preampDb": -2.6,
     "bands": [

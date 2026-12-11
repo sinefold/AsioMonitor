@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-DT990-fresh-earpads",
+  "title": "Beyerdynamic DT990 (fresh earpads)",
   "eq": {
     "preampDb": -3.6,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-ETA-Mini-Semi-Closed",
+  "title": "ETA Mini Semi-Closed",
   "eq": {
     "preampDb": -4.3,
     "bands": [

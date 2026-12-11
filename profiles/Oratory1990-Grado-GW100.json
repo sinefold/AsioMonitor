@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Grado-GW100",
+  "title": "Grado GW100",
   "eq": {
     "preampDb": -4.6,
     "bands": [

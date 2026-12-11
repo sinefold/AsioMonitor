@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fosi-Audio-i5",
+  "title": "Fosi Audio i5",
   "eq": {
     "preampDb": -5.5,
     "bands": [

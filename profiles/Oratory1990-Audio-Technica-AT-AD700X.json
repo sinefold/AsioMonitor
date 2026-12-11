@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audio-Technica-AT-AD700X",
+  "title": "Audio Technica AT-AD700X",
   "eq": {
     "preampDb": -6.4,
     "bands": [

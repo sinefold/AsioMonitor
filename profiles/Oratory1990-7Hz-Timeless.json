@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-7Hz-Timeless",
+  "title": "7Hz Timeless",
   "eq": {
     "preampDb": -1.8,
     "bands": [

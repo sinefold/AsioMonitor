@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-XEA20",
+  "title": "Sony XEA20",
   "eq": {
     "preampDb": -7.5,
     "bands": [

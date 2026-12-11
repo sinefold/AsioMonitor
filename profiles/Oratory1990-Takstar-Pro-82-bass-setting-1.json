@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Takstar-Pro-82-bass-setting-1",
+  "title": "Takstar Pro 82 (bass setting 1)",
   "eq": {
     "preampDb": -2.4,
     "bands": [

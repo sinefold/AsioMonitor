@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Samsung-EO-IG955-tuned-by-AKG",
+  "title": "Samsung EO-IG955 tuned by AKG",
   "eq": {
     "preampDb": -2.6,
     "bands": [

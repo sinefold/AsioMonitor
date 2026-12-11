@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Teufel-Real-Z",
+  "title": "Teufel Real Z",
   "eq": {
     "preampDb": -6.9,
     "bands": [

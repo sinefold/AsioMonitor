@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Jabra-Elite-7-Pro",
+  "title": "Jabra Elite 7 Pro",
   "eq": {
     "preampDb": -3.8,
     "bands": [

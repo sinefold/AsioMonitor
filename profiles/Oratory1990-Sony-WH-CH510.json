@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-WH-CH510",
+  "title": "Sony WH-CH510",
   "eq": {
     "preampDb": -4.8,
     "bands": [

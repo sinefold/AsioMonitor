@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-K371-Brainwavz-oval-PU-earpads",
+  "title": "AKG K371 (Brainwavz oval PU earpads)",
   "eq": {
     "preampDb": -3.1,
     "bands": [

@@ -275,7 +275,17 @@ def model_of(text: str, pdf: Path, warnings: list[str]) -> str:
                 return clean_title(candidate)
 
     warnings.append(f"heading has no text; named after the file ({pdf.stem})")
-    return clean_title(pdf.stem)
+    return clean_title(humanise_stem(pdf.stem))
+
+
+def humanise_stem(stem: str) -> str:
+    """'AKG-K812-diffuse-field' -> 'AKG-K812 diffuse field' for display.
+
+    Dashes that introduce a lowercase word become spaces; dashes inside a model
+    code (AKG-K812, ATH-M50x, HD25-1) stay. The slug used for the file name is
+    unchanged either way.
+    """
+    return re.sub(r"-(?=[a-z])", " ", stem)
 
 
 def extract(pdf: Path, preamp_mode: str = "normalised") -> tuple[dict, dict, list[str], pymupdf.Document]:
@@ -333,6 +343,7 @@ def extract(pdf: Path, preamp_mode: str = "normalised") -> tuple[dict, dict, lis
         "format": "sinefold-eq",
         "version": 1,
         "name": file_stem(model),
+        "title": model,
         "eq": {
             "preampDb": json_number(normalised_preamp_db([band for _, band in bands])),
             "bands": [band for _, band in bands],
@@ -352,7 +363,6 @@ def extract(pdf: Path, preamp_mode: str = "normalised") -> tuple[dict, dict, lis
         "publishedPreampDb": published_preamp,
     }
     return profile, meta, warnings, doc
-
 
 def version_of(text: str) -> str | None:
     match = re.search(r"\bv(\d+(?:\.\d+)*)\b", text)

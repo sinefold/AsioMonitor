@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-JVC-HA-FX7",
+  "title": "JVC HA-FX7",
   "eq": {
     "preampDb": -6.4,
     "bands": [

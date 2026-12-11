@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Huawei-Freebuds-Pro-2",
+  "title": "Huawei Freebuds Pro 2",
   "eq": {
     "preampDb": -3,
     "bands": [

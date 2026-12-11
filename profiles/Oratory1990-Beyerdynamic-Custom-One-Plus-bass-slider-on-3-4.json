@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-Custom-One-Plus-bass-slider-on-3-4",
+  "title": "Beyerdynamic Custom One Plus (bass slider on 3/4)",
   "eq": {
     "preampDb": -2.1,
     "bands": [

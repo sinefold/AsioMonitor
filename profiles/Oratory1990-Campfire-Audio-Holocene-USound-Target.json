@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Campfire-Audio-Holocene-USound-Target",
+  "title": "Campfire Audio Holocene (USound Target)",
   "eq": {
     "preampDb": -11.8,
     "bands": [

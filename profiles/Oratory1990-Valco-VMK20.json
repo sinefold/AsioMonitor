@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Valco-VMK20",
+  "title": "Valco VMK20",
   "eq": {
     "preampDb": -5.1,
     "bands": [

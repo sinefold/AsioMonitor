@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Meze-109-Pro",
+  "title": "Meze 109 Pro",
   "eq": {
     "preampDb": -5.4,
     "bands": [

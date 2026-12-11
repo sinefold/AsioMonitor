@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-T70",
+  "title": "Beyerdynamic T70",
   "eq": {
     "preampDb": -5.5,
     "bands": [

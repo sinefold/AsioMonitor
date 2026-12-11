@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fostex-TH900mk2-Anniversary-Tuning",
+  "title": "Fostex TH900mk2 (Anniversary Tuning)",
   "eq": {
     "preampDb": -3.3,
     "bands": [

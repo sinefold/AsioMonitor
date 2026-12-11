@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-Momentum-In-Ear-USound-Target",
+  "title": "Sennheiser Momentum In-Ear (USound Target)",
   "eq": {
     "preampDb": -11,
     "bands": [

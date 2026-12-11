@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Soundmagic-E50C-oratory1990",
+  "title": "Soundmagic E50C (oratory1990)",
   "eq": {
     "preampDb": -6.1,
     "bands": [

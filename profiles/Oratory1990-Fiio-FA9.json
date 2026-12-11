@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fiio-FA9",
+  "title": "Fiio FA9",
   "eq": {
     "preampDb": -6.5,
     "bands": [

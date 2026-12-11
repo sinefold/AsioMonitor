@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Koss-KSC75X-Yaxi-Earpads-Graphic-EQ",
+  "title": "Koss KSC75X (Yaxi Earpads) (Graphic EQ)",
   "eq": {
     "preampDb": -3.7,
     "bands": [

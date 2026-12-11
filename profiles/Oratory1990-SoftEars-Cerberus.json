@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-SoftEars-Cerberus",
+  "title": "SoftEars Cerberus",
   "eq": {
     "preampDb": -9.3,
     "bands": [

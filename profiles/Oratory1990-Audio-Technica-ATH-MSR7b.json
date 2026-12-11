@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audio-Technica-ATH-MSR7b",
+  "title": "Audio Technica ATH-MSR7b",
   "eq": {
     "preampDb": -3.6,
     "bands": [

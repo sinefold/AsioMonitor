@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Dunu-DK-3001-Pro",
+  "title": "Dunu DK-3001 Pro",
   "eq": {
     "preampDb": -4.5,
     "bands": [

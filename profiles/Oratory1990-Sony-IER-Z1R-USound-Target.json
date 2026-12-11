@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-IER-Z1R-USound-Target",
+  "title": "Sony IER-Z1R (USound Target)",
   "eq": {
     "preampDb": -3,
     "bands": [

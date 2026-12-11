@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Hifiman-Shangri-La",
+  "title": "Hifiman Shangri-La",
   "eq": {
     "preampDb": -8.4,
     "bands": [

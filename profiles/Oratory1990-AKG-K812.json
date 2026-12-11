@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-K812",
+  "title": "AKG K812",
   "eq": {
     "preampDb": -5.5,
     "bands": [

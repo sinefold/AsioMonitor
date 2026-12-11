@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-T1-2nd",
+  "title": "Beyerdynamic T1 2nd",
   "eq": {
     "preampDb": -5.3,
     "bands": [

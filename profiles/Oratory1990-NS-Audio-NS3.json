@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-NS-Audio-NS3",
+  "title": "NS Audio NS3",
   "eq": {
     "preampDb": -10.7,
     "bands": [

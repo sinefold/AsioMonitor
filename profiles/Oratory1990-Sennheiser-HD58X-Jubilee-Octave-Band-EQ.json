@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD58X-Jubilee-Octave-Band-EQ",
+  "title": "Sennheiser HD58X Jubilee (Octave Band EQ)",
   "eq": {
     "preampDb": -7.5,
     "bands": [

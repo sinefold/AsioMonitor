@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD505",
+  "title": "Sennheiser HD505",
   "eq": {
     "preampDb": -10.9,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Grado-HP100-SE",
+  "title": "Grado HP100 SE",
   "eq": {
     "preampDb": -5.8,
     "bands": [

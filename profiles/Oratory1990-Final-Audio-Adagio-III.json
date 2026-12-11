@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Final-Audio-Adagio-III",
+  "title": "Final Audio Adagio III",
   "eq": {
     "preampDb": -10.7,
     "bands": [

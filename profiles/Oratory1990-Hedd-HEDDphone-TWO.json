@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Hedd-HEDDphone-TWO",
+  "title": "Hedd HEDDphone TWO",
   "eq": {
     "preampDb": -7.9,
     "bands": [

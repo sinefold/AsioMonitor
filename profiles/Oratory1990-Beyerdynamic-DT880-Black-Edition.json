@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-DT880-Black-Edition",
+  "title": "Beyerdynamic DT880 Black Edition",
   "eq": {
     "preampDb": -3.5,
     "bands": [

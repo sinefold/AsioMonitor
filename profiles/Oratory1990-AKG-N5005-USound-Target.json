@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-N5005-USound-Target",
+  "title": "AKG N5005 (USound Target)",
   "eq": {
     "preampDb": -2.5,
     "bands": [

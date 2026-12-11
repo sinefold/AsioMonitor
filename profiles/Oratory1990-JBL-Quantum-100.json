@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-JBL-Quantum-100",
+  "title": "JBL Quantum 100",
   "eq": {
     "preampDb": -2.8,
     "bands": [

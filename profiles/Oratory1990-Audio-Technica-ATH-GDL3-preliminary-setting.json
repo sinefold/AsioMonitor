@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audio-Technica-ATH-GDL3-preliminary-setting",
+  "title": "Audio Technica ATH-GDL3 (preliminary setting)",
   "eq": {
     "preampDb": -11.1,
     "bands": [

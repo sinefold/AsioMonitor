@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Oppo-PM2",
+  "title": "Oppo PM2",
   "eq": {
     "preampDb": -9.3,
     "bands": [

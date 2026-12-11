@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-QKZ-VK4",
+  "title": "QKZ VK4",
   "eq": {
     "preampDb": -3.5,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fostex-T-X0",
+  "title": "Fostex T-X0",
   "eq": {
     "preampDb": -2.9,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-K601-Dekoni-Sheepskin-Earpads",
+  "title": "AKG K601 (Dekoni Sheepskin Earpads)",
   "eq": {
     "preampDb": -8.1,
     "bands": [

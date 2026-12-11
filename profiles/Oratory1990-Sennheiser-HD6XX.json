@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD6XX",
+  "title": "Sennheiser HD6XX",
   "eq": {
     "preampDb": -9.3,
     "bands": [

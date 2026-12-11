@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-JBL-Free-X",
+  "title": "JBL Free X",
   "eq": {
     "preampDb": 0.5,
     "bands": [

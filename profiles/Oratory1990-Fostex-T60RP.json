@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fostex-T60RP",
+  "title": "Fostex T60RP",
   "eq": {
     "preampDb": -7.9,
     "bands": [

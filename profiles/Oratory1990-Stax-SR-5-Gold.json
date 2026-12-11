@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Stax-SR-5-Gold",
+  "title": "Stax SR-5 Gold",
   "eq": {
     "preampDb": -7.2,
     "bands": [

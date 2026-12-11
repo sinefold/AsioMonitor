@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Koss-ESP95X",
+  "title": "Koss ESP95X",
   "eq": {
     "preampDb": -8.2,
     "bands": [

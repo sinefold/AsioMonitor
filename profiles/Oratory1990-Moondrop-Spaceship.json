@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Moondrop-Spaceship",
+  "title": "Moondrop Spaceship",
   "eq": {
     "preampDb": -6.8,
     "bands": [

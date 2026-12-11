@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Denon-AH-D9200",
+  "title": "Denon AH-D9200",
   "eq": {
     "preampDb": -4.6,
     "bands": [

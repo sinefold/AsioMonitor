@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-MrSpeakers-Aeon-Closed",
+  "title": "MrSpeakers Aeon Closed",
   "eq": {
     "preampDb": -5.6,
     "bands": [

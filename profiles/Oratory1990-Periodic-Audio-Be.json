@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Periodic-Audio-Be",
+  "title": "Periodic Audio Be",
   "eq": {
     "preampDb": -8.4,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Logitech-G930",
+  "title": "Logitech G930",
   "eq": {
     "preampDb": -6.7,
     "bands": [

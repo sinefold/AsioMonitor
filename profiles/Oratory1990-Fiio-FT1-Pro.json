@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fiio-FT1-Pro",
+  "title": "Fiio FT1 Pro",
   "eq": {
     "preampDb": -5.7,
     "bands": [

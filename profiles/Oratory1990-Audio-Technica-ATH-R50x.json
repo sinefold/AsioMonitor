@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audio-Technica-ATH-R50x",
+  "title": "Audio Technica ATH-R50x",
   "eq": {
     "preampDb": -5.3,
     "bands": [

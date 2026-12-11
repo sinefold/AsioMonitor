@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-K702-65th-Anniversary-Edition",
+  "title": "AKG K702 65th Anniversary Edition",
   "eq": {
     "preampDb": -4.2,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fostex-TH-X00-purpleheart",
+  "title": "Fostex TH-X00 (purpleheart)",
   "eq": {
     "preampDb": -3.9,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-MDR-MA900",
+  "title": "Sony MDR-MA900",
   "eq": {
     "preampDb": -5.4,
     "bands": [

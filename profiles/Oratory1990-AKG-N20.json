@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-N20",
+  "title": "AKG N20",
   "eq": {
     "preampDb": -1.5,
     "bands": [

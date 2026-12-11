@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-WH-1000XM4-wireless",
+  "title": "Sony WH-1000XM4 (wireless)",
   "eq": {
     "preampDb": -5.6,
     "bands": [

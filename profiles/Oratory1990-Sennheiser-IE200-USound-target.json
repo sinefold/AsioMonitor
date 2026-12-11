@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-IE200-USound-target",
+  "title": "Sennheiser IE200 (USound target)",
   "eq": {
     "preampDb": -3.1,
     "bands": [

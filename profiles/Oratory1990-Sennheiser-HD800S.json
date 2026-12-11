@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD800S",
+  "title": "Sennheiser HD800S",
   "eq": {
     "preampDb": -7.1,
     "bands": [

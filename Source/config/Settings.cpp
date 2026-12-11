@@ -463,8 +463,23 @@ bool loadEqProfileFromFile (const juce::File& file, EqSettings& eq, std::string&
         return false;
     }
 
+    if (! loadEqProfileFromText (file.loadFileAsString().toStdString(), eq, name, error))
+        return false;
+
+    if (name.empty())
+        name = file.getFileNameWithoutExtension().toStdString();
+
+    return true;
+}
+
+bool loadEqProfileFromText (const std::string& text, EqSettings& eq, std::string& name,
+                            std::string& error, std::string* title)
+{
+    if (title != nullptr)
+        title->clear();
+
     juce::var parsed;
-    const auto result = juce::JSON::parse (file.loadFileAsString(), parsed);
+    const auto result = juce::JSON::parse (juce::String (text), parsed);
 
     if (result.failed())
     {
@@ -493,13 +508,10 @@ bool loadEqProfileFromFile (const juce::File& file, EqSettings& eq, std::string&
     }
 
     eq = eqFromVar (source);
-    name = parsed.getProperty ("name", file.getFileNameWithoutExtension())
-               .toString()
-               .trim()
-               .toStdString();
+    name = parsed.getProperty ("name", juce::var()).toString().trim().toStdString();
 
-    if (name.empty())
-        name = file.getFileNameWithoutExtension().toStdString();
+    if (title != nullptr)
+        *title = parsed.getProperty ("title", juce::var()).toString().trim().toStdString();
 
     error.clear();
     return true;

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audeze-MM-100",
+  "title": "Audeze MM-100",
   "eq": {
     "preampDb": -6.4,
     "bands": [

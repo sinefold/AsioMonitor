@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fiio-FT5-velours-earpads",
+  "title": "Fiio FT5 (velours earpads)",
   "eq": {
     "preampDb": -5,
     "bands": [

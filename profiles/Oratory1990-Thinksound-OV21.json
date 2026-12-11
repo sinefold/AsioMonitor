@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Thinksound-OV21",
+  "title": "Thinksound OV21",
   "eq": {
     "preampDb": -5.3,
     "bands": [

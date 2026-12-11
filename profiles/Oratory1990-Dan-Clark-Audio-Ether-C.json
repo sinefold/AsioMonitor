@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Dan-Clark-Audio-Ether-C",
+  "title": "Dan Clark Audio Ether C",
   "eq": {
     "preampDb": -7.6,
     "bands": [

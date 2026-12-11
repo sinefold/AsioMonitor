@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-KZ-ZST",
+  "title": "KZ ZST",
   "eq": {
     "preampDb": -4.1,
     "bands": [

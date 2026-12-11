@@ -8,6 +8,7 @@
 #include "platform/DebugLog.h"
 #include "ui/ConvolutionPanel.h"
 #include "ui/EqPanel.h"
+#include "ui/HeadphoneBrowser.h"
 #include "ui/PluginBrowser.h"
 #include "ui/SineFoldLookAndFeel.h"
 
@@ -22,6 +23,11 @@ namespace sinefold
 {
 namespace
 {
+
+// Where the reference EQ presets come from; shown as a link under the status
+// strip so the attribution is visible without leaving the panel.
+constexpr auto oratoryPresetsUrl
+    = "https://www.reddit.com/r/oratory1990/wiki/index/list_of_presets/";
 
 class EditorWindow final : public juce::DocumentWindow
 {
@@ -257,7 +263,7 @@ public:
         : driver_ (driver)
         , slots_ ("chain", this)
     {
-        setSize (920, 1000);
+        setSize (920, 1024);
 
         juce::StringArray driverNames;
 
@@ -358,6 +364,7 @@ public:
         eqPanel_.onSettingsChanged = [this] { eqSettingsChanged(); };
         eqPanel_.onImportProfile = [this] { importEqProfile(); };
         eqPanel_.onExportProfile = [this] { exportEqProfile(); };
+        eqPanel_.onChooseProfile = [this] { showHeadphoneBrowser(); };
         addAndMakeVisible (eqPanel_);
 
         convolutionPanel_.onSettingsChanged = [this] { convolutionSettingsChanged(); };
@@ -419,6 +426,18 @@ public:
         addAndMakeVisible (bypass_);
 
         addAndMakeVisible (statusBar_);
+
+        attribution_.setButtonText ("Thanks to Oratory1990 for Headphone Profiles");
+        attribution_.setURL (juce::URL (oratoryPresetsUrl));
+        attribution_.setTooltip ("Opens reddit.com/r/oratory1990/wiki/index/list_of_presets");
+        attribution_.setColour (juce::HyperlinkButton::textColourId,
+                                palette::muted.brighter (0.35f));
+        {
+            auto linkFont = uiFont (12.5f);
+            linkFont.setUnderline (true);
+            attribution_.setFont (linkFont, false, juce::Justification::centred);
+        }
+        addAndMakeVisible (attribution_);
 
         tooltipWindow_ = std::make_unique<juce::TooltipWindow> (this, 600);
         tooltipWindow_->setLookAndFeel (&sineFoldLookAndFeel());
@@ -486,6 +505,14 @@ public:
         importConfig_.setBounds (headerButtons.removeFromLeft (106));
 
         area.removeFromTop (10);
+
+        auto attributionRow = area.removeFromBottom (20);
+        area.removeFromBottom (6);
+        attribution_.setBounds (attributionRow);
+        attribution_.changeWidthToFitText();
+        attribution_.setSize (attribution_.getWidth() + 10, attribution_.getHeight());
+        attribution_.setCentrePosition (attributionRow.getCentreX(),
+                                        attributionRow.getCentreY());
 
         statusCard_ = area.removeFromBottom (62);
         area.removeFromBottom (10);
@@ -947,6 +974,30 @@ private:
 
         pluginBrowser_->setVisible (true);
         pluginBrowser_->toFront (true);
+    }
+
+    void showHeadphoneBrowser()
+    {
+        if (headphoneBrowser_ == nullptr)
+            headphoneBrowser_ = std::make_unique<HeadphoneBrowser> (
+                [this] (const EmbeddedProfile& profile) { loadEmbeddedProfile (profile); });
+
+        headphoneBrowser_->setVisible (true);
+        headphoneBrowser_->toFront (true);
+    }
+
+    // Replaces the active chain's EQ with a profile compiled into the driver.
+    void loadEmbeddedProfile (const EmbeddedProfile& profile)
+    {
+        const auto status = driver_.status();
+
+        eqPanel_.setSettings (profile.eq, status.sampleRate > 0.0 ? status.sampleRate
+                                                                  : 48000.0);
+        eqSettingsChanged();
+
+        const auto label = profile.title.empty() ? juce::String (profile.name)
+                                                 : juce::String (profile.title);
+        showInfo ("EQ profile loaded: " + label + ".");
     }
 
     void addPlugin (const juce::PluginDescription& description)
@@ -1668,6 +1719,7 @@ private:
     juce::Rectangle<int> convolutionCard_;
     juce::Rectangle<int> pluginCard_;
     juce::Rectangle<int> statusCard_;
+    juce::HyperlinkButton attribution_;
     juce::ComboBox device_;
     juce::TextButton applyDevice_;
     juce::TextButton realPanel_;
@@ -1702,6 +1754,7 @@ private:
     std::unique_ptr<juce::TooltipWindow> tooltipWindow_;
     std::unique_ptr<juce::FileChooser> fileChooser_;
     std::unique_ptr<PluginBrowser> pluginBrowser_;
+    std::unique_ptr<HeadphoneBrowser> headphoneBrowser_;
     std::vector<EditorEntry> editorWindows_;
 };
 
@@ -1715,8 +1768,8 @@ ControlPanel::ControlPanel (ShimDriver& driver)
     content_ = std::make_unique<Content> (driver);
     setContentOwned (content_.release(), true);
     setResizable (true, false);
-    setResizeLimits (820, 960, 1400, 1400);
-    centreWithSize (920, 1000);
+    setResizeLimits (820, 984, 1400, 1400);
+    centreWithSize (920, 1024);
     debugLog ("ControlPanel::ControlPanel exit");
 }
 

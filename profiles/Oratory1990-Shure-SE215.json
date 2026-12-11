@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Shure-SE215",
+  "title": "Shure SE215",
   "eq": {
     "preampDb": -4.8,
     "bands": [

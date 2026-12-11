@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Final-Audio-E5000-oratory-target",
+  "title": "Final Audio E5000 (oratory target)",
   "eq": {
     "preampDb": -3.9,
     "bands": [

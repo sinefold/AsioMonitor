@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Hifiman-Deva-Bluemini",
+  "title": "Hifiman Deva (Bluemini)",
   "eq": {
     "preampDb": -10.3,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beats-Studio-Buds",
+  "title": "Beats Studio Buds",
   "eq": {
     "preampDb": -2.2,
     "bands": [

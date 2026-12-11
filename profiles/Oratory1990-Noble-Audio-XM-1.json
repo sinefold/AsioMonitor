@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Noble-Audio-XM-1",
+  "title": "Noble Audio XM-1",
   "eq": {
     "preampDb": -4.5,
     "bands": [

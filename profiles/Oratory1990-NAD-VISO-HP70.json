@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-NAD-VISO-HP70",
+  "title": "NAD VISO HP70",
   "eq": {
     "preampDb": -4.5,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-KZ-ZS7-USound-Target",
+  "title": "KZ ZS7 (USound Target)",
   "eq": {
     "preampDb": -1.4,
     "bands": [

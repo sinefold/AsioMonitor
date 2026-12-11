@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audio-Technica-ATH-CKN50",
+  "title": "Audio Technica ATH-CKN50",
   "eq": {
     "preampDb": -8.7,
     "bands": [

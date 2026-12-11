@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Campfire-Audio-Comet-10-Band-graphic-EQ",
+  "title": "Campfire Audio Comet (10 Band graphic EQ)",
   "eq": {
     "preampDb": -5.5,
     "bands": [

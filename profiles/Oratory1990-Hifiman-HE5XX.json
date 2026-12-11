@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Hifiman-HE5XX",
+  "title": "Hifiman HE5XX",
   "eq": {
     "preampDb": -10.8,
     "bands": [

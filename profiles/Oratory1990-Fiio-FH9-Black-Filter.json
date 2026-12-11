@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fiio-FH9-Black-Filter",
+  "title": "Fiio FH9 (Black Filter)",
   "eq": {
     "preampDb": -3.2,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Kennerton-Magister",
+  "title": "Kennerton Magister",
   "eq": {
     "preampDb": -3.9,
     "bands": [

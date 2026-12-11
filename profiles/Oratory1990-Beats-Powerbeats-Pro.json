@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beats-Powerbeats-Pro",
+  "title": "Beats Powerbeats Pro",
   "eq": {
     "preampDb": -5.3,
     "bands": [

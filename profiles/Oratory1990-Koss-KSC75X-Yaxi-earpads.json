@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Koss-KSC75X-Yaxi-earpads",
+  "title": "Koss KSC75X (Yaxi earpads)",
   "eq": {
     "preampDb": -5.2,
     "bands": [

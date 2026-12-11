@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Philips-SHE3855",
+  "title": "Philips SHE3855",
   "eq": {
     "preampDb": -5.8,
     "bands": [

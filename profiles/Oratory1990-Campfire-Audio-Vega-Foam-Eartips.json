@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Campfire-Audio-Vega-Foam-Eartips",
+  "title": "Campfire Audio Vega (Foam Eartips)",
   "eq": {
     "preampDb": -11.3,
     "bands": [

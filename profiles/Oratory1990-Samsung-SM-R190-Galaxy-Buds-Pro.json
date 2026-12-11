@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Samsung-SM-R190-Galaxy-Buds-Pro",
+  "title": "Samsung SM-R190 Galaxy Buds Pro",
   "eq": {
     "preampDb": -0.1,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-WF-1000XM4",
+  "title": "Sony WF-1000XM4",
   "eq": {
     "preampDb": -7.5,
     "bands": [

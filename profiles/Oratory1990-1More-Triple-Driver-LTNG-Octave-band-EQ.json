@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-1More-Triple-Driver-LTNG-Octave-band-EQ",
+  "title": "1More Triple Driver LTNG (Octave band EQ)",
   "eq": {
     "preampDb": -3.9,
     "bands": [

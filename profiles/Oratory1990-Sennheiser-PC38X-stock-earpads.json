@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-PC38X-stock-earpads",
+  "title": "Sennheiser PC38X (stock earpads)",
   "eq": {
     "preampDb": -5.2,
     "bands": [

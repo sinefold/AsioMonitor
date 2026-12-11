@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-DT177X-Go-Velours-Earpads",
+  "title": "Beyerdynamic DT177X Go (Velours Earpads)",
   "eq": {
     "preampDb": -8.6,
     "bands": [

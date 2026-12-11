@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-MH750-USound",
+  "title": "Sony MH750 (USound)",
   "eq": {
     "preampDb": -1.8,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Dan-Clark-Audio-Aeon-Flow-Open",
+  "title": "Dan Clark Audio Aeon Flow Open",
   "eq": {
     "preampDb": -6,
     "bands": [

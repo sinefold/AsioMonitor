@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-Pulse-3D",
+  "title": "Sony Pulse 3D",
   "eq": {
     "preampDb": -9.6,
     "bands": [

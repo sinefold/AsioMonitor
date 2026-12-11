@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Dan-Clark-Audio-Aeon-2-Noire",
+  "title": "Dan Clark Audio Aeon 2 Noire",
   "eq": {
     "preampDb": -3.6,
     "bands": [

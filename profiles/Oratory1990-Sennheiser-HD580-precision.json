@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD580-precision",
+  "title": "Sennheiser HD580 precision",
   "eq": {
     "preampDb": -14.2,
     "bands": [

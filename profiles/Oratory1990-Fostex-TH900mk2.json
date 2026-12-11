@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fostex-TH900mk2",
+  "title": "Fostex TH900mk2",
   "eq": {
     "preampDb": -2.3,
     "bands": [

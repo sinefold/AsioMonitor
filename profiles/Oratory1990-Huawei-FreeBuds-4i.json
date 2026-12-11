@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Huawei-FreeBuds-4i",
+  "title": "Huawei FreeBuds 4i",
   "eq": {
     "preampDb": -3.3,
     "bands": [

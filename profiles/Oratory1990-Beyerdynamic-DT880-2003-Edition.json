@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-DT880-2003-Edition",
+  "title": "Beyerdynamic DT880 2003 Edition",
   "eq": {
     "preampDb": -5.5,
     "bands": [

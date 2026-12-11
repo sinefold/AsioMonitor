@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audeze-LCD-3",
+  "title": "Audeze LCD-3",
   "eq": {
     "preampDb": -7.8,
     "bands": [

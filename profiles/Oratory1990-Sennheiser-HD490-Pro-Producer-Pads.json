@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD490-Pro-Producer-Pads",
+  "title": "Sennheiser HD490 Pro (Producer Pads)",
   "eq": {
     "preampDb": -4.7,
     "bands": [

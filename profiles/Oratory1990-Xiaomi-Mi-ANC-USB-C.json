@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Xiaomi-Mi-ANC-USB-C",
+  "title": "Xiaomi Mi ANC (USB-C)",
   "eq": {
     "preampDb": -2.4,
     "bands": [

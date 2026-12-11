@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Westone-W40",
+  "title": "Westone W40",
   "eq": {
     "preampDb": -9.4,
     "bands": [

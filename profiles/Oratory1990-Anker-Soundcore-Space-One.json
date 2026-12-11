@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Anker-Soundcore-Space-One",
+  "title": "Anker Soundcore Space One",
   "eq": {
     "preampDb": 0.7,
     "bands": [

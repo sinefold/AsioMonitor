@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-WF-1000X",
+  "title": "Sony WF-1000X",
   "eq": {
     "preampDb": -6,
     "bands": [

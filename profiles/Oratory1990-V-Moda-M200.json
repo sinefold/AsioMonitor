@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-V-Moda-M200",
+  "title": "V Moda M200",
   "eq": {
     "preampDb": -12.8,
     "bands": [

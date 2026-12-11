@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Coolermaster-MH752",
+  "title": "Coolermaster MH752",
   "eq": {
     "preampDb": -4.2,
     "bands": [

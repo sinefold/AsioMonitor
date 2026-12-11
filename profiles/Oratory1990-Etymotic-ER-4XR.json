@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Etymotic-ER-4XR",
+  "title": "Etymotic ER-4XR",
   "eq": {
     "preampDb": -6.8,
     "bands": [

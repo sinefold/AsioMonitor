@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Austrian-Audio-The-Composer",
+  "title": "Austrian Audio The Composer",
   "eq": {
     "preampDb": -4.4,
     "bands": [

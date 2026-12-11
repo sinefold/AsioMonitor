@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-PC373D",
+  "title": "Sennheiser PC373D",
   "eq": {
     "preampDb": -10.2,
     "bands": [

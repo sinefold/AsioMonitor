@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Koss-KPH30i-Grado-GS1000-earpads",
+  "title": "Koss KPH30i (Grado GS1000 earpads)",
   "eq": {
     "preampDb": -5.1,
     "bands": [

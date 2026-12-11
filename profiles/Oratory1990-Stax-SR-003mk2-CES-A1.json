@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Stax-SR-003mk2-CES-A1",
+  "title": "Stax SR-003mk2 + CES-A1",
   "eq": {
     "preampDb": -10,
     "bands": [

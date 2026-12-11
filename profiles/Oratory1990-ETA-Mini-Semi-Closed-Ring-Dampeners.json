@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-ETA-Mini-Semi-Closed-Ring-Dampeners",
+  "title": "ETA Mini Semi-Closed (Ring Dampeners)",
   "eq": {
     "preampDb": -4.6,
     "bands": [

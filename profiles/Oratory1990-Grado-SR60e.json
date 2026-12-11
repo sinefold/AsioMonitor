@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Grado-SR60e",
+  "title": "Grado SR60e",
   "eq": {
     "preampDb": -5.2,
     "bands": [

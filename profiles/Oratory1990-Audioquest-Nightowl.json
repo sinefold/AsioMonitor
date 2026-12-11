@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audioquest-Nightowl",
+  "title": "Audioquest Nightowl",
   "eq": {
     "preampDb": -8.9,
     "bands": [

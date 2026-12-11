@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-ZMF-Caldera-Closed-Hybrid-Pads",
+  "title": "ZMF Caldera Closed (Hybrid Pads)",
   "eq": {
     "preampDb": -2.8,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Shure-SE846-Blue-Filter-2",
+  "title": "Shure SE846 (Blue Filter)",
   "eq": {
     "preampDb": -5.1,
     "bands": [

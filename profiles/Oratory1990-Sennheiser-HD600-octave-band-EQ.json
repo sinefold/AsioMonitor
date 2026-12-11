@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD600-octave-band-EQ",
+  "title": "Sennheiser HD600 (octave band EQ)",
   "eq": {
     "preampDb": -8.1,
     "bands": [

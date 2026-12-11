@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-K812-diffuse-field",
+  "title": "AKG-K812 diffuse field",
   "eq": {
     "preampDb": -3.1,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-K240-Sextett",
+  "title": "AKG K240 Sextett",
   "eq": {
     "preampDb": -4,
     "bands": [

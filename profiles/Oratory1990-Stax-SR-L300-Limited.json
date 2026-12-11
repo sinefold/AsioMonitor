@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Stax-SR-L300-Limited",
+  "title": "Stax SR-L300 Limited",
   "eq": {
     "preampDb": -3.3,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Ikko-OH10",
+  "title": "Ikko OH10",
   "eq": {
     "preampDb": -3.2,
     "bands": [

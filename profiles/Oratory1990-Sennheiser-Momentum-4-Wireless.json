@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-Momentum-4-Wireless",
+  "title": "Sennheiser Momentum 4 Wireless",
   "eq": {
     "preampDb": -5.1,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-NuForce-Stride",
+  "title": "NuForce Stride",
   "eq": {
     "preampDb": -2.7,
     "bands": [

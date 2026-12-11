@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-7Hz-Salnotes-Dioko-USound",
+  "title": "7Hz Salnotes Dioko (USound)",
   "eq": {
     "preampDb": -4,
     "bands": [

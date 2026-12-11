@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Final-Audio-F3100",
+  "title": "Final Audio F3100",
   "eq": {
     "preampDb": -8,
     "bands": [

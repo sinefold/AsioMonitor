@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audio-Technica-ATH-AD500X",
+  "title": "Audio Technica ATH-AD500X",
   "eq": {
     "preampDb": -10.8,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Koss-ESP-950",
+  "title": "Koss ESP 950",
   "eq": {
     "preampDb": -8.5,
     "bands": [

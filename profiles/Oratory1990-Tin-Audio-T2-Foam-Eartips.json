@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Tin-Audio-T2-Foam-Eartips",
+  "title": "Tin Audio T2 (Foam Eartips)",
   "eq": {
     "preampDb": -8.1,
     "bands": [

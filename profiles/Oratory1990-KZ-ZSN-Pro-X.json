@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-KZ-ZSN-Pro-X",
+  "title": "KZ ZSN Pro X",
   "eq": {
     "preampDb": -1.7,
     "bands": [

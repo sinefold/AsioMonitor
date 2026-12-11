@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fiio-FH5-USound-Target",
+  "title": "Fiio FH5 (USound Target)",
   "eq": {
     "preampDb": -5.3,
     "bands": [

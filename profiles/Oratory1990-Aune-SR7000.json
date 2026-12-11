@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Aune-SR7000",
+  "title": "Aune SR7000",
   "eq": {
     "preampDb": -5.5,
     "bands": [

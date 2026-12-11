@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Hifiman-Arya-Organic",
+  "title": "Hifiman Arya Organic",
   "eq": {
     "preampDb": -4.8,
     "bands": [

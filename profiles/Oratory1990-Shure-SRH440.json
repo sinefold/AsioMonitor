@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Shure-SRH440",
+  "title": "Shure SRH440",
   "eq": {
     "preampDb": -4.3,
     "bands": [

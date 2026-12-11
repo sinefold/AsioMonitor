@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-OCX685",
+  "title": "Sennheiser OCX685",
   "eq": {
     "preampDb": -3.3,
     "bands": [

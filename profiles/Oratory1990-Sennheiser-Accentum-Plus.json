@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-Accentum-Plus",
+  "title": "Sennheiser Accentum Plus",
   "eq": {
     "preampDb": -4.2,
     "bands": [

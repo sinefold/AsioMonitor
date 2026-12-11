@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Nectar-Hive",
+  "title": "Nectar Hive",
   "eq": {
     "preampDb": -7,
     "bands": [

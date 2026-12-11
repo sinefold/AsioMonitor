@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-DT880-fresh-earpads",
+  "title": "Beyerdynamic DT880 (fresh earpads)",
   "eq": {
     "preampDb": -5,
     "bands": [

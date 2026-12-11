@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Superlux-HD668B-velours-earpads",
+  "title": "Superlux HD668B (velours earpads)",
   "eq": {
     "preampDb": -5.5,
     "bands": [

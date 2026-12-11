@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-DT880-old-earpads",
+  "title": "Beyerdynamic DT880 (old earpads)",
   "eq": {
     "preampDb": -11,
     "bands": [

@@ -69,4 +69,11 @@ bool saveEqProfileToFile (const EqSettings& eq, const std::string& name,
 bool loadEqProfileFromFile (const juce::File& file, EqSettings& eq, std::string& name,
                             std::string& error);
 
+// Reads a profile from JSON text; loadEqProfileFromFile is this plus file access.
+// `title` receives the optional human label that generated profiles carry
+// ("Sennheiser HD600") and stays empty when the file has none, so callers can
+// fall back to `name`. It may be nullptr.
+bool loadEqProfileFromText (const std::string& text, EqSettings& eq, std::string& name,
+                            std::string& error, std::string* title = nullptr);
+
 } // namespace sinefold

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Monoprice-M1570C-velours-earpads",
+  "title": "Monoprice M1570C (velours earpads)",
   "eq": {
     "preampDb": -7.6,
     "bands": [

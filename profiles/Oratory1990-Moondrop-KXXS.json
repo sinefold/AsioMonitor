@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Moondrop-KXXS",
+  "title": "Moondrop KXXS",
   "eq": {
     "preampDb": -2.5,
     "bands": [

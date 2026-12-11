@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Light-Harmonic-Mera-oratory1990-target",
+  "title": "Light Harmonic Mera (oratory1990 target)",
   "eq": {
     "preampDb": -8,
     "bands": [

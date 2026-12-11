@@ -233,8 +233,10 @@ Chain files embed the same `eq` and `convolution` objects.
 
 Standalone EQ profiles use `"format": "sinefold-eq"`, a `name` and the same
 `eq` object. The profile reader also accepts a bare `preampDb`/`bands` object
-or the `eq` member of a chain/configuration file. An Oratory example ships as
-`profiles/Oratory1990-ATH-M50X.json`.
+or the `eq` member of a chain/configuration file. `profiles/` ships the
+Oratory1990 preset list, one profile per preset, and the same profiles are
+compiled into the driver (`Source/config/EmbeddedProfiles.cpp`) for the panel's
+headphone picker; a `title` member carries the label the picker shows.
 
 ### Control panel
 
@@ -253,7 +255,9 @@ Opened from the host's ASIO control-panel button, on the driver-owned UI thread.
   with Oratory1990 filter types. It is always active and always processes after
   the VST slots; edits apply immediately under a running stream. **Import** and
   **Export** transfer a standalone `sinefold-eq` JSON profile; chain and
-  configuration transfer keep embedding the same EQ object.
+  configuration transfer keep embedding the same EQ object. **Headphones** opens
+  a searchable list of the Oratory1990 profiles compiled into the driver and
+  loads the chosen one into the active chain.
 - **Convolution:** a card below the EQ shows the active chain's convolution
   stage: the loaded impulse-response file name, a log-frequency magnitude graph
   with above-0 dB shading, the peak readout, **Load IR**, **Clear** and
@@ -264,6 +268,9 @@ Opened from the host's ASIO control-panel button, on the driver-owned UI thread.
 - **Transfer:** export or import the complete configuration, or one chain as a
   standalone JSON file.
 - **Status:** chain loaded/bypassed/failed, real driver connected, last error.
+- **Attribution:** a centred credit line under the status strip, "Thanks to
+  Oratory1990 for Headphone Profiles", opens the Oratory1990 preset list in the
+  browser.
 
 Switching is also available through a tray icon if the host allows it.
 

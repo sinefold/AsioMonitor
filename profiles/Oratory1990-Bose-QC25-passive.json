@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Bose-QC25-passive",
+  "title": "Bose QC25 (passive)",
   "eq": {
     "preampDb": -7.3,
     "bands": [

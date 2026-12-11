@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Tin-Audio-T2-Spotify-v1",
+  "title": "Tin Audio T2 (Spotify v1)",
   "eq": {
     "preampDb": -5.2,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD490-Pro-Mixing-Pads",
+  "title": "Sennheiser HD490 Pro (Mixing Pads)",
   "eq": {
     "preampDb": -5.4,
     "bands": [

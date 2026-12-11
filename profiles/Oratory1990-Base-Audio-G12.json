@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Base-Audio-G12",
+  "title": "Base Audio G12",
   "eq": {
     "preampDb": -6.5,
     "bands": [

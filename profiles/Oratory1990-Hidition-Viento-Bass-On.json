@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Hidition-Viento-Bass-On",
+  "title": "Hidition Viento (Bass On)",
   "eq": {
     "preampDb": -3,
     "bands": [

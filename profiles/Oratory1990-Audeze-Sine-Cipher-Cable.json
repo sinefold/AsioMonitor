@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audeze-Sine-Cipher-Cable",
+  "title": "Audeze Sine (Cipher Cable)",
   "eq": {
     "preampDb": -5.1,
     "bands": [

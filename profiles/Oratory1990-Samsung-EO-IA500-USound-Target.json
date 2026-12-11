@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Samsung-EO-IA500-USound-Target",
+  "title": "Samsung EO-IA500 (USound Target)",
   "eq": {
     "preampDb": -1.8,
     "bands": [

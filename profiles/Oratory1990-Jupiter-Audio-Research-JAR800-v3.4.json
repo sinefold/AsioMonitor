@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Jupiter-Audio-Research-JAR800-v3.4",
+  "title": "Jupiter Audio Research JAR800 v3.4",
   "eq": {
     "preampDb": -5.5,
     "bands": [

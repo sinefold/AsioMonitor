@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Koss-KPH30i",
+  "title": "Koss KPH30i",
   "eq": {
     "preampDb": -5.3,
     "bands": [

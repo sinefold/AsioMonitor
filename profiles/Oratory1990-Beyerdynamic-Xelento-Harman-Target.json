@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-Xelento-Harman-Target",
+  "title": "Beyerdynamic Xelento (Harman Target)",
   "eq": {
     "preampDb": -5.7,
     "bands": [

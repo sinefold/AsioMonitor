@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Campfire-Audio-Io-preliminary",
+  "title": "Campfire Audio Io (preliminary)",
   "eq": {
     "preampDb": -16.8,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audeze-Mobius-Default-Preset",
+  "title": "Audeze Mobius (Default Preset)",
   "eq": {
     "preampDb": -3.9,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Warwick-Audio-Sonoma-Model-One",
+  "title": "Warwick Audio Sonoma Model One",
   "eq": {
     "preampDb": -4.5,
     "bands": [

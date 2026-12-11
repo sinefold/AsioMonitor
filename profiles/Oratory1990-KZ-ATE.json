@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-KZ-ATE",
+  "title": "KZ ATE",
   "eq": {
     "preampDb": 0.6,
     "bands": [

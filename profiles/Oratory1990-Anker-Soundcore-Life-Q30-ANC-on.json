@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Anker-Soundcore-Life-Q30-ANC-on",
+  "title": "Anker Soundcore Life Q30 (ANC on)",
   "eq": {
     "preampDb": -3.5,
     "bands": [

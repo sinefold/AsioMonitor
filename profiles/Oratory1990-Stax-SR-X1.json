@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Stax-SR-X1",
+  "title": "Stax SR-X1",
   "eq": {
     "preampDb": -5.5,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-XBA-N3",
+  "title": "Sony XBA-N3",
   "eq": {
     "preampDb": -5,
     "bands": [

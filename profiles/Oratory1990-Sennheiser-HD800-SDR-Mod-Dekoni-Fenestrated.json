@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD800-SDR-Mod-Dekoni-Fenestrated",
+  "title": "Sennheiser HD800 (SDR Mod, Dekoni Fenestrated",
   "eq": {
     "preampDb": -13.3,
     "bands": [

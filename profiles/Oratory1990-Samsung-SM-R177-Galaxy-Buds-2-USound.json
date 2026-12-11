@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Samsung-SM-R177-Galaxy-Buds-2-USound",
+  "title": "Samsung SM-R177 Galaxy Buds 2 (USound)",
   "eq": {
     "preampDb": -3.4,
     "bands": [

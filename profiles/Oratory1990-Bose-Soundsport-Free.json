@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Bose-Soundsport-Free",
+  "title": "Bose Soundsport Free",
   "eq": {
     "preampDb": -1.2,
     "bands": [

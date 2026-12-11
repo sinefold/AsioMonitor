@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Qudelix-QX-Over",
+  "title": "Qudelix QX-Over",
   "eq": {
     "preampDb": -5.1,
     "bands": [

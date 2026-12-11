@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Hifiman-Sundara-pre-2020-earpad-revision",
+  "title": "Hifiman Sundara (pre 2020 earpad revision)",
   "eq": {
     "preampDb": -5.5,
     "bands": [

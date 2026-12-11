@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-1More-Quad-Driver",
+  "title": "1More Quad Driver",
   "eq": {
     "preampDb": -4.6,
     "bands": [

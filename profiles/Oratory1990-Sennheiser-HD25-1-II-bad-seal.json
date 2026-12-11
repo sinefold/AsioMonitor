@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD25-1-II-bad-seal",
+  "title": "Sennheiser HD25-1 II (bad seal)",
   "eq": {
     "preampDb": -5.5,
     "bands": [

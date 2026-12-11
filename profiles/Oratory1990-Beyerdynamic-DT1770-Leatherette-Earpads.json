@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-DT1770-Leatherette-Earpads",
+  "title": "Beyerdynamic DT1770 (Leatherette Earpads)",
   "eq": {
     "preampDb": -3.6,
     "bands": [

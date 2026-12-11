@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-MH755",
+  "title": "Sony MH755",
   "eq": {
     "preampDb": -2,
     "bands": [

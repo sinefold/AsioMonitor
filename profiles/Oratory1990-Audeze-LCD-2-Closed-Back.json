@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audeze-LCD-2-Closed-Back",
+  "title": "Audeze LCD-2 Closed Back",
   "eq": {
     "preampDb": -4.2,
     "bands": [

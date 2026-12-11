@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-Amiron-Wireless-cable",
+  "title": "Beyerdynamic Amiron Wireless (cable)",
   "eq": {
     "preampDb": -2.7,
     "bands": [

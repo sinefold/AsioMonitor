@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Bowers-Wilkins-PX8",
+  "title": "Bowers & Wilkins PX8",
   "eq": {
     "preampDb": -3,
     "bands": [

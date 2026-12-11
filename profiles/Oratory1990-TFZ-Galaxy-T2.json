@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-TFZ-Galaxy-T2",
+  "title": "TFZ Galaxy T2",
   "eq": {
     "preampDb": -0.7,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-CX400BT-True-Wireless",
+  "title": "Sennheiser CX400BT True Wireless",
   "eq": {
     "preampDb": -10.9,
     "bands": [

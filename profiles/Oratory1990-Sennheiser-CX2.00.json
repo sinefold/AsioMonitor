@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-CX2.00",
+  "title": "Sennheiser CX2.00",
   "eq": {
     "preampDb": -6.3,
     "bands": [

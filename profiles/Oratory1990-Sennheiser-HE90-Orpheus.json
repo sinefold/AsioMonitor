@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HE90-Orpheus",
+  "title": "Sennheiser HE90 Orpheus",
   "eq": {
     "preampDb": -4.7,
     "bands": [

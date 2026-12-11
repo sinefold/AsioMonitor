@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Focal-Stellia",
+  "title": "Focal Stellia",
   "eq": {
     "preampDb": -6.1,
     "bands": [

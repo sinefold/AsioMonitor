@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Philips-Fidelio-L2",
+  "title": "Philips Fidelio L2",
   "eq": {
     "preampDb": -6.2,
     "bands": [

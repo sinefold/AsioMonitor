@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Austrian-Audio-Hi-X55",
+  "title": "Austrian Audio Hi-X55",
   "eq": {
     "preampDb": -4.4,
     "bands": [

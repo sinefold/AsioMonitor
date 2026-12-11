@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-MrSpeakers-Ether-Flow",
+  "title": "MrSpeakers Ether Flow",
   "eq": {
     "preampDb": -6.3,
     "bands": [

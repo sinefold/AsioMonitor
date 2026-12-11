@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-K3003-USound-Target",
+  "title": "AKG K3003 (USound Target)",
   "eq": {
     "preampDb": -3.8,
     "bands": [

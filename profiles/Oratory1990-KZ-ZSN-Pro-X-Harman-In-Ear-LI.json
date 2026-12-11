@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-KZ-ZSN-Pro-X-Harman-In-Ear-LI",
+  "title": "KZ ZSN Pro X (Harman In Ear LI)",
   "eq": {
     "preampDb": -3.1,
     "bands": [

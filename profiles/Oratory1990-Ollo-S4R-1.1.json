@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Ollo-S4R-1.1",
+  "title": "Ollo S4R 1.1",
   "eq": {
     "preampDb": -7.2,
     "bands": [

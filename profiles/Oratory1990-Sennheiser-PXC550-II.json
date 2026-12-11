@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-PXC550-II",
+  "title": "Sennheiser PXC550-II",
   "eq": {
     "preampDb": -3.2,
     "bands": [

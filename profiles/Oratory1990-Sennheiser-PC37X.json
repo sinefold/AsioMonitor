@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-PC37X",
+  "title": "Sennheiser PC37X",
   "eq": {
     "preampDb": -9.4,
     "bands": [

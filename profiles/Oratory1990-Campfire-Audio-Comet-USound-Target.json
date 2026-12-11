@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Campfire-Audio-Comet-USound-Target",
+  "title": "Campfire Audio Comet (USound Target)",
   "eq": {
     "preampDb": -6.2,
     "bands": [

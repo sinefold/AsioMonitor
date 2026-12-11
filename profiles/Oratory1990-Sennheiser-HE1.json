@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HE1",
+  "title": "Sennheiser HE1",
   "eq": {
     "preampDb": -2.8,
     "bands": [

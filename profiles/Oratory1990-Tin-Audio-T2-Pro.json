@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Tin-Audio-T2-Pro",
+  "title": "Tin Audio T2 Pro",
   "eq": {
     "preampDb": -9.5,
     "bands": [

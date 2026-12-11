@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-7Hz-Timeless-Harman-Target",
+  "title": "7Hz Timeless (Harman Target)",
   "eq": {
     "preampDb": -3,
     "bands": [

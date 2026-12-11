@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Ultimate-Ears-Reference-Monitor-Harman-Target",
+  "title": "Ultimate Ears Reference Monitor (Harman Target)",
   "eq": {
     "preampDb": -9.8,
     "bands": [

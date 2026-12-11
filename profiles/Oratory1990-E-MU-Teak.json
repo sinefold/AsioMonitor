@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-E-MU-Teak",
+  "title": "E-MU Teak",
   "eq": {
     "preampDb": -3.9,
     "bands": [

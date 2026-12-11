@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Tin-Audio-T3-graphic-EQ",
+  "title": "Tin Audio T3 (graphic EQ)",
   "eq": {
     "preampDb": -6.4,
     "bands": [

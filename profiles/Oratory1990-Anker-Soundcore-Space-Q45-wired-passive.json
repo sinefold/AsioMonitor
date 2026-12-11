@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Anker-Soundcore-Space-Q45-wired-passive",
+  "title": "Anker Soundcore Space Q45 (wired, passive)",
   "eq": {
     "preampDb": -9.7,
     "bands": [

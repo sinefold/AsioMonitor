@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Rock-Zircon-USound-Target",
+  "title": "Rock Zircon (USound Target)",
   "eq": {
     "preampDb": -3.6,
     "bands": [

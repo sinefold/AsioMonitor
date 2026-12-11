@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Dan-Clark-Audio-Stealth",
+  "title": "Dan Clark Audio Stealth",
   "eq": {
     "preampDb": -0.7,
     "bands": [

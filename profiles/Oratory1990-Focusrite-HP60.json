@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Focusrite-HP60",
+  "title": "Focusrite HP60",
   "eq": {
     "preampDb": -1.6,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Bang-Olufsen-Beoplay-H95",
+  "title": "Bang & Olufsen Beoplay H95",
   "eq": {
     "preampDb": -3.3,
     "bands": [

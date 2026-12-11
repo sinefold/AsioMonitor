@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Anker-Soundcore-Space-Q45-ANC-off",
+  "title": "Anker Soundcore Space Q45 (ANC off)",
   "eq": {
     "preampDb": -4.5,
     "bands": [

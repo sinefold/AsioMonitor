@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Hifiman-Edition-X",
+  "title": "Hifiman Edition X",
   "eq": {
     "preampDb": -7,
     "bands": [

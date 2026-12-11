@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fiio-FH7S",
+  "title": "Fiio FH7S",
   "eq": {
     "preampDb": -1.1,
     "bands": [

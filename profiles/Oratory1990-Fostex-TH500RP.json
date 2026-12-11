@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fostex-TH500RP",
+  "title": "Fostex TH500RP",
   "eq": {
     "preampDb": -10,
     "bands": [

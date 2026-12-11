@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD650-6-Band-EQ",
+  "title": "Sennheiser HD650 (6 Band EQ)",
   "eq": {
     "preampDb": -8.4,
     "bands": [

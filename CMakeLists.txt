@@ -56,6 +56,7 @@ add_library(sinefold_core STATIC
     Source/chain/MonitorChain.cpp
     Source/chain/VstChain.cpp
     Source/config/ChainModel.cpp
+    Source/config/EmbeddedProfiles.cpp
     Source/config/Settings.cpp
     Source/dsp/Convolution.cpp
     Source/dsp/Eq.cpp
@@ -63,6 +64,7 @@ add_library(sinefold_core STATIC
     Source/ui/ControlPanel.cpp
     Source/ui/ConvolutionPanel.cpp
     Source/ui/EqPanel.cpp
+    Source/ui/HeadphoneBrowser.cpp
     Source/ui/PluginBrowser.cpp
     Source/ui/SineFoldLookAndFeel.cpp
     Source/ui/TrayIcon.cpp)
@@ -103,6 +105,7 @@ if (SINEFOLD_BUILD_TESTS)
         tests/FakeAsioDriver.cpp
         tests/ChainBankTests.cpp
         tests/ConvolutionTests.cpp
+        tests/EmbeddedProfileTests.cpp
         tests/EqTests.cpp
         tests/FeatureTests.cpp
         tests/ShimDriverTests.cpp
@@ -110,6 +113,10 @@ if (SINEFOLD_BUILD_TESTS)
         tests/TestMain.cpp)
     target_link_libraries(sinefold_tests PRIVATE sinefold_core)
     target_include_directories(sinefold_tests PRIVATE tests)
+    # The embedded profiles are generated from these files; the tests compare
+    # the compiled-in copy against them so the two cannot drift.
+    target_compile_definitions(sinefold_tests PRIVATE
+        SINEFOLD_PROFILES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/profiles")
     add_test(NAME sinefold_tests COMMAND sinefold_tests)
 
     # Hardware smoke test. Not registered with CTest because it needs the

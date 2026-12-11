@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Ultimate-Ears-Reference-Monitor",
+  "title": "Ultimate Ears Reference Monitor",
   "eq": {
     "preampDb": -8,
     "bands": [

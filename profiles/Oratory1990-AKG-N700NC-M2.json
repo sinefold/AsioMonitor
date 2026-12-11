@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-N700NC-M2",
+  "title": "AKG N700NC M2",
   "eq": {
     "preampDb": -1.4,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Beyerdynamic-DT990-with-3-year-old-earpads",
+  "title": "Beyerdynamic DT990 with ~3 year old earpads",
   "eq": {
     "preampDb": -3.9,
     "bands": [

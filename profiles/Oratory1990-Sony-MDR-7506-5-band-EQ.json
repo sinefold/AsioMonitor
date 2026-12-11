@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-MDR-7506-5-band-EQ",
+  "title": "Sony MDR-7506 (5 band EQ)",
   "eq": {
     "preampDb": -2,
     "bands": [

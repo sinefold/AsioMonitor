@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Hifiman-HE4XX-Graphic-EQ-setting",
+  "title": "Hifiman HE4XX (Graphic EQ setting)",
   "eq": {
     "preampDb": -8.6,
     "bands": [

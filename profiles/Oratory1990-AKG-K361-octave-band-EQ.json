@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-K361-octave-band-EQ",
+  "title": "AKG K361 (octave band EQ)",
   "eq": {
     "preampDb": -2,
     "bands": [

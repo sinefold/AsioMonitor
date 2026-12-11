@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-XBA-H3-USound-Target",
+  "title": "Sony XBA-H3 (USound Target)",
   "eq": {
     "preampDb": -8.7,
     "bands": [

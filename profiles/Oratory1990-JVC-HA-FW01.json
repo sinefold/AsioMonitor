@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-JVC-HA-FW01",
+  "title": "JVC HA-FW01",
   "eq": {
     "preampDb": -3,
     "bands": [

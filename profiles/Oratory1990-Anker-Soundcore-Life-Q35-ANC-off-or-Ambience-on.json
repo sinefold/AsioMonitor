@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Anker-Soundcore-Life-Q35-ANC-off-or-Ambience-on",
+  "title": "Anker Soundcore Life Q35 (ANC off or Ambience on)",
   "eq": {
     "preampDb": -3.8,
     "bands": [

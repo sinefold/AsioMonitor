@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Hifiman-HE1000se",
+  "title": "Hifiman HE1000se",
   "eq": {
     "preampDb": -5.6,
     "bands": [

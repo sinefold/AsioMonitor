@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Mee-Audio-Planamic-IEM",
+  "title": "Mee Audio Planamic IEM",
   "eq": {
     "preampDb": -14.9,
     "bands": [

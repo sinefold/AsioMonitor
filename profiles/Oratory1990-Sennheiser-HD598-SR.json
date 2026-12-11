@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD598-SR",
+  "title": "Sennheiser HD598 (SR)",
   "eq": {
     "preampDb": -4.7,
     "bands": [

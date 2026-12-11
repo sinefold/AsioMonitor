@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD4.50-BTNC",
+  "title": "Sennheiser HD4.50 BTNC",
   "eq": {
     "preampDb": -1.5,
     "bands": [

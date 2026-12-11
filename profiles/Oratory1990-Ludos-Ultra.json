@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Ludos-Ultra",
+  "title": "Ludos Ultra",
   "eq": {
     "preampDb": -4.3,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Tin-Audio-P1-USound-Target",
+  "title": "Tin Audio P1 (USound Target)",
   "eq": {
     "preampDb": -8,
     "bands": [

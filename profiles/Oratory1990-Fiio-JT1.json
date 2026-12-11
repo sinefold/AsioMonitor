@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fiio-JT1",
+  "title": "Fiio JT1",
   "eq": {
     "preampDb": -8.5,
     "bands": [

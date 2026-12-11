@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-N60-NC-Wireless-Bluetooth",
+  "title": "AKG N60 NC Wireless Bluetooth",
   "eq": {
     "preampDb": -7.1,
     "bands": [

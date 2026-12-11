@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-Momentum-True-Wireless",
+  "title": "Sennheiser Momentum True Wireless",
   "eq": {
     "preampDb": -10.5,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Shure-KSE1200",
+  "title": "Shure KSE1200",
   "eq": {
     "preampDb": -11.7,
     "bands": [

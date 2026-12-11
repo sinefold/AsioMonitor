@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Ora-GraphenEQ",
+  "title": "Ora GraphenEQ",
   "eq": {
     "preampDb": -6.3,
     "bands": [

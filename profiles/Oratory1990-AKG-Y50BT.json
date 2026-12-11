@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-AKG-Y50BT",
+  "title": "AKG Y50BT",
   "eq": {
     "preampDb": -7,
     "bands": [

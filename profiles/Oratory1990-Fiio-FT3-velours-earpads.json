@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fiio-FT3-velours-earpads",
+  "title": "Fiio FT3 (velours earpads)",
   "eq": {
     "preampDb": -2.8,
     "bands": [

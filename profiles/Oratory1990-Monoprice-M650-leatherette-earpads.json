@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Monoprice-M650-leatherette-earpads",
+  "title": "Monoprice M650 (leatherette earpads)",
   "eq": {
     "preampDb": -8.7,
     "bands": [

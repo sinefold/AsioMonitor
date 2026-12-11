@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Brainwavz-M5",
+  "title": "Brainwavz M5",
   "eq": {
     "preampDb": -9.8,
     "bands": [

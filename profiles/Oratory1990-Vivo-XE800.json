@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Vivo-XE800",
+  "title": "Vivo XE800",
   "eq": {
     "preampDb": -6.3,
     "bands": [

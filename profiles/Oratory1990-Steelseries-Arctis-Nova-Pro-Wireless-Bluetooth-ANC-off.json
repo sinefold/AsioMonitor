@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Steelseries-Arctis-Nova-Pro-Wireless-Bluetooth-ANC-off",
+  "title": "Steelseries Arctis Nova Pro Wireless (Bluetooth, ANC off)",
   "eq": {
     "preampDb": -3,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sennheiser-HD650-10-Band-Graphic-EQ",
+  "title": "Sennheiser HD650 (10 Band Graphic EQ)",
   "eq": {
     "preampDb": -8.6,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Audeze-iSine20-oratory1990",
+  "title": "Audeze iSine20 (oratory1990)",
   "eq": {
     "preampDb": -12.8,
     "bands": [

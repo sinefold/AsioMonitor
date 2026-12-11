@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Hifiman-Deva-wired",
+  "title": "Hifiman Deva (wired)",
   "eq": {
     "preampDb": -10.1,
     "bands": [

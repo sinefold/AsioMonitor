@@ -31,6 +31,9 @@ public:
     std::function<void()> onImportProfile;
     std::function<void()> onExportProfile;
 
+    // Opens the built-in headphone list; the owner loads the chosen profile.
+    std::function<void()> onChooseProfile;
+
     void paint (juce::Graphics&) override;
     void resized() override;
 
@@ -58,6 +61,7 @@ private:
     std::unique_ptr<juce::Label> preampUnit_;
     std::unique_ptr<juce::Label> hintLabel_;
     std::unique_ptr<juce::TextButton> normaliseButton_;
+    std::unique_ptr<juce::TextButton> headphonesButton_;
     std::unique_ptr<juce::TextButton> importProfileButton_;
     std::unique_ptr<juce::TextButton> exportProfileButton_;
     std::unique_ptr<ValueField> preamp_;

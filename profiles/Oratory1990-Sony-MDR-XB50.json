@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Sony-MDR-XB50",
+  "title": "Sony MDR-XB50",
   "eq": {
     "preampDb": -6.3,
     "bands": [

@@ -2,6 +2,7 @@
   "format": "sinefold-eq",
   "version": 1,
   "name": "Oratory1990-Fiio-FT7-Leather-earpads",
+  "title": "Fiio FT7 (Leather earpads)",
   "eq": {
     "preampDb": -5.5,
     "bands": [
