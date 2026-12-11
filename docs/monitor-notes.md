@@ -67,6 +67,8 @@
   scrollbars and tooltips are drawn without gradients or bevels.
 - `Source/ui/TrayIcon.*` - taskbar icon listing every chain, plus "Open control
   panel".
+- `web/` - static GitHub Pages landing page (`web/index.html`), screenshots and
+  the signal-flow diagram; deployed by `.github/workflows/pages.yml`.
 - `tests/` - headless suite and `sinefold_hosttest` hardware smoke test.
 - `tools/install.ps1`, `tools/uninstall.ps1` - development install.
 - `tools/extract-oratory-preset.py` - turns one Oratory1990 preset PDF into a

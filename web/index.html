@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SineFold Monitor — virtual ASIO monitoring chain for Windows</title>
+<meta name="description" content="SineFold Monitor is a virtual ASIO driver for Windows that hosts VST3 plug-ins, a native 10-band EQ and optional convolution between your ASIO host and your audio interface. Room and headphone correction you hear, never record.">
+<meta property="og:title" content="SineFold Monitor">
+<meta property="og:description" content="Virtual ASIO driver for Windows with VST3 hosting, a native 10-band EQ, convolution and the built-in Oratory1990 headphone presets.">
+<meta property="og:image" content="images/Main.png">
+<meta name="color-scheme" content="dark">
+<style>
+  :root {
+    --bg: #0b0e13;
+    --panel: #121821;
+    --panel-2: #161d27;
+    --line: #222c38;
+    --text: #dbe4ec;
+    --muted: #93a1b0;
+    --accent: #5fc8e8;
+    --accent-dim: #2b6b7e;
+    --green: #67d391;
+    --mono: ui-monospace, "Cascadia Code", Consolas, "SFMono-Regular", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: radial-gradient(1100px 500px at 50% -180px, #16303a 0%, var(--bg) 62%) no-repeat, var(--bg);
+    color: var(--text);
+    font: 16px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.site {
+    border-bottom: 1px solid var(--line);
+    background: rgba(11, 14, 19, 0.75);
+    backdrop-filter: blur(8px);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .nav { display: flex; align-items: center; gap: 24px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); }
+  .brand span { color: var(--accent); font-weight: 700; letter-spacing: -0.5px; }
+  .nav nav { margin-left: auto; display: flex; gap: 22px; font-size: 14px; }
+  .nav nav a { color: var(--muted); }
+  .nav nav a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 720px) { .nav nav { display: none; } }
+
+  main { padding-bottom: 40px; }
+  section { padding: 64px 0 0; }
+  section:first-of-type { padding-top: 56px; }
+  h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(38px, 6vw, 58px); margin: 14px 0 10px; }
+  h2 { font-size: clamp(24px, 3vw, 31px); margin: 0 0 10px; }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  p.lead { font-size: clamp(17px, 2vw, 20px); color: #c3cfda; max-width: 800px; margin: 0 0 14px; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin: 0;
+  }
+  .muted { color: var(--muted); }
+  .section-head { max-width: 780px; margin-bottom: 26px; }
+  .section-head p { color: var(--muted); margin: 8px 0 0; }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 9px; font-size: 14.5px; font-weight: 600;
+    border: 1px solid var(--line); color: var(--text); background: var(--panel);
+    transition: border-color .15s, background .15s;
+  }
+  .btn:hover { text-decoration: none; border-color: #3b4b5e; background: var(--panel-2); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #06222b; }
+  .btn.primary:hover { background: #7bd5ef; border-color: #7bd5ef; }
+
+  figure { margin: 0; }
+  .diagram {
+    margin-top: 36px; padding: 10px; border: 1px solid var(--line);
+    border-radius: 16px; background: var(--panel); overflow-x: auto;
+  }
+  .diagram img { display: block; width: 100%; height: auto; min-width: 720px; border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: 13.5px; margin-top: 12px; text-align: center; }
+
+  .grid { display: grid; gap: 14px; }
+  .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 860px) { .grid.cols-3 { grid-template-columns: 1fr; } .grid.cols-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px 22px;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .card.feature h3 { color: var(--text); }
+  .feature-tag { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+
+  .steps { counter-reset: step; display: grid; gap: 12px; margin-top: 20px; }
+  .step { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 13px; font-weight: 700;
+    color: var(--accent); background: #12222a; border: 1px solid var(--accent-dim);
+  }
+  .step h3 { margin: 3px 0 2px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  .usecase { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .usecase { grid-template-columns: 1fr; } }
+  .usecase .card { padding: 26px; }
+  .usecase h3 { font-size: 21px; margin: 10px 0 8px; }
+  .usecase p { font-size: 15px; margin: 0 0 12px; }
+  .usecase ul { margin: 0 0 14px; padding-left: 20px; color: var(--muted); font-size: 14.5px; }
+  .usecase li { margin-bottom: 6px; }
+  .callout {
+    border-left: 3px solid var(--green); background: #0f1a16;
+    padding: 14px 18px; border-radius: 0 10px 10px 0; color: #b9c9c1; font-size: 14px;
+  }
+  .callout strong { color: #d9ebe1; }
+  .attrib { font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+  .shots { display: grid; gap: 18px; margin-top: 24px; }
+  .shots figure { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .shots figcaption { margin: 10px 4px 2px; text-align: left; }
+  .shots .two { display: grid; grid-template-columns: 3fr 2fr; gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .shots .two { grid-template-columns: 1fr; } }
+
+  .req-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 24px; padding: 0; margin: 18px 0 0; list-style: none; }
+  .req-list li { color: var(--muted); font-size: 14.5px; padding-left: 20px; position: relative; }
+  .req-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-size: 13px; }
+  @media (max-width: 720px) { .req-list { grid-template-columns: 1fr; } }
+
+  pre {
+    background: #0d131b; border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px; overflow-x: auto; margin: 12px 0 0;
+    font: 13px/1.7 var(--mono); color: #cfe3ea;
+  }
+  pre .c { color: #6e7d8d; }
+  code.inline { font: 13px var(--mono); background: #0d131b; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  .getstarted .grid { align-items: start; }
+  .getstarted .card h3 { margin-bottom: 2px; }
+  .getstarted .card p.mini { font-size: 13.5px; }
+
+  .status {
+    margin-top: 40px; border: 1px solid #3b3320; background: #191509;
+    color: #d9cdb0; border-radius: 14px; padding: 20px 24px; font-size: 14.5px;
+  }
+  .status strong { color: #f0e3c2; }
+
+  footer {
+    margin-top: 64px; border-top: 1px solid var(--line);
+    padding: 30px 0 46px; color: var(--muted); font-size: 13.5px;
+  }
+  footer .cols { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; }
+  footer h4 { margin: 0 0 8px; color: var(--text); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--accent); }
+  footer .fine { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span>SineFold</span> Monitor</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#usecases">Use cases</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#build">Build</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="hero">
+      <p class="eyebrow">Windows 10/11 · 64-bit · ASIO</p>
+      <h1>SineFold Monitor</h1>
+      <p class="lead">
+        A virtual ASIO driver that puts your monitoring chain — VST3 plug-ins, a native
+        10-band EQ and optional convolution — between your ASIO host and your audio
+        interface. Set it up once and every ASIO application hears the same correction.
+      </p>
+      <p class="muted" style="max-width: 800px; margin: 0;">
+        Correction you hear, never a correction you record: inputs and all output
+        channels except 1–2 pass through untouched.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/sinefold/AsioMonitor">View on GitHub</a>
+        <a class="btn" href="#build">Build from source</a>
+      </div>
+
+      <figure class="diagram">
+        <img src="images/signal-flow.svg" width="1040" height="400"
+             alt="Signal flow: an ASIO host such as a DAW calls SineFold Monitor, which loads the real ASIO driver for an interface such as a MOTU M2 and sends audio to monitors or headphones. Inputs and output channels 3 and above bypass the monitor chain untouched.">
+        <figcaption>
+          SineFold Monitor loads your real ASIO driver and runs the monitor chain in place on
+          outputs 1–2 — no extra buffering, no separate audio path.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="what">
+      <div class="section-head">
+        <p class="eyebrow">What it is</p>
+        <h2>One monitoring chain for every ASIO app</h2>
+        <p>
+          Corrective EQ usually lives in a DAW's monitor FX, or in Equalizer APO for Windows
+          audio. Neither reaches ASIO applications that don't host the correction themselves.
+          SineFold Monitor is a virtual ASIO driver that closes that gap: any 64-bit ASIO host
+          talks to it as if it were the interface, and it hosts the chain in the host process on
+          the way to the real driver.
+        </p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card feature">
+          <h3>Works app-wide</h3>
+          <p>Every 64-bit ASIO host — notation, DAW or live-performance app — sees one ASIO device. No per-application routing, no virtual cables.</p>
+        </div>
+        <div class="card feature">
+          <h3>Monitoring only</h3>
+          <p>Only outputs 1–2 are processed. Inputs and every other output channel are never modified, so correction cannot be printed into a take or render.</p>
+        </div>
+        <div class="card feature">
+          <h3>No added buffering</h3>
+          <p>The driver shares the interface's buffers and runs the chain synchronously in the host process. Reported latency is only what the plug-ins themselves add.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Your host, a monitor chain, your real driver</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div>
+            <h3>Select SineFold Monitor as the ASIO device</h3>
+            <p>The host loads <code class="inline">SineFoldMonitorAsio.dll</code> and calls it exactly as it would call a normal ASIO driver.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>SineFold Monitor opens your real ASIO driver</h3>
+            <p>Pick the interface in the control panel — a MOTU M2 in the example. Channel counts, sample rate, clocking and buffer size come from the real driver.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>The chain processes outputs 1–2 in place</h3>
+            <p>On each hardware buffer: your VST3 slots, then the native 10-band EQ, then an optional impulse-response convolution. Everything else is passed through bit-exactly.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>Your interface sends it to the room or your headphones</h3>
+            <p>Because the chain runs inside the host process and shares the hardware buffers, timing stays tied to the interface clock and nothing is added to the recording.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <p class="eyebrow">Features</p>
+        <h2>Built for correction, not for colouring</h2>
+        <p>An inactive or empty chain is bit-exact. The native stages cost no latency and skip themselves when neutral, so adding the driver never changes an uncorrected signal.</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card feature">
+          <h3>Native 10-band EQ</h3>
+          <p>Peaking, low-shelf and high-shelf filters with frequency, gain and Q, plus a preamp. A live response graph shades anything above 0 dB; <strong>Normalise</strong> sets headroom in one click.</p>
+        </div>
+        <div class="card feature">
+          <h3>Built-in headphone presets</h3>
+          <p>The full Oratory1990 list — 1,067 presets — is compiled into the driver. Search by make or model and load a profile straight into the active chain.</p>
+        </div>
+        <div class="card feature">
+          <h3>Zero-latency convolution</h3>
+          <p>Load WAV, AIFF or FLAC impulse responses, resampled to the stream rate. The panel graphs the magnitude response and normalises the peak to 0 dB.</p>
+        </div>
+        <div class="card feature">
+          <h3>VST3 monitoring chain</h3>
+          <p>Add any installed VST3 plug-in, open its editor, reorder slots by dragging, bypass per slot and save the plug-in state with the chain.</p>
+        </div>
+        <div class="card feature">
+          <h3>Named chain bank</h3>
+          <p>Keep one chain per headphone or room — for example Monitors, HD 650 and ATH-M50x — and switch between them without leaving the app.</p>
+        </div>
+        <div class="card feature">
+          <h3>Click-free switching</h3>
+          <p>Chain switches crossfade over 20 ms, and latency stays pinned to the slowest configured chain, so timing never jumps when you change chains.</p>
+        </div>
+        <div class="card feature">
+          <h3>Instant A/B bypass</h3>
+          <p><strong>Bypass chain</strong> drops to the dry signal through the same pinned delay. Compare corrected and uncorrected audio without a timing shift.</p>
+        </div>
+        <div class="card feature">
+          <h3>Tray switcher</h3>
+          <p>The tray icon lists every chain and opens the control panel. It belongs to the host process, so it appears even if the panel was never opened.</p>
+        </div>
+        <div class="card feature">
+          <h3>Import &amp; export</h3>
+          <p>Move a single chain, a standalone EQ profile or the complete configuration as JSON. Settings persist in <code class="inline">%APPDATA%\SineFold\Monitor</code>.</p>
+        </div>
+        <div class="card feature">
+          <h3>Edits under a running stream</h3>
+          <p>EQ, preamp and impulse-response changes apply immediately while audio plays. No reconnect is needed for correction tweaks.</p>
+        </div>
+        <div class="card feature">
+          <h3>Fails open</h3>
+          <p>If a chain cannot load, the driver passes dry audio rather than going silent, and the control panel stays available to explain why.</p>
+        </div>
+        <div class="card feature">
+          <h3>User-mode driver</h3>
+          <p>A COM DLL registered under <code class="inline">HKLM\SOFTWARE\ASIO</code> — no kernel driver and no driver signing. Administrator rights are needed once, to install.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="usecases">
+      <div class="section-head">
+        <p class="eyebrow">Use cases</p>
+        <h2>Room correction and headphone correction</h2>
+        <p>The two jobs SineFold Monitor was built for — both applied to everything you monitor through, without being recorded.</p>
+      </div>
+
+      <div class="usecase">
+        <div class="card">
+          <span class="feature-tag">Monitors</span>
+          <h3>Room correction with REW</h3>
+          <p>
+            Measure your room with <a href="https://www.roomeqwizard.com/" target="_blank" rel="noopener">REW (Room EQ Wizard)</a>,
+            design the correction there, and bring the result into SineFold Monitor as an impulse
+            response. Turn REW's predicted response into a WAV export, load it with <strong>Load IR</strong>
+            in the convolution card, and normalise the peak. The correction then applies to every
+            ASIO app using the driver, with no per-app plug-in chain.
+          </p>
+          <ul>
+            <li>Export the correction as a WAV impulse response from REW and load it directly.</li>
+            <li>Or enter REW's filter list by hand in the native 10-band EQ (PEAK, LOW SHELF, HIGH SHELF).</li>
+            <li>Keep a separate chain per listening position or speaker set.</li>
+          </ul>
+          <p class="attrib">REW is free room-acoustics software by John Mulcahy: <a href="https://www.roomeqwizard.com/" target="_blank" rel="noopener">roomeqwizard.com</a>.</p>
+        </div>
+
+        <div class="card">
+          <span class="feature-tag">Headphones</span>
+          <h3>Headphone correction with Oratory1990</h3>
+          <p>
+            SineFold Monitor ships with the complete
+            <a href="https://www.reddit.com/r/oratory1990/wiki/index/list_of_presets/" target="_blank" rel="noopener">Oratory1990 preset list</a>
+            built in. Press <strong>Headphones</strong> in the EQ card, search for your model, and
+            the preset replaces the active chain's EQ — ten bands, preamp and all. Because each
+            chain keeps its own EQ, you can switch between headphones from the panel or the tray
+            icon and hear the right correction immediately.
+          </p>
+          <ul>
+            <li>1,067 presets compiled into the driver — no download or file management needed.</li>
+            <li>Search by make or model; the list shows each preset's band count and preamp.</li>
+            <li>Presets use the same peaking and shelf filters as the native EQ, so they cost no latency.</li>
+          </ul>
+          <p class="attrib">
+            Presets and measurements are by Oratory1990 —
+            <a href="https://www.reddit.com/r/oratory1990/wiki/index/list_of_presets/" target="_blank" rel="noopener">preset list and wiki</a>.
+            Commercial use of those measurements is not permitted. SineFold Monitor is not
+            affiliated with Oratory1990.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="section-head">
+        <p class="eyebrow">Screenshots</p>
+        <h2>What it looks like</h2>
+      </div>
+      <div class="shots">
+        <figure>
+          <img src="images/Main.png" alt="SineFold Monitor control panel showing the device picker, monitoring controls, chain bank, native EQ with response graph and ten bands, convolution card and VST3 plug-in list." loading="lazy">
+          <figcaption>The control panel: device and monitoring controls, chain bank, native EQ, convolution and the VST3 chain, with a live status strip.</figcaption>
+        </figure>
+        <div class="two">
+          <figure>
+            <img src="images/Headphones.png" alt="Headphone presets window listing Oratory1990 profiles with a search field, band counts and preamp values." loading="lazy">
+            <figcaption>The built-in picker searches the full Oratory1990 list and loads a preset in one click.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/Systray.png" alt="Tray menu listing the chains Monitors, Audio-Technica ATH-M50X, Sennheiser HD650 and HifiMan HE400se, plus Open control panel." loading="lazy">
+            <figcaption>Switch chains from the tray icon, without opening the host.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="build" class="getstarted">
+      <div class="section-head">
+        <p class="eyebrow">Get started</p>
+        <h2>Build it, install it, select it</h2>
+        <p>SineFold Monitor is built from source with CMake and Visual Studio 2022. There are no published binaries yet.</p>
+      </div>
+
+      <ul class="req-list">
+        <li>Windows 10 or 11, x64</li>
+        <li>A 64-bit ASIO host application</li>
+        <li>An audio interface with an ASIO driver</li>
+        <li>Visual Studio 2022 and CMake 3.27+</li>
+        <li>Administrator rights once, for installation</li>
+        <li>VST3 plug-ins optional — the native EQ and convolution need none</li>
+      </ul>
+
+      <div class="grid cols-2" style="margin-top: 28px;">
+        <div class="card">
+          <h3>1. Build and test</h3>
+          <pre><span class="c"># fetch JUCE and the ASIO SDK, then build</span>
+git submodule update --init --recursive --depth 1
+cmake --preset win-x64
+cmake --build --preset win-x64
+ctest --preset win-x64</pre>
+        </div>
+        <div class="card">
+          <h3>2. Install for development</h3>
+          <pre><span class="c"># elevated PowerShell; close ASIO hosts first</span>
+pwsh tools/install.ps1 -RealDriverName "MOTU M2"</pre>
+          <p class="mini muted" style="margin-top: 12px;">Copies the DLL to <code class="inline">%ProgramFiles%\SineFold\Monitor</code>, registers the COM server and the ASIO driver, and writes a default settings file.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 18px;">
+        <h3>3. Use it</h3>
+        <p style="margin-bottom: 10px;">
+          Open your ASIO host, select <strong>SineFold Monitor</strong> as the ASIO device, then open
+          its ASIO control panel to reach the SineFold panel. Choose the real driver under
+          <strong>Device</strong> and connect. Add VST3 plug-ins if you want them, pick a headphone
+          preset or dial in EQ bands, load a room-correction impulse response, and save your
+          configuration. Add or reorder chains and slots, then reconnect the device once for the
+          change to take effect; EQ and convolution edits apply live.
+        </p>
+        <p class="mini muted">
+          The full walkthrough, settings schema and JSON formats are in the
+          <a href="https://github.com/sinefold/AsioMonitor#readme">README</a>.
+        </p>
+      </div>
+
+      <div class="status">
+        <strong>Development status.</strong> Working pass-through driver, VST3 chain, chain bank,
+        native EQ and convolution stage. Verified against the MOTU M Series ASIO driver with a
+        headless host test; manual integration in Dorico, Bitwig and Eclectic is still to do.
+        No binary releases are published yet. Licensing for distributing JUCE and ASIO SDK
+        binaries has not been chosen, so build from source for now.
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>SineFold Monitor</h4>
+        <ul>
+          <li><a href="https://github.com/sinefold/AsioMonitor">Source on GitHub</a></li>
+          <li><a href="https://github.com/sinefold/AsioMonitor#readme">README &amp; settings</a></li>
+          <li><a href="https://github.com/sinefold/AsioMonitor/tree/main/docs">Design notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Correction sources</h4>
+        <ul>
+          <li><a href="https://www.roomeqwizard.com/" target="_blank" rel="noopener">REW — Room EQ Wizard</a></li>
+          <li><a href="https://www.reddit.com/r/oratory1990/wiki/index/list_of_presets/" target="_blank" rel="noopener">Oratory1990 preset list</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Built with</h4>
+        <ul>
+          <li>JUCE 8</li>
+          <li>Steinberg ASIO SDK 2.3</li>
+          <li>C++17 · Windows x64</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">
+      Presets and measurements by Oratory1990; commercial use is not permitted. SineFold Monitor
+      is an independent project and is not affiliated with Oratory1990, REW, Steinberg or MOTU.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
