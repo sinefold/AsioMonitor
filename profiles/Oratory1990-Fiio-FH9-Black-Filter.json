@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fiio-FH9-Black-Filter",
+  "eq": {
+    "preampDb": -3.2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 1.4, "q": 0.71 },
+      { "type": "peak", "frequency": 290, "gainDb": -4.2, "q": 0.6 },
+      { "type": "peak", "frequency": 950, "gainDb": 0.6, "q": 2.0 },
+      { "type": "peak", "frequency": 1420, "gainDb": -2.8, "q": 2.0 },
+      { "type": "peak", "frequency": 2750, "gainDb": -4.6, "q": 2.5 },
+      { "type": "peak", "frequency": 4000, "gainDb": 0.0, "q": 0.7 },
+      { "type": "peak", "frequency": 4500, "gainDb": -3.8, "q": 4.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": 4.0, "q": 1.4 },
+      { "type": "peak", "frequency": 8800, "gainDb": -2.9, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

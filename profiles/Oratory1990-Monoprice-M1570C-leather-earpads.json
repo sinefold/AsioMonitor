@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Monoprice-M1570C-leather-earpads",
+  "eq": {
+    "preampDb": -5.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 130, "gainDb": -1.6, "q": 0.6 },
+      { "type": "peak", "frequency": 450, "gainDb": 4.5, "q": 0.9 },
+      { "type": "peak", "frequency": 1800, "gainDb": -2.1, "q": 1.4 },
+      { "type": "peak", "frequency": 3200, "gainDb": -1.4, "q": 3.0 },
+      { "type": "highShelf", "frequency": 3500, "gainDb": 3.0, "q": 0.7 },
+      { "type": "peak", "frequency": 5200, "gainDb": -2.2, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

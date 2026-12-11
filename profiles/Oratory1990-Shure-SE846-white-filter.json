@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shure-SE846-white-filter",
+  "eq": {
+    "preampDb": -11.9,
+    "bands": [
+      { "type": "peak", "frequency": 85, "gainDb": -1.1, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 3.5, "q": 0.71 },
+      { "type": "peak", "frequency": 880, "gainDb": 1.1, "q": 1.7 },
+      { "type": "peak", "frequency": 1500, "gainDb": -2.4, "q": 0.8 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 9.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3100, "gainDb": 2.5, "q": 1.5 },
+      { "type": "peak", "frequency": 4300, "gainDb": -1.1, "q": 3.0 },
+      { "type": "peak", "frequency": 7700, "gainDb": -8.0, "q": 2.8 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 3.0, "q": 0.71 }
+    ]
+  }
+}

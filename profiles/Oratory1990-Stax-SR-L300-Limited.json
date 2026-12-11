@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Stax-SR-L300-Limited",
+  "eq": {
+    "preampDb": -3.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 80, "gainDb": 2.5, "q": 0.7 },
+      { "type": "peak", "frequency": 1200, "gainDb": -7.0, "q": 1.7 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 3.0, "q": 0.7 },
+      { "type": "peak", "frequency": 2000, "gainDb": -1.5, "q": 4.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": 2.5, "q": 1.0 },
+      { "type": "peak", "frequency": 3020, "gainDb": -2.0, "q": 4.0 },
+      { "type": "peak", "frequency": 5700, "gainDb": -7.5, "q": 3.5 },
+      { "type": "peak", "frequency": 8500, "gainDb": -6.7, "q": 6.0 },
+      { "type": "highShelf", "frequency": 13000, "gainDb": -4.0, "q": 0.7 }
+    ]
+  }
+}

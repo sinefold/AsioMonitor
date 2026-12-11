@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Bowers-Wilkins-PX7-S2",
+  "eq": {
+    "preampDb": -2.4,
+    "bands": [
+      { "type": "peak", "frequency": 15, "gainDb": -13.1, "q": 0.4 },
+      { "type": "peak", "frequency": 100, "gainDb": -8.6, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 200, "gainDb": -2.6, "q": 1.5 },
+      { "type": "peak", "frequency": 500, "gainDb": 1.1, "q": 1.4 },
+      { "type": "peak", "frequency": 1100, "gainDb": -1.5, "q": 2.0 },
+      { "type": "peak", "frequency": 2450, "gainDb": 3.6, "q": 1.4 },
+      { "type": "peak", "frequency": 3200, "gainDb": -5.0, "q": 3.0 },
+      { "type": "peak", "frequency": 7000, "gainDb": -5.3, "q": 5.0 },
+      { "type": "peak", "frequency": 8700, "gainDb": -6.3, "q": 5.0 }
+    ]
+  }
+}

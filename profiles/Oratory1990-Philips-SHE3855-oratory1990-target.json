@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Philips-SHE3855-oratory1990-target",
+  "eq": {
+    "preampDb": -2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 50, "gainDb": -2.8, "q": 0.71 },
+      { "type": "peak", "frequency": 750, "gainDb": 1.7, "q": 1.0 },
+      { "type": "peak", "frequency": 1350, "gainDb": -1.6, "q": 2.5 },
+      { "type": "peak", "frequency": 2300, "gainDb": -4.9, "q": 1.6 },
+      { "type": "peak", "frequency": 3350, "gainDb": 3.3, "q": 1.4 },
+      { "type": "peak", "frequency": 5150, "gainDb": -4.0, "q": 4.0 },
+      { "type": "peak", "frequency": 11600, "gainDb": -5.0, "q": 6.0 },
+      { "type": "highShelf", "frequency": 12000, "gainDb": 2.0, "q": 0.71 }
+    ]
+  }
+}

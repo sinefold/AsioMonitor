@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Apple-AirPods-Pro",
+  "eq": {
+    "preampDb": -7.4,
+    "bands": [
+      { "type": "peak", "frequency": 52, "gainDb": -5.4, "q": 0.45 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 160, "gainDb": 3.1, "q": 1.0 },
+      { "type": "peak", "frequency": 580, "gainDb": -2.5, "q": 0.9 },
+      { "type": "peak", "frequency": 935, "gainDb": 1.4, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3500, "gainDb": 8.0, "q": 0.71 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -8.0, "q": 0.71 }
+    ]
+  }
+}

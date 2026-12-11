@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-Custom-One-Plus-bass-slider-on-3-4",
+  "eq": {
+    "preampDb": -2.1,
+    "bands": [
+      { "type": "peak", "frequency": 33, "gainDb": -5.2, "q": 0.5 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 118, "gainDb": -7.7, "q": 1.1 },
+      { "type": "peak", "frequency": 220, "gainDb": 1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 2800, "gainDb": -3.0, "q": 1.7 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3900, "gainDb": -1.2, "q": 3.0 },
+      { "type": "peak", "frequency": 5900, "gainDb": -3.7, "q": 4.5 },
+      { "type": "peak", "frequency": 8200, "gainDb": -2.4, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

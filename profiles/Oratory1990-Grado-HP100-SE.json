@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Grado-HP100-SE",
+  "eq": {
+    "preampDb": -5.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 30, "gainDb": 7.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 180, "gainDb": -2.5, "q": 0.7 },
+      { "type": "peak", "frequency": 350, "gainDb": 1.3, "q": 2.0 },
+      { "type": "peak", "frequency": 650, "gainDb": 1.4, "q": 1.0 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": -11.0, "q": 0.45 },
+      { "type": "peak", "frequency": 4500, "gainDb": -4.1, "q": 5.0 },
+      { "type": "peak", "frequency": 5950, "gainDb": -4.2, "q": 5.5 },
+      { "type": "peak", "frequency": 10500, "gainDb": -4.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 12000, "gainDb": 10.0, "q": 1.0 }
+    ]
+  }
+}

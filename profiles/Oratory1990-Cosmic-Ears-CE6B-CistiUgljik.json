@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Cosmic-Ears-CE6B-CistiUgljik",
+  "eq": {
+    "preampDb": -5.3,
+    "bands": [
+      { "type": "peak", "frequency": 260, "gainDb": -3.3, "q": 0.65 },
+      { "type": "peak", "frequency": 800, "gainDb": 0.8, "q": 2.0 },
+      { "type": "peak", "frequency": 1440, "gainDb": -3.2, "q": 1.7 },
+      { "type": "peak", "frequency": 2200, "gainDb": 3.0, "q": 2.5 },
+      { "type": "peak", "frequency": 2710, "gainDb": -2.6, "q": 4.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 7.5, "q": 0.71 },
+      { "type": "peak", "frequency": 5550, "gainDb": -3.8, "q": 5.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -8.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-BGVP-DMG-foam-eartips",
+  "eq": {
+    "preampDb": -3.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 45, "gainDb": 1.9, "q": 0.7 },
+      { "type": "peak", "frequency": 185, "gainDb": -6.1, "q": 0.42 },
+      { "type": "highShelf", "frequency": 450, "gainDb": 3.5, "q": 0.7 },
+      { "type": "peak", "frequency": 1830, "gainDb": -1.7, "q": 3.0 },
+      { "type": "peak", "frequency": 4250, "gainDb": -1.4, "q": 3.0 },
+      { "type": "peak", "frequency": 7950, "gainDb": 3.0, "q": 3.0 },
+      { "type": "peak", "frequency": 3350, "gainDb": 2.0, "q": 6.0 },
+      { "type": "peak", "frequency": 5950, "gainDb": -5.5, "q": 4.5 },
+      { "type": "peak", "frequency": 10500, "gainDb": -11.0, "q": 1.0 }
+    ]
+  }
+}

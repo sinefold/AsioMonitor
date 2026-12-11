@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Etymotic-ER-4XR",
+  "eq": {
+    "preampDb": -6.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 160, "gainDb": 6.8, "q": 0.6 },
+      { "type": "highShelf", "frequency": 1050, "gainDb": -2.5, "q": 1.4 },
+      { "type": "peak", "frequency": 2550, "gainDb": -1.1, "q": 3.0 },
+      { "type": "highShelf", "frequency": 4000, "gainDb": 6.0, "q": 0.7 },
+      { "type": "peak", "frequency": 4900, "gainDb": -2.7, "q": 2.0 },
+      { "type": "peak", "frequency": 7100, "gainDb": 6.0, "q": 1.0 },
+      { "type": "peak", "frequency": 10000, "gainDb": -4.0, "q": 3.0 },
+      { "type": "peak", "frequency": 12800, "gainDb": -9.0, "q": 1.5 }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Superlux-HD-681B-pleather-earpads",
+  "eq": {
+    "preampDb": -3.8,
+    "bands": [
+      { "type": "peak", "frequency": 68, "gainDb": -8.3, "q": 0.65 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1480, "gainDb": 1.9, "q": 2.0 },
+      { "type": "peak", "frequency": 2620, "gainDb": -2.4, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3500, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 5560, "gainDb": -8.6, "q": 5.0 },
+      { "type": "peak", "frequency": 7450, "gainDb": -5.4, "q": 2.2 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -6.0, "q": 0.71 }
+    ]
+  }
+}

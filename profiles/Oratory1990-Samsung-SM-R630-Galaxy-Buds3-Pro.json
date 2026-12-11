@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Samsung-SM-R630-Galaxy-Buds3-Pro",
+  "eq": {
+    "preampDb": -7.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 2.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2100, "gainDb": 3.0, "q": 0.7 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 8.5, "q": 0.35 },
+      { "type": "peak", "frequency": 4200, "gainDb": 1.8, "q": 1.7 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": -7.0, "q": 0.71 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 0.0, "q": 0.71 }
+    ]
+  }
+}

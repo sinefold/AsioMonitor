@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Dan-Clark-Audio-Ether-C",
+  "eq": {
+    "preampDb": -7.6,
+    "bands": [
+      { "type": "peak", "frequency": 60, "gainDb": 2.5, "q": 2.0 },
+      { "type": "peak", "frequency": 85, "gainDb": -1.7, "q": 2.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 140, "gainDb": 3.3, "q": 1.0 },
+      { "type": "peak", "frequency": 240, "gainDb": -2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 1070, "gainDb": -1.0, "q": 5.0 },
+      { "type": "peak", "frequency": 2100, "gainDb": 1.5, "q": 2.0 },
+      { "type": "peak", "frequency": 3300, "gainDb": -4.0, "q": 1.8 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

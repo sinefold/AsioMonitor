@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-64-Audio-N8-USound-target",
+  "eq": {
+    "preampDb": -2.4,
+    "bands": [
+      { "type": "peak", "frequency": 120, "gainDb": 1.9, "q": 1.2 },
+      { "type": "peak", "frequency": 330, "gainDb": -4.9, "q": 0.5 },
+      { "type": "peak", "frequency": 950, "gainDb": 1.8, "q": 2.0 },
+      { "type": "peak", "frequency": 1700, "gainDb": -5.1, "q": 0.9 },
+      { "type": "peak", "frequency": 3500, "gainDb": 1.9, "q": 2.0 },
+      { "type": "peak", "frequency": 4850, "gainDb": -2.6, "q": 2.2 },
+      { "type": "peak", "frequency": 6150, "gainDb": 3.7, "q": 3.0 }
+    ]
+  }
+}

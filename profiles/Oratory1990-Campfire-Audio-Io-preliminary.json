@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Campfire-Audio-Io-preliminary",
+  "eq": {
+    "preampDb": -16.8,
+    "bands": [
+      { "type": "peak", "frequency": 2820, "gainDb": 20.0, "q": 0.7 },
+      { "type": "peak", "frequency": 1570, "gainDb": -16.0, "q": 1.5 },
+      { "type": "peak", "frequency": 3900, "gainDb": -4.6, "q": 6.0 },
+      { "type": "peak", "frequency": 10200, "gainDb": -11.5, "q": 2.0 },
+      { "type": "peak", "frequency": 245, "gainDb": -4.0, "q": 0.8 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.0, "q": 2.0 },
+      { "type": "lowShelf", "frequency": 70, "gainDb": 6.0, "q": 0.7 },
+      { "type": "peak", "frequency": 5600, "gainDb": 3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2500, "gainDb": 1.5, "q": 2.0 }
+    ]
+  }
+}

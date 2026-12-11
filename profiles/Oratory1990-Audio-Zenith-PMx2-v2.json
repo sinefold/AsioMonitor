@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audio-Zenith-PMx2-v2",
+  "eq": {
+    "preampDb": -6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 350, "gainDb": 1.5, "q": 1.9 },
+      { "type": "peak", "frequency": 730, "gainDb": -1.4, "q": 2.5 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 6.0, "q": 0.71 },
+      { "type": "peak", "frequency": 1990, "gainDb": 1.8, "q": 2.0 },
+      { "type": "peak", "frequency": 3100, "gainDb": -1.8, "q": 2.2 },
+      { "type": "peak", "frequency": 6080, "gainDb": -4.0, "q": 3.0 },
+      { "type": "peak", "frequency": 8300, "gainDb": -2.5, "q": 6.0 },
+      { "type": "peak", "frequency": 14300, "gainDb": -5.5, "q": 6.0 }
+    ]
+  }
+}

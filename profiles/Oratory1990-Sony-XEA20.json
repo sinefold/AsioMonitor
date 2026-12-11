@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-XEA20",
+  "eq": {
+    "preampDb": -7.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 250, "gainDb": 5.0, "q": 0.7 },
+      { "type": "peak", "frequency": 1270, "gainDb": -9.0, "q": 2.0 },
+      { "type": "peak", "frequency": 1820, "gainDb": 7.5, "q": 1.7 },
+      { "type": "peak", "frequency": 2800, "gainDb": -3.6, "q": 6.0 },
+      { "type": "peak", "frequency": 3600, "gainDb": 2.4, "q": 4.0 },
+      { "type": "peak", "frequency": 4900, "gainDb": -2.1, "q": 5.0 },
+      { "type": "peak", "frequency": 7100, "gainDb": 6.0, "q": 4.0 },
+      { "type": "peak", "frequency": 8550, "gainDb": 5.5, "q": 4.0 }
+    ]
+  }
+}

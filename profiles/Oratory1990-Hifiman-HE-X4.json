@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Hifiman-HE-X4",
+  "eq": {
+    "preampDb": -10.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 34, "gainDb": 6.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 600, "gainDb": 1.5, "q": 1.4 },
+      { "type": "peak", "frequency": 910, "gainDb": -2.7, "q": 1.4 },
+      { "type": "peak", "frequency": 2000, "gainDb": 6.0, "q": 1.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": -2.5, "q": 2.6 },
+      { "type": "peak", "frequency": 4300, "gainDb": 2.5, "q": 2.0 },
+      { "type": "peak", "frequency": 5400, "gainDb": -1.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

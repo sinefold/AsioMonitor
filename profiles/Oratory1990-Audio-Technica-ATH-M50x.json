@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audio-Technica-ATH-M50x",
+  "eq": {
+    "preampDb": -4.3,
+    "bands": [
+      { "type": "peak", "frequency": 40, "gainDb": -4.6, "q": 0.6 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 150, "gainDb": -4.3, "q": 0.8 },
+      { "type": "peak", "frequency": 335, "gainDb": 5.7, "q": 1.3 },
+      { "type": "peak", "frequency": 1600, "gainDb": 1.6, "q": 1.2 },
+      { "type": "peak", "frequency": 2600, "gainDb": -1.1, "q": 2.0 },
+      { "type": "peak", "frequency": 4300, "gainDb": -4.5, "q": 4.0 },
+      { "type": "peak", "frequency": 5300, "gainDb": 5.5, "q": 1.0 },
+      { "type": "peak", "frequency": 5700, "gainDb": -3.5, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

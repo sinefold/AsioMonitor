@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fiio-JT1",
+  "eq": {
+    "preampDb": -8.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 120, "gainDb": -9.0, "q": 1.0 },
+      { "type": "peak", "frequency": 230, "gainDb": 11.5, "q": 1.35 },
+      { "type": "peak", "frequency": 540, "gainDb": -3.0, "q": 2.6 },
+      { "type": "peak", "frequency": 670, "gainDb": 2.5, "q": 2.0 },
+      { "type": "peak", "frequency": 1740, "gainDb": 2.2, "q": 2.5 },
+      { "type": "peak", "frequency": 2700, "gainDb": -2.2, "q": 2.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": 4.5, "q": 2.0 },
+      { "type": "peak", "frequency": 4250, "gainDb": -2.4, "q": 6.0 },
+      { "type": "peak", "frequency": 5750, "gainDb": -3.7, "q": 4.0 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-MMX300",
+  "eq": {
+    "preampDb": -4.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 85, "gainDb": 4.0, "q": 2.0 },
+      { "type": "peak", "frequency": 125, "gainDb": -4.0, "q": 1.6 },
+      { "type": "peak", "frequency": 350, "gainDb": -0.5, "q": 2.0 },
+      { "type": "peak", "frequency": 1800, "gainDb": 1.4, "q": 1.2 },
+      { "type": "peak", "frequency": 2370, "gainDb": -2.7, "q": 2.7 },
+      { "type": "peak", "frequency": 3800, "gainDb": 3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 5650, "gainDb": -4.5, "q": 7.0 },
+      { "type": "peak", "frequency": 8300, "gainDb": -3.0, "q": 7.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

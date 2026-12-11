@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shure-SRH440",
+  "eq": {
+    "preampDb": -4.3,
+    "bands": [
+      { "type": "peak", "frequency": 62, "gainDb": -5.2, "q": 0.4 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 140, "gainDb": -1.2, "q": 1.4 },
+      { "type": "peak", "frequency": 225, "gainDb": 2.2, "q": 2.0 },
+      { "type": "peak", "frequency": 1800, "gainDb": -1.8, "q": 1.4 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 3.3, "q": 0.4 },
+      { "type": "peak", "frequency": 5000, "gainDb": -2.2, "q": 4.5 },
+      { "type": "peak", "frequency": 7700, "gainDb": -7.5, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 10500, "gainDb": -4.0, "q": 2.0 }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Soundmagic-E50C-oratory1990",
+  "eq": {
+    "preampDb": -6.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 140, "gainDb": 2.8, "q": 0.71 },
+      { "type": "peak", "frequency": 300, "gainDb": -0.7, "q": 0.8 },
+      { "type": "peak", "frequency": 1420, "gainDb": -4.3, "q": 1.4 },
+      { "type": "peak", "frequency": 1900, "gainDb": -0.5, "q": 3.0 },
+      { "type": "peak", "frequency": 3230, "gainDb": 6.7, "q": 0.9 },
+      { "type": "peak", "frequency": 8500, "gainDb": -3.0, "q": 3.0 }
+    ]
+  }
+}

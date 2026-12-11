@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Hifiman-Ananda-Stealth",
+  "eq": {
+    "preampDb": -5.3,
+    "bands": [
+      { "type": "peak", "frequency": 70, "gainDb": -1.6, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 990, "gainDb": -2.2, "q": 4.0 },
+      { "type": "peak", "frequency": 2000, "gainDb": 5.6, "q": 0.7 },
+      { "type": "peak", "frequency": 3000, "gainDb": -4.9, "q": 1.9 },
+      { "type": "peak", "frequency": 6500, "gainDb": -2.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

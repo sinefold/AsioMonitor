@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-1More-H1701-Triple-Driver-perfect-seal",
+  "eq": {
+    "preampDb": -3.6,
+    "bands": [
+      { "type": "peak", "frequency": 45, "gainDb": -8.7, "q": 0.3 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 325, "gainDb": 5.3, "q": 1.1 },
+      { "type": "peak", "frequency": 790, "gainDb": -2.1, "q": 1.4 },
+      { "type": "peak", "frequency": 2400, "gainDb": 3.2, "q": 1.1 },
+      { "type": "peak", "frequency": 3000, "gainDb": -1.0, "q": 4.0 },
+      { "type": "peak", "frequency": 3700, "gainDb": 1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 4050, "gainDb": -1.9, "q": 7.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": -1.9, "q": 5.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

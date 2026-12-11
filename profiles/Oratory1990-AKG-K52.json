@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-K52",
+  "eq": {
+    "preampDb": -13.2,
+    "bands": [
+      { "type": "peak", "frequency": 35, "gainDb": -8.2, "q": 0.5 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 130, "gainDb": -6.3, "q": 1.4 },
+      { "type": "peak", "frequency": 195, "gainDb": -2.8, "q": 2.2 },
+      { "type": "peak", "frequency": 360, "gainDb": 4.0, "q": 3.0 },
+      { "type": "peak", "frequency": 820, "gainDb": 3.2, "q": 3.0 },
+      { "type": "peak", "frequency": 950, "gainDb": -2.8, "q": 2.5 },
+      { "type": "peak", "frequency": 2400, "gainDb": 13.5, "q": 0.9 },
+      { "type": "peak", "frequency": 4250, "gainDb": -5.0, "q": 4.0 },
+      { "type": "peak", "frequency": 6650, "gainDb": -6.7, "q": 4.0 }
+    ]
+  }
+}

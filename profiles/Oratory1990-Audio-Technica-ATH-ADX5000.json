@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audio-Technica-ATH-ADX5000",
+  "eq": {
+    "preampDb": -8.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 6.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 300, "gainDb": -3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 470, "gainDb": 2.3, "q": 1.2 },
+      { "type": "peak", "frequency": 1130, "gainDb": -2.8, "q": 1.5 },
+      { "type": "peak", "frequency": 2170, "gainDb": 5.2, "q": 1.0 },
+      { "type": "peak", "frequency": 3580, "gainDb": -4.0, "q": 6.0 },
+      { "type": "peak", "frequency": 4470, "gainDb": -3.4, "q": 5.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": -3.4, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

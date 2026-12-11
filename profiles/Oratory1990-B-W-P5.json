@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-B-W-P5",
+  "eq": {
+    "preampDb": -4.5,
+    "bands": [
+      { "type": "peak", "frequency": 20, "gainDb": 4.5, "q": 1.0 },
+      { "type": "peak", "frequency": 190, "gainDb": -2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 400, "gainDb": 1.6, "q": 1.8 },
+      { "type": "peak", "frequency": 1450, "gainDb": -6.7, "q": 1.0 },
+      { "type": "peak", "frequency": 2200, "gainDb": -1.4, "q": 1.9 },
+      { "type": "peak", "frequency": 4000, "gainDb": 1.5, "q": 1.4 },
+      { "type": "peak", "frequency": 6400, "gainDb": -6.0, "q": 2.5 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Meze-105-Aer",
+  "eq": {
+    "preampDb": -3.8,
+    "bands": [
+      { "type": "peak", "frequency": 85, "gainDb": -3.7, "q": 0.45 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 4.5, "q": 0.71 },
+      { "type": "peak", "frequency": 500, "gainDb": 1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 2000, "gainDb": 4.0, "q": 1.4 },
+      { "type": "peak", "frequency": 3000, "gainDb": -2.6, "q": 4.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 0.0, "q": 0.35 },
+      { "type": "peak", "frequency": 4000, "gainDb": -3.7, "q": 5.5 },
+      { "type": "peak", "frequency": 5750, "gainDb": -4.6, "q": 4.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": 3.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

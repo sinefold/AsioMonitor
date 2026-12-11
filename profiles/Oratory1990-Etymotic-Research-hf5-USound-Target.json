@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Etymotic-Research-hf5-USound-Target",
+  "eq": {
+    "preampDb": -10.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 160, "gainDb": 10.3, "q": 0.7 },
+      { "type": "peak", "frequency": 800, "gainDb": 1.4, "q": 1.1 },
+      { "type": "peak", "frequency": 1400, "gainDb": -2.0, "q": 2.0 },
+      { "type": "peak", "frequency": 7000, "gainDb": 10.6, "q": 1.4 },
+      { "type": "peak", "frequency": 2900, "gainDb": -0.7, "q": 1.0 },
+      { "type": "peak", "frequency": 9500, "gainDb": -6.0, "q": 6.0 },
+      { "type": "peak", "frequency": 11700, "gainDb": 6.0, "q": 2.5 },
+      { "type": "peak", "frequency": 10000, "gainDb": -6.0, "q": 6.0 },
+      { "type": "peak", "frequency": 15500, "gainDb": -4.0, "q": 6.0 }
+    ]
+  }
+}

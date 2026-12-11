@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Hifiman-HE400i-2016",
+  "eq": {
+    "preampDb": -12.5,
+    "bands": [
+      { "type": "peak", "frequency": 25, "gainDb": 7.0, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 700, "gainDb": 1.0, "q": 1.0 },
+      { "type": "peak", "frequency": 1050, "gainDb": -1.8, "q": 2.0 },
+      { "type": "peak", "frequency": 1900, "gainDb": 5.7, "q": 1.2 },
+      { "type": "peak", "frequency": 2900, "gainDb": -2.8, "q": 2.0 },
+      { "type": "peak", "frequency": 6100, "gainDb": 3.0, "q": 1.4 },
+      { "type": "peak", "frequency": 6750, "gainDb": -4.7, "q": 4.5 },
+      { "type": "peak", "frequency": 8450, "gainDb": -2.9, "q": 4.0 }
+    ]
+  }
+}

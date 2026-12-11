@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-JBL-Quantum-100",
+  "eq": {
+    "preampDb": -2.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": -8.0, "q": 0.45 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 6.0, "q": 0.71 },
+      { "type": "peak", "frequency": 195, "gainDb": -8.6, "q": 0.5 },
+      { "type": "peak", "frequency": 540, "gainDb": 5.0, "q": 1.8 },
+      { "type": "peak", "frequency": 800, "gainDb": -3.2, "q": 1.6 },
+      { "type": "peak", "frequency": 1850, "gainDb": 4.4, "q": 1.0 },
+      { "type": "peak", "frequency": 2900, "gainDb": -6.1, "q": 2.0 },
+      { "type": "peak", "frequency": 4100, "gainDb": 4.0, "q": 2.0 },
+      { "type": "peak", "frequency": 5270, "gainDb": -5.3, "q": 4.0 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

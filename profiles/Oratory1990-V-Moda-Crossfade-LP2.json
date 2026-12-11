@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-V-Moda-Crossfade-LP2",
+  "eq": {
+    "preampDb": -6.8,
+    "bands": [
+      { "type": "peak", "frequency": 35, "gainDb": -4.0, "q": 0.8 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 225, "gainDb": -14.5, "q": 0.3 },
+      { "type": "peak", "frequency": 560, "gainDb": 16.5, "q": 1.0 },
+      { "type": "peak", "frequency": 890, "gainDb": -2.8, "q": 2.0 },
+      { "type": "peak", "frequency": 2200, "gainDb": 2.5, "q": 2.5 },
+      { "type": "peak", "frequency": 3270, "gainDb": -7.3, "q": 2.5 },
+      { "type": "peak", "frequency": 5900, "gainDb": 7.5, "q": 1.0 },
+      { "type": "peak", "frequency": 8050, "gainDb": -3.7, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

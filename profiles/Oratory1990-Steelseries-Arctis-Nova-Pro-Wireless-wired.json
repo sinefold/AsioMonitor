@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Steelseries-Arctis-Nova-Pro-Wireless-wired",
+  "eq": {
+    "preampDb": -3.4,
+    "bands": [
+      { "type": "peak", "frequency": 130, "gainDb": -5.9, "q": 0.9 },
+      { "type": "peak", "frequency": 360, "gainDb": 3.1, "q": 1.3 },
+      { "type": "peak", "frequency": 750, "gainDb": -1.3, "q": 2.0 },
+      { "type": "peak", "frequency": 1650, "gainDb": 2.8, "q": 1.4 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 2680, "gainDb": -3.9, "q": 2.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": -3.0, "q": 3.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": -3.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -5.5, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audio-Technica-ATH-CKN50",
+  "eq": {
+    "preampDb": -8.7,
+    "bands": [
+      { "type": "peak", "frequency": 80, "gainDb": -7.6, "q": 0.6 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 230, "gainDb": -2.1, "q": 0.9 },
+      { "type": "peak", "frequency": 880, "gainDb": 3.5, "q": 1.0 },
+      { "type": "peak", "frequency": 1100, "gainDb": -1.2, "q": 1.4 },
+      { "type": "peak", "frequency": 2100, "gainDb": -2.0, "q": 4.0 },
+      { "type": "peak", "frequency": 2400, "gainDb": 7.0, "q": 1.0 },
+      { "type": "peak", "frequency": 3850, "gainDb": -4.2, "q": 2.3 },
+      { "type": "peak", "frequency": 6700, "gainDb": -5.0, "q": 2.2 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

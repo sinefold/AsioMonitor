@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Campfire-Audio-Ara-oratory1990-target",
+  "eq": {
+    "preampDb": -5.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 108, "gainDb": 4.7, "q": 0.7 },
+      { "type": "peak", "frequency": 335, "gainDb": -2.6, "q": 0.9 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.2, "q": 2.0 },
+      { "type": "peak", "frequency": 1620, "gainDb": -11.7, "q": 1.4 },
+      { "type": "peak", "frequency": 2500, "gainDb": 2.2, "q": 2.5 },
+      { "type": "peak", "frequency": 3000, "gainDb": 9.0, "q": 0.6 },
+      { "type": "peak", "frequency": 3350, "gainDb": -4.5, "q": 3.7 },
+      { "type": "peak", "frequency": 4820, "gainDb": -5.0, "q": 4.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": -6.0, "q": 2.5 }
+    ]
+  }
+}

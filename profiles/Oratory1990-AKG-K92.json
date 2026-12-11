@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-K92",
+  "eq": {
+    "preampDb": -14.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 250, "gainDb": -7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 500, "gainDb": -3.2, "q": 3.0 },
+      { "type": "peak", "frequency": 880, "gainDb": -2.5, "q": 2.5 },
+      { "type": "highShelf", "frequency": 1000, "gainDb": 11.0, "q": 0.71 },
+      { "type": "peak", "frequency": 1500, "gainDb": 2.0, "q": 1.2 },
+      { "type": "peak", "frequency": 3100, "gainDb": 6.5, "q": 1.5 },
+      { "type": "peak", "frequency": 4200, "gainDb": -8.7, "q": 2.5 },
+      { "type": "peak", "frequency": 6750, "gainDb": -14.2, "q": 2.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -5.0, "q": 0.71 }
+    ]
+  }
+}

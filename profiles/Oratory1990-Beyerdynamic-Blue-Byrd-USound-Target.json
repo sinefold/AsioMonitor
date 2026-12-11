@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-Blue-Byrd-USound-Target",
+  "eq": {
+    "preampDb": -10,
+    "bands": [
+      { "type": "peak", "frequency": 30, "gainDb": 5.0, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 150, "gainDb": 9.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 600, "gainDb": -4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2100, "gainDb": 1.6, "q": 2.0 },
+      { "type": "peak", "frequency": 3500, "gainDb": -1.6, "q": 3.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": -5.5, "q": 2.5 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.4, "q": 1.4 }
+    ]
+  }
+}

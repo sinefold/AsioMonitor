@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-Quarks",
+  "eq": {
+    "preampDb": -2.9,
+    "bands": [
+      { "type": "peak", "frequency": 105, "gainDb": -2.7, "q": 0.8 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 245, "gainDb": -2.7, "q": 0.8 },
+      { "type": "peak", "frequency": 820, "gainDb": 1.7, "q": 1.1 },
+      { "type": "peak", "frequency": 2900, "gainDb": -5.0, "q": 3.3 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 1.5, "q": 0.71 },
+      { "type": "peak", "frequency": 4300, "gainDb": 2.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

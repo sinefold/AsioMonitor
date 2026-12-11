@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Ultimate-Ears-Reference-Monitor",
+  "eq": {
+    "preampDb": -8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 150, "gainDb": 8.0, "q": 0.71 },
+      { "type": "peak", "frequency": 880, "gainDb": 0.7, "q": 2.0 },
+      { "type": "peak", "frequency": 1680, "gainDb": -1.4, "q": 1.8 },
+      { "type": "peak", "frequency": 3000, "gainDb": 7.0, "q": 1.2 },
+      { "type": "peak", "frequency": 6400, "gainDb": -2.0, "q": 5.0 }
+    ]
+  }
+}

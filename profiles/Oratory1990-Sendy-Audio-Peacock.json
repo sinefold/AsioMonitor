@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sendy-Audio-Peacock",
+  "eq": {
+    "preampDb": -9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 32, "gainDb": 4.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 460, "gainDb": -1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 600, "gainDb": 2.7, "q": 2.0 },
+      { "type": "peak", "frequency": 910, "gainDb": -2.5, "q": 2.0 },
+      { "type": "peak", "frequency": 3050, "gainDb": -3.9, "q": 2.0 },
+      { "type": "peak", "frequency": 4500, "gainDb": 9.4, "q": 0.5 },
+      { "type": "peak", "frequency": 5800, "gainDb": -4.2, "q": 6.0 },
+      { "type": "peak", "frequency": 8200, "gainDb": -3.5, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 0.5, "q": 0.71 }
+    ]
+  }
+}

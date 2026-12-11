@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Tin-Audio-T2-Plus-oratory1990",
+  "eq": {
+    "preampDb": -3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 265, "gainDb": -1.6, "q": 1.0 },
+      { "type": "peak", "frequency": 840, "gainDb": 1.3, "q": 1.4 },
+      { "type": "peak", "frequency": 1450, "gainDb": -4.5, "q": 1.6 },
+      { "type": "peak", "frequency": 3150, "gainDb": 2.5, "q": 2.0 },
+      { "type": "peak", "frequency": 5400, "gainDb": -1.2, "q": 5.0 },
+      { "type": "peak", "frequency": 8400, "gainDb": -2.0, "q": 3.0 }
+    ]
+  }
+}

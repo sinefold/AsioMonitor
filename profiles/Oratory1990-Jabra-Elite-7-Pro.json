@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Jabra-Elite-7-Pro",
+  "eq": {
+    "preampDb": -3.8,
+    "bands": [
+      { "type": "peak", "frequency": 72, "gainDb": -1.8, "q": 2.2 },
+      { "type": "peak", "frequency": 410, "gainDb": 3.5, "q": 1.9 },
+      { "type": "peak", "frequency": 760, "gainDb": 1.4, "q": 1.5 },
+      { "type": "peak", "frequency": 1300, "gainDb": -1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 2500, "gainDb": -0.9, "q": 2.0 },
+      { "type": "peak", "frequency": 3700, "gainDb": 2.5, "q": 1.7 },
+      { "type": "peak", "frequency": 8100, "gainDb": -5.0, "q": 3.0 }
+    ]
+  }
+}

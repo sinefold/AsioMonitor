@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Logitech-G433",
+  "eq": {
+    "preampDb": -6.8,
+    "bands": [
+      { "type": "peak", "frequency": 170, "gainDb": -7.0, "q": 0.55 },
+      { "type": "peak", "frequency": 370, "gainDb": 8.0, "q": 1.5 },
+      { "type": "peak", "frequency": 650, "gainDb": -1.9, "q": 3.0 },
+      { "type": "peak", "frequency": 1480, "gainDb": -3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2850, "gainDb": -4.5, "q": 2.8 },
+      { "type": "peak", "frequency": 3500, "gainDb": 6.0, "q": 1.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": -5.0, "q": 4.0 },
+      { "type": "peak", "frequency": 5500, "gainDb": 5.0, "q": 1.0 },
+      { "type": "peak", "frequency": 8200, "gainDb": -6.2, "q": 5.0 },
+      { "type": "peak", "frequency": 9900, "gainDb": -8.5, "q": 5.0 }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-N700NC-M2",
+  "eq": {
+    "preampDb": -1.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 175, "gainDb": 1.1, "q": 3.0 },
+      { "type": "lowShelf", "frequency": 380, "gainDb": -3.0, "q": 0.6 },
+      { "type": "peak", "frequency": 1500, "gainDb": -1.2, "q": 4.0 },
+      { "type": "peak", "frequency": 2100, "gainDb": 1.9, "q": 1.4 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 1.0, "q": 0.5 },
+      { "type": "peak", "frequency": 3050, "gainDb": -2.9, "q": 2.3 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

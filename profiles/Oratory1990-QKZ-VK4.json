@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-QKZ-VK4",
+  "eq": {
+    "preampDb": -3.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 400, "gainDb": -2.0, "q": 0.71 },
+      { "type": "peak", "frequency": 800, "gainDb": 0.8, "q": 1.4 },
+      { "type": "highShelf", "frequency": 1400, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 1410, "gainDb": -1.7, "q": 1.3 },
+      { "type": "peak", "frequency": 2700, "gainDb": 1.3, "q": 2.1 },
+      { "type": "peak", "frequency": 4330, "gainDb": -2.5, "q": 2.6 },
+      { "type": "peak", "frequency": 8000, "gainDb": -3.0, "q": 3.0 }
+    ]
+  }
+}

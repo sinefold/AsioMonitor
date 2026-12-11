@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-NuForce-Stride",
+  "eq": {
+    "preampDb": -2.7,
+    "bands": [
+      { "type": "peak", "frequency": 200, "gainDb": -8.1, "q": 0.35 },
+      { "type": "peak", "frequency": 850, "gainDb": 3.0, "q": 0.8 },
+      { "type": "peak", "frequency": 1250, "gainDb": -1.0, "q": 2.2 },
+      { "type": "peak", "frequency": 2400, "gainDb": 3.4, "q": 2.0 },
+      { "type": "peak", "frequency": 3600, "gainDb": -2.3, "q": 2.0 },
+      { "type": "peak", "frequency": 5850, "gainDb": -7.3, "q": 3.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -6.0, "q": 0.7 }
+    ]
+  }
+}

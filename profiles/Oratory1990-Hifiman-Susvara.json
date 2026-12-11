@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Hifiman-Susvara",
+  "eq": {
+    "preampDb": -6.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 100, "gainDb": 6.8, "q": 0.6 },
+      { "type": "peak", "frequency": 210, "gainDb": -0.9, "q": 1.2 },
+      { "type": "peak", "frequency": 300, "gainDb": 1.2, "q": 3.0 },
+      { "type": "peak", "frequency": 450, "gainDb": -0.3, "q": 2.0 },
+      { "type": "peak", "frequency": 625, "gainDb": 1.2, "q": 3.0 },
+      { "type": "peak", "frequency": 1900, "gainDb": 5.3, "q": 1.5 },
+      { "type": "peak", "frequency": 3050, "gainDb": -1.2, "q": 3.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 1.0, "q": 0.35 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 10800, "gainDb": -4.0, "q": 6.0 }
+    ]
+  }
+}

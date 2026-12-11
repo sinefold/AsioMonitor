@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-NS-Audio-NS3-USound-Target",
+  "eq": {
+    "preampDb": -10,
+    "bands": [
+      { "type": "peak", "frequency": 30, "gainDb": 3.0, "q": 0.8 },
+      { "type": "lowShelf", "frequency": 155, "gainDb": 7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 770, "gainDb": 0.8, "q": 2.0 },
+      { "type": "peak", "frequency": 1200, "gainDb": -0.6, "q": 3.0 },
+      { "type": "peak", "frequency": 1450, "gainDb": -2.2, "q": 2.0 },
+      { "type": "peak", "frequency": 2400, "gainDb": -6.1, "q": 1.1 },
+      { "type": "peak", "frequency": 3900, "gainDb": -1.6, "q": 4.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": 4.0, "q": 1.0 },
+      { "type": "peak", "frequency": 5600, "gainDb": -1.0, "q": 6.0 }
+    ]
+  }
+}

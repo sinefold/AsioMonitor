@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Periodic-Audio-Carbon",
+  "eq": {
+    "preampDb": -4.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 0.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 350, "gainDb": -5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 800, "gainDb": 2.5, "q": 0.6 },
+      { "type": "peak", "frequency": 1750, "gainDb": -0.9, "q": 4.0 },
+      { "type": "peak", "frequency": 2440, "gainDb": -3.4, "q": 2.0 },
+      { "type": "peak", "frequency": 3700, "gainDb": 4.0, "q": 1.4 },
+      { "type": "peak", "frequency": 5400, "gainDb": -4.5, "q": 4.0 },
+      { "type": "peak", "frequency": 9000, "gainDb": 4.0, "q": 0.7 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

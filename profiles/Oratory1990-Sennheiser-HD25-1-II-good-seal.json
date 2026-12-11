@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD25-1-II-good-seal",
+  "eq": {
+    "preampDb": -1.6,
+    "bands": [
+      { "type": "peak", "frequency": 100, "gainDb": -5.5, "q": 0.9 },
+      { "type": "peak", "frequency": 225, "gainDb": -4.9, "q": 1.5 },
+      { "type": "peak", "frequency": 500, "gainDb": 1.8, "q": 1.4 },
+      { "type": "peak", "frequency": 1070, "gainDb": -2.0, "q": 2.5 },
+      { "type": "peak", "frequency": 2900, "gainDb": -5.9, "q": 0.9 },
+      { "type": "peak", "frequency": 3800, "gainDb": -1.0, "q": 7.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": 7.0, "q": 1.0 },
+      { "type": "peak", "frequency": 5200, "gainDb": -2.6, "q": 5.0 },
+      { "type": "peak", "frequency": 6700, "gainDb": -3.0, "q": 5.0 },
+      { "type": "peak", "frequency": 8400, "gainDb": -9.5, "q": 2.5 }
+    ]
+  }
+}

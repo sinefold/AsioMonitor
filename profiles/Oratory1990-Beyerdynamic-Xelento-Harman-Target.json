@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-Xelento-Harman-Target",
+  "eq": {
+    "preampDb": -5.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 145, "gainDb": -5.6, "q": 0.3 },
+      { "type": "peak", "frequency": 810, "gainDb": 4.0, "q": 0.6 },
+      { "type": "peak", "frequency": 1340, "gainDb": -1.6, "q": 1.8 },
+      { "type": "peak", "frequency": 3450, "gainDb": 5.4, "q": 1.0 },
+      { "type": "peak", "frequency": 5150, "gainDb": -3.8, "q": 5.0 },
+      { "type": "peak", "frequency": 8100, "gainDb": -4.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": 2.0, "q": 0.71 }
+    ]
+  }
+}

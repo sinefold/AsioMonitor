@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Tin-Audio-T4",
+  "eq": {
+    "preampDb": -3.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 9.9, "q": 0.6 },
+      { "type": "peak", "frequency": 50, "gainDb": -7.4, "q": 0.22 },
+      { "type": "peak", "frequency": 3624, "gainDb": 4.5, "q": 0.71 },
+      { "type": "peak", "frequency": 2074, "gainDb": -4.9, "q": 1.9 },
+      { "type": "peak", "frequency": 1440, "gainDb": -2.7, "q": 1.7 },
+      { "type": "peak", "frequency": 5250, "gainDb": -6.0, "q": 3.7 }
+    ]
+  }
+}

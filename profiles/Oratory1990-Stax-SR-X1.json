@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Stax-SR-X1",
+  "eq": {
+    "preampDb": -5.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 650, "gainDb": 0.9, "q": 1.4 },
+      { "type": "peak", "frequency": 1200, "gainDb": -4.7, "q": 1.1 },
+      { "type": "peak", "frequency": 1900, "gainDb": -1.4, "q": 3.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 5.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3100, "gainDb": -1.9, "q": 2.5 },
+      { "type": "peak", "frequency": 5350, "gainDb": -4.0, "q": 4.0 },
+      { "type": "peak", "frequency": 6500, "gainDb": 4.0, "q": 1.0 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": -7.0, "q": 0.71 }
+    ]
+  }
+}

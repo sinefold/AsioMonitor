@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-ZMF-Atticus",
+  "eq": {
+    "preampDb": -4.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 140, "gainDb": -8.4, "q": 0.4 },
+      { "type": "peak", "frequency": 400, "gainDb": 3.3, "q": 1.0 },
+      { "type": "peak", "frequency": 890, "gainDb": -3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 1600, "gainDb": 2.5, "q": 1.2 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 6.0, "q": 0.71 },
+      { "type": "peak", "frequency": 5500, "gainDb": -10.5, "q": 4.0 },
+      { "type": "peak", "frequency": 7800, "gainDb": -6.4, "q": 4.5 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -5.0, "q": 0.71 }
+    ]
+  }
+}

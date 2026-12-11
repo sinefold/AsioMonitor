@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Denon-AH-D5200",
+  "eq": {
+    "preampDb": -2.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 300, "gainDb": -5.3, "q": 0.71 },
+      { "type": "peak", "frequency": 410, "gainDb": 2.2, "q": 1.8 },
+      { "type": "peak", "frequency": 700, "gainDb": -1.8, "q": 1.4 },
+      { "type": "peak", "frequency": 1500, "gainDb": -2.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2100, "gainDb": 1.2, "q": 1.4 },
+      { "type": "peak", "frequency": 3200, "gainDb": -1.7, "q": 4.0 },
+      { "type": "peak", "frequency": 5350, "gainDb": -6.5, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

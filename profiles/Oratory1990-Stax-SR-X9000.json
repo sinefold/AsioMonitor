@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Stax-SR-X9000",
+  "eq": {
+    "preampDb": -8.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 3.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 700, "gainDb": 2.0, "q": 1.5 },
+      { "type": "peak", "frequency": 1100, "gainDb": -6.4, "q": 1.2 },
+      { "type": "peak", "frequency": 2500, "gainDb": 3.3, "q": 1.1 }
+    ]
+  }
+}

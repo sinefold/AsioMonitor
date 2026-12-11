@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Neumann-NDH-30",
+  "eq": {
+    "preampDb": -5.5,
+    "bands": [
+      { "type": "peak", "frequency": 55, "gainDb": -2.9, "q": 0.5 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1050, "gainDb": -1.0, "q": 2.5 },
+      { "type": "peak", "frequency": 2200, "gainDb": 4.3, "q": 1.4 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3650, "gainDb": -5.2, "q": 2.5 },
+      { "type": "peak", "frequency": 5200, "gainDb": -1.0, "q": 6.0 },
+      { "type": "peak", "frequency": 7400, "gainDb": -3.3, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 10500, "gainDb": 1.0, "q": 1.4 }
+    ]
+  }
+}

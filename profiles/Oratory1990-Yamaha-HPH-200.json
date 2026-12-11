@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Yamaha-HPH-200",
+  "eq": {
+    "preampDb": -7.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 110, "gainDb": -4.2, "q": 0.6 },
+      { "type": "peak", "frequency": 550, "gainDb": 1.6, "q": 0.9 },
+      { "type": "peak", "frequency": 1400, "gainDb": -0.6, "q": 1.4 },
+      { "type": "peak", "frequency": 4000, "gainDb": -3.1, "q": 6.0 },
+      { "type": "peak", "frequency": 4600, "gainDb": 9.0, "q": 1.4 },
+      { "type": "peak", "frequency": 6700, "gainDb": -3.7, "q": 4.0 },
+      { "type": "peak", "frequency": 7250, "gainDb": -4.0, "q": 3.0 },
+      { "type": "peak", "frequency": 8650, "gainDb": -4.6, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 3.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Stax-SR-007A-v2.9-a.k.a.-SR007mkII-blu-tac-mod",
+  "eq": {
+    "preampDb": -7.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 34, "gainDb": 6.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 2.3, "q": 0.71 },
+      { "type": "peak", "frequency": 950, "gainDb": -3.6, "q": 2.8 },
+      { "type": "peak", "frequency": 1390, "gainDb": -3.4, "q": 3.0 },
+      { "type": "peak", "frequency": 2050, "gainDb": 1.6, "q": 2.0 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 4300, "gainDb": -1.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 10300, "gainDb": -5.0, "q": 6.0 },
+      { "type": "peak", "frequency": 12000, "gainDb": -6.0, "q": 6.0 }
+    ]
+  }
+}

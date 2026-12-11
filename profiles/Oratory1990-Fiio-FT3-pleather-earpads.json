@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fiio-FT3-pleather-earpads",
+  "eq": {
+    "preampDb": -3.6,
+    "bands": [
+      { "type": "peak", "frequency": 72, "gainDb": -3.8, "q": 0.3 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 800, "gainDb": 2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 1250, "gainDb": -1.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2900, "gainDb": -2.1, "q": 3.0 },
+      { "type": "peak", "frequency": 5100, "gainDb": -3.9, "q": 3.5 },
+      { "type": "peak", "frequency": 8000, "gainDb": -2.7, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

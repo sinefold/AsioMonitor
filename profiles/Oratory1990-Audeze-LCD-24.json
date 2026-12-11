@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audeze-LCD-24",
+  "eq": {
+    "preampDb": -9.2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 36, "gainDb": 2.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1100, "gainDb": -3.0, "q": 1.2 },
+      { "type": "highShelf", "frequency": 1400, "gainDb": 7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2950, "gainDb": -1.6, "q": 2.5 },
+      { "type": "peak", "frequency": 4000, "gainDb": 4.0, "q": 1.4 },
+      { "type": "peak", "frequency": 5550, "gainDb": -6.2, "q": 3.3 },
+      { "type": "peak", "frequency": 7990, "gainDb": -4.1, "q": 6.0 },
+      { "type": "peak", "frequency": 10650, "gainDb": -4.8, "q": 6.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

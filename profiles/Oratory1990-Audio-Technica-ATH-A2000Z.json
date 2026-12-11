@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audio-Technica-ATH-A2000Z",
+  "eq": {
+    "preampDb": -5.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 110, "gainDb": -4.5, "q": 0.6 },
+      { "type": "peak", "frequency": 300, "gainDb": 2.5, "q": 1.7 },
+      { "type": "peak", "frequency": 950, "gainDb": -1.2, "q": 2.0 },
+      { "type": "peak", "frequency": 1820, "gainDb": -4.7, "q": 1.5 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 5.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3400, "gainDb": 3.0, "q": 1.4 },
+      { "type": "peak", "frequency": 4100, "gainDb": -4.6, "q": 5.0 },
+      { "type": "peak", "frequency": 6100, "gainDb": -3.7, "q": 6.0 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": -5.0, "q": 0.71 }
+    ]
+  }
+}

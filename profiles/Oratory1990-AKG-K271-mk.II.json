@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-K271-mk.II",
+  "eq": {
+    "preampDb": -7.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 62, "gainDb": 7.0, "q": 0.9 },
+      { "type": "peak", "frequency": 140, "gainDb": 3.0, "q": 2.5 },
+      { "type": "highShelf", "frequency": 200, "gainDb": -4.7, "q": 1.2 },
+      { "type": "peak", "frequency": 660, "gainDb": -6.6, "q": 2.8 },
+      { "type": "peak", "frequency": 745, "gainDb": 5.5, "q": 2.5 },
+      { "type": "peak", "frequency": 1820, "gainDb": -4.4, "q": 1.5 },
+      { "type": "peak", "frequency": 3000, "gainDb": 5.4, "q": 1.8 },
+      { "type": "peak", "frequency": 3200, "gainDb": -2.3, "q": 5.0 },
+      { "type": "peak", "frequency": 4800, "gainDb": 3.6, "q": 2.0 },
+      { "type": "highShelf", "frequency": 6500, "gainDb": -1.5, "q": 2.5 }
+    ]
+  }
+}

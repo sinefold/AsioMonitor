@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Superlux-HD-660",
+  "eq": {
+    "preampDb": -3.2,
+    "bands": [
+      { "type": "peak", "frequency": 55, "gainDb": -1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 100, "gainDb": 3.5, "q": 1.4 },
+      { "type": "peak", "frequency": 200, "gainDb": -1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 2200, "gainDb": -3.4, "q": 1.6 },
+      { "type": "peak", "frequency": 3600, "gainDb": 4.0, "q": 1.4 },
+      { "type": "peak", "frequency": 5000, "gainDb": -2.5, "q": 6.0 },
+      { "type": "peak", "frequency": 6100, "gainDb": -2.3, "q": 6.0 },
+      { "type": "peak", "frequency": 6800, "gainDb": -8.0, "q": 3.5 },
+      { "type": "peak", "frequency": 8350, "gainDb": -3.6, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

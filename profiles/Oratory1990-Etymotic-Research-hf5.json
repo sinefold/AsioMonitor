@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Etymotic-Research-hf5",
+  "eq": {
+    "preampDb": -12.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 96, "gainDb": 9.9, "q": 0.65 },
+      { "type": "peak", "frequency": 240, "gainDb": -0.8, "q": 2.0 },
+      { "type": "peak", "frequency": 840, "gainDb": 1.0, "q": 1.8 },
+      { "type": "peak", "frequency": 1250, "gainDb": -1.6, "q": 2.2 },
+      { "type": "peak", "frequency": 1750, "gainDb": -1.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 2300, "gainDb": 4.5, "q": 0.7 },
+      { "type": "peak", "frequency": 4500, "gainDb": -2.3, "q": 1.5 },
+      { "type": "peak", "frequency": 6150, "gainDb": 0.6, "q": 4.0 },
+      { "type": "peak", "frequency": 7200, "gainDb": 10.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": -4.0, "q": 0.7 }
+    ]
+  }
+}

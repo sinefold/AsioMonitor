@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Andover-PM-50-small-rounded-earpads",
+  "eq": {
+    "preampDb": -10.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 45, "gainDb": 2.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1200, "gainDb": -3.5, "q": 2.0 },
+      { "type": "highShelf", "frequency": 1650, "gainDb": 9.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1680, "gainDb": -3.0, "q": 2.8 },
+      { "type": "peak", "frequency": 3150, "gainDb": -1.7, "q": 3.0 },
+      { "type": "peak", "frequency": 4500, "gainDb": 2.5, "q": 1.0 },
+      { "type": "peak", "frequency": 6150, "gainDb": -4.0, "q": 4.0 },
+      { "type": "peak", "frequency": 8400, "gainDb": -3.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 13000, "gainDb": -9.5, "q": 0.71 }
+    ]
+  }
+}

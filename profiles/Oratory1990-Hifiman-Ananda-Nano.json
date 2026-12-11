@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Hifiman-Ananda-Nano",
+  "eq": {
+    "preampDb": -5.2,
+    "bands": [
+      { "type": "peak", "frequency": 80, "gainDb": -2.5, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 175, "gainDb": 1.7, "q": 2.0 },
+      { "type": "peak", "frequency": 980, "gainDb": -1.0, "q": 3.0 },
+      { "type": "peak", "frequency": 2000, "gainDb": 3.4, "q": 1.0 },
+      { "type": "peak", "frequency": 2800, "gainDb": -2.5, "q": 2.5 },
+      { "type": "peak", "frequency": 4000, "gainDb": -1.0, "q": 5.0 },
+      { "type": "peak", "frequency": 6600, "gainDb": -1.6, "q": 5.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

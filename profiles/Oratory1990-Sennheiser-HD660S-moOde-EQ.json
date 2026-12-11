@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD660S-moOde-EQ",
+  "eq": {
+    "preampDb": -9.5,
+    "bands": [
+      { "type": "peak", "frequency": 25, "gainDb": 7.0, "q": 1.0 },
+      { "type": "peak", "frequency": 50, "gainDb": 5.0, "q": 0.7 },
+      { "type": "peak", "frequency": 210, "gainDb": -2.3, "q": 0.8 },
+      { "type": "peak", "frequency": 600, "gainDb": 0.5, "q": 1.4 },
+      { "type": "peak", "frequency": 1330, "gainDb": -2.3, "q": 1.6 },
+      { "type": "peak", "frequency": 2250, "gainDb": 3.3, "q": 1.0 },
+      { "type": "peak", "frequency": 3350, "gainDb": -1.7, "q": 1.6 },
+      { "type": "peak", "frequency": 5520, "gainDb": -6.5, "q": 3.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": 5.0, "q": 1.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": 3.0, "q": 1.4 }
+    ]
+  }
+}

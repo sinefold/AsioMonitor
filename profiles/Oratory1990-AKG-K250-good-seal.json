@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-K250-good-seal",
+  "eq": {
+    "preampDb": -4.5,
+    "bands": [
+      { "type": "peak", "frequency": 2050, "gainDb": -2.9, "q": 2.0 },
+      { "type": "peak", "frequency": 3100, "gainDb": -3.5, "q": 4.0 },
+      { "type": "peak", "frequency": 4400, "gainDb": -4.0, "q": 6.0 },
+      { "type": "peak", "frequency": 5100, "gainDb": -2.0, "q": 6.0 },
+      { "type": "peak", "frequency": 5300, "gainDb": 2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 6000, "gainDb": 4.0, "q": 1.0 },
+      { "type": "peak", "frequency": 7400, "gainDb": -1.8, "q": 5.0 },
+      { "type": "peak", "frequency": 7900, "gainDb": -2.8, "q": 5.0 }
+    ]
+  }
+}

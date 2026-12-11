@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Periodic-Audio-Be",
+  "eq": {
+    "preampDb": -8.4,
+    "bands": [
+      { "type": "peak", "frequency": 150, "gainDb": -2.1, "q": 0.7 },
+      { "type": "peak", "frequency": 850, "gainDb": 5.0, "q": 0.7 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 10.0, "q": 0.7 },
+      { "type": "peak", "frequency": 1700, "gainDb": -2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 6250, "gainDb": -10.0, "q": 3.8 },
+      { "type": "peak", "frequency": 9650, "gainDb": -8.0, "q": 5.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": 2.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 14000, "gainDb": -9.0, "q": 0.7 }
+    ]
+  }
+}

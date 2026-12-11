@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-7Hz-Salnotes-Dioko-USound",
+  "eq": {
+    "preampDb": -4,
+    "bands": [
+      { "type": "peak", "frequency": 95, "gainDb": 4.0, "q": 0.6 },
+      { "type": "peak", "frequency": 1550, "gainDb": -3.2, "q": 1.4 },
+      { "type": "peak", "frequency": 3450, "gainDb": -2.5, "q": 7.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": 3.5, "q": 1.4 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": -5.0, "q": 0.71 }
+    ]
+  }
+}

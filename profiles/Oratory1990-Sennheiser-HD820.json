@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD820",
+  "eq": {
+    "preampDb": -5.1,
+    "bands": [
+      { "type": "peak", "frequency": 70, "gainDb": 6.0, "q": 2.1 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 165, "gainDb": -7.5, "q": 0.7 },
+      { "type": "peak", "frequency": 272, "gainDb": 15.3, "q": 1.4 },
+      { "type": "lowShelf", "frequency": 300, "gainDb": -10.0, "q": 0.55 },
+      { "type": "peak", "frequency": 990, "gainDb": -4.0, "q": 1.2 },
+      { "type": "peak", "frequency": 2800, "gainDb": -3.9, "q": 3.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": 5.0, "q": 1.4 },
+      { "type": "peak", "frequency": 5080, "gainDb": -5.8, "q": 3.8 },
+      { "type": "peak", "frequency": 11000, "gainDb": -6.0, "q": 6.0 }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-JBL-Duet-NC-ANC-Off",
+  "eq": {
+    "preampDb": -5.3,
+    "bands": [
+      { "type": "peak", "frequency": 40, "gainDb": -4.1, "q": 1.5 },
+      { "type": "peak", "frequency": 175, "gainDb": -4.7, "q": 2.0 },
+      { "type": "peak", "frequency": 88, "gainDb": 1.2, "q": 4.0 },
+      { "type": "peak", "frequency": 300, "gainDb": 6.3, "q": 1.0 },
+      { "type": "peak", "frequency": 1000, "gainDb": -2.8, "q": 1.1 },
+      { "type": "peak", "frequency": 2300, "gainDb": 1.2, "q": 3.0 },
+      { "type": "peak", "frequency": 4100, "gainDb": -1.7, "q": 4.0 },
+      { "type": "peak", "frequency": 7400, "gainDb": -4.0, "q": 5.0 },
+      { "type": "peak", "frequency": 13200, "gainDb": -9.0, "q": 6.0 }
+    ]
+  }
+}

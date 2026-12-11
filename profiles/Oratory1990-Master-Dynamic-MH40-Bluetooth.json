@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Master-Dynamic-MH40-Bluetooth",
+  "eq": {
+    "preampDb": -5.4,
+    "bands": [
+      { "type": "peak", "frequency": 65, "gainDb": -6.3, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 440, "gainDb": 2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 1080, "gainDb": -2.5, "q": 1.2 },
+      { "type": "highShelf", "frequency": 1250, "gainDb": 6.5, "q": 0.71 },
+      { "type": "peak", "frequency": 3350, "gainDb": -1.8, "q": 5.0 },
+      { "type": "peak", "frequency": 6050, "gainDb": -6.0, "q": 3.7 },
+      { "type": "peak", "frequency": 8650, "gainDb": -4.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

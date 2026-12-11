@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-K812-diffuse-field",
+  "eq": {
+    "preampDb": -3.1,
+    "bands": [
+      { "type": "peak", "frequency": 130, "gainDb": -6.9, "q": 0.25 },
+      { "type": "peak", "frequency": 23, "gainDb": -3.4, "q": 0.7 },
+      { "type": "peak", "frequency": 2200, "gainDb": 3.8, "q": 1.4 },
+      { "type": "peak", "frequency": 2900, "gainDb": -1.5, "q": 4.0 },
+      { "type": "peak", "frequency": 3900, "gainDb": -2.3, "q": 6.0 },
+      { "type": "peak", "frequency": 5800, "gainDb": -5.7, "q": 6.0 },
+      { "type": "peak", "frequency": 9600, "gainDb": -8.0, "q": 6.0 }
+    ]
+  }
+}

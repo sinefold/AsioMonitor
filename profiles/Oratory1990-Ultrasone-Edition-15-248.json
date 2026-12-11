@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Ultrasone-Edition-15-248",
+  "eq": {
+    "preampDb": -9.1,
+    "bands": [
+      { "type": "peak", "frequency": 10, "gainDb": 10.0, "q": 0.5 },
+      { "type": "peak", "frequency": 170, "gainDb": -9.5, "q": 0.3 },
+      { "type": "peak", "frequency": 15500, "gainDb": -10.0, "q": 1.0 },
+      { "type": "peak", "frequency": 2375, "gainDb": -1.7, "q": 5.0 },
+      { "type": "peak", "frequency": 2700, "gainDb": -6.0, "q": 5.0 },
+      { "type": "peak", "frequency": 3200, "gainDb": 12.0, "q": 3.0 },
+      { "type": "peak", "frequency": 4800, "gainDb": -2.3, "q": 5.0 },
+      { "type": "highShelf", "frequency": 470, "gainDb": -0.6, "q": 3.5 },
+      { "type": "peak", "frequency": 5700, "gainDb": -3.7, "q": 6.0 },
+      { "type": "peak", "frequency": 9500, "gainDb": 5.0, "q": 8.0 }
+    ]
+  }
+}

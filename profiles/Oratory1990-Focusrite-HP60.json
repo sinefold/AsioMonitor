@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Focusrite-HP60",
+  "eq": {
+    "preampDb": -1.6,
+    "bands": [
+      { "type": "highShelf", "frequency": 90, "gainDb": -4.5, "q": 0.7 },
+      { "type": "peak", "frequency": 350, "gainDb": 2.6, "q": 2.5 },
+      { "type": "peak", "frequency": 520, "gainDb": -1.4, "q": 2.5 },
+      { "type": "peak", "frequency": 1180, "gainDb": -1.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 4.0, "q": 0.7 },
+      { "type": "peak", "frequency": 4000, "gainDb": 3.5, "q": 2.4 },
+      { "type": "peak", "frequency": 5100, "gainDb": -7.5, "q": 6.0 },
+      { "type": "peak", "frequency": 5500, "gainDb": -3.6, "q": 6.0 },
+      { "type": "peak", "frequency": 5900, "gainDb": -6.1, "q": 6.0 },
+      { "type": "peak", "frequency": 7700, "gainDb": -4.5, "q": 6.0 }
+    ]
+  }
+}

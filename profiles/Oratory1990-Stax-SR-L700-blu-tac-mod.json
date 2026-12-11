@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Stax-SR-L700-blu-tac-mod",
+  "eq": {
+    "preampDb": -5.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1230, "gainDb": -8.0, "q": 1.9 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2300, "gainDb": 3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.0, "q": 5.0 },
+      { "type": "peak", "frequency": 3100, "gainDb": -1.1, "q": 4.0 },
+      { "type": "peak", "frequency": 4100, "gainDb": 1.7, "q": 3.0 },
+      { "type": "peak", "frequency": 5530, "gainDb": -7.2, "q": 3.5 },
+      { "type": "peak", "frequency": 8350, "gainDb": -3.5, "q": 8.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

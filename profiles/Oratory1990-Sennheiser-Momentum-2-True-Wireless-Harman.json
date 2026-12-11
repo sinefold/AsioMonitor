@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-Momentum-2-True-Wireless-Harman",
+  "eq": {
+    "preampDb": -10.5,
+    "bands": [
+      { "type": "peak", "frequency": 27, "gainDb": 3.2, "q": 1.0 },
+      { "type": "peak", "frequency": 200, "gainDb": -5.5, "q": 0.6 },
+      { "type": "peak", "frequency": 1670, "gainDb": -4.9, "q": 1.2 },
+      { "type": "peak", "frequency": 4250, "gainDb": 12.2, "q": 0.5 },
+      { "type": "peak", "frequency": 7400, "gainDb": -7.1, "q": 2.2 },
+      { "type": "peak", "frequency": 10900, "gainDb": -8.7, "q": 2.3 }
+    ]
+  }
+}

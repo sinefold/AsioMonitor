@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Meze-Elite-Hybrid-earpads",
+  "eq": {
+    "preampDb": -7.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 45, "gainDb": 2.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 350, "gainDb": -2.5, "q": 1.2 },
+      { "type": "peak", "frequency": 430, "gainDb": 3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 850, "gainDb": 1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 1900, "gainDb": 7.0, "q": 1.0 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.4, "q": 3.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 6.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3650, "gainDb": -1.7, "q": 2.2 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -6.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shure-SE535",
+  "eq": {
+    "preampDb": -13,
+    "bands": [
+      { "type": "peak", "frequency": 70, "gainDb": -1.3, "q": 1.41 },
+      { "type": "lowShelf", "frequency": 109, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 165, "gainDb": 0.6, "q": 2.0 },
+      { "type": "highShelf", "frequency": 450, "gainDb": 2.4, "q": 0.71 },
+      { "type": "peak", "frequency": 1170, "gainDb": -0.6, "q": 2.5 },
+      { "type": "highShelf", "frequency": 2600, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3400, "gainDb": -2.0, "q": 3.0 },
+      { "type": "peak", "frequency": 5500, "gainDb": 2.2, "q": 1.4 },
+      { "type": "peak", "frequency": 7800, "gainDb": -8.0, "q": 4.0 },
+      { "type": "peak", "frequency": 9200, "gainDb": -3.4, "q": 3.0 }
+    ]
+  }
+}

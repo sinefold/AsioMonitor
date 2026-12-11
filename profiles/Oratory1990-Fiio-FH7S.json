@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fiio-FH7S",
+  "eq": {
+    "preampDb": -1.1,
+    "bands": [
+      { "type": "peak", "frequency": 235, "gainDb": -3.6, "q": 0.65 },
+      { "type": "peak", "frequency": 800, "gainDb": 1.9, "q": 1.3 },
+      { "type": "peak", "frequency": 1390, "gainDb": -2.4, "q": 2.0 },
+      { "type": "peak", "frequency": 3150, "gainDb": -3.2, "q": 3.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": 2.3, "q": 2.0 },
+      { "type": "peak", "frequency": 9000, "gainDb": -3.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 0.0, "q": 0.71 }
+    ]
+  }
+}

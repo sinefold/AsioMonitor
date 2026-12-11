@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shure-KSE1200-oratory1990-target",
+  "eq": {
+    "preampDb": -9.2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 158, "gainDb": 9.9, "q": 0.6 },
+      { "type": "lowShelf", "frequency": 190, "gainDb": -7.0, "q": 0.55 },
+      { "type": "peak", "frequency": 850, "gainDb": 1.8, "q": 0.8 },
+      { "type": "peak", "frequency": 1300, "gainDb": -1.8, "q": 3.0 },
+      { "type": "peak", "frequency": 1850, "gainDb": -13.0, "q": 1.2 },
+      { "type": "peak", "frequency": 3000, "gainDb": 2.9, "q": 1.0 },
+      { "type": "peak", "frequency": 4200, "gainDb": 10.7, "q": 0.5 },
+      { "type": "peak", "frequency": 8600, "gainDb": -15.3, "q": 2.5 }
+    ]
+  }
+}

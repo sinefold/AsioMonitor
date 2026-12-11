@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audio-Technica-ATH-MSR7b",
+  "eq": {
+    "preampDb": -3.6,
+    "bands": [
+      { "type": "peak", "frequency": 70, "gainDb": -6.9, "q": 0.5 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 156, "gainDb": -1.6, "q": 1.4 },
+      { "type": "peak", "frequency": 255, "gainDb": 3.4, "q": 1.4 },
+      { "type": "peak", "frequency": 1450, "gainDb": -3.4, "q": 0.6 },
+      { "type": "peak", "frequency": 3400, "gainDb": 4.6, "q": 1.4 },
+      { "type": "peak", "frequency": 4220, "gainDb": -2.1, "q": 6.0 },
+      { "type": "peak", "frequency": 5200, "gainDb": -2.0, "q": 6.0 },
+      { "type": "peak", "frequency": 8100, "gainDb": -4.1, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

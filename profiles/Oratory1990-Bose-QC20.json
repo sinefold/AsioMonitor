@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Bose-QC20",
+  "eq": {
+    "preampDb": -4.6,
+    "bands": [
+      { "type": "peak", "frequency": 110, "gainDb": -2.8, "q": 1.2 },
+      { "type": "peak", "frequency": 255, "gainDb": -4.0, "q": 1.0 },
+      { "type": "peak", "frequency": 460, "gainDb": -2.9, "q": 2.0 },
+      { "type": "peak", "frequency": 875, "gainDb": 2.5, "q": 3.0 },
+      { "type": "peak", "frequency": 1775, "gainDb": -7.3, "q": 2.3 },
+      { "type": "peak", "frequency": 4250, "gainDb": -4.7, "q": 4.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": 6.0, "q": 3.0 },
+      { "type": "peak", "frequency": 7550, "gainDb": -8.0, "q": 6.0 }
+    ]
+  }
+}

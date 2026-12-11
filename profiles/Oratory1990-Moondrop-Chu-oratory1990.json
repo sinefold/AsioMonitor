@@ -1,0 +1,14 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-Chu-oratory1990",
+  "eq": {
+    "preampDb": -3.4,
+    "bands": [
+      { "type": "peak", "frequency": 83, "gainDb": 3.3, "q": 0.7 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.0, "q": 1.0 },
+      { "type": "peak", "frequency": 1400, "gainDb": -3.2, "q": 1.4 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.6, "q": 1.3 }
+    ]
+  }
+}

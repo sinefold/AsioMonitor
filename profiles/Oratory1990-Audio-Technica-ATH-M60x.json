@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audio-Technica-ATH-M60x",
+  "eq": {
+    "preampDb": -7.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 115, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 85, "gainDb": -3.5, "q": 0.5 },
+      { "type": "peak", "frequency": 420, "gainDb": 8.2, "q": 1.7 },
+      { "type": "peak", "frequency": 1430, "gainDb": -2.5, "q": 1.4 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 3.5, "q": 0.7 },
+      { "type": "peak", "frequency": 4250, "gainDb": -2.5, "q": 5.0 },
+      { "type": "peak", "frequency": 6500, "gainDb": -4.8, "q": 2.0 }
+    ]
+  }
+}

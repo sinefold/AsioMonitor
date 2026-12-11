@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Brainwavz-M5",
+  "eq": {
+    "preampDb": -9.8,
+    "bands": [
+      { "type": "peak", "frequency": 76, "gainDb": -1.9, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 9.9, "q": 0.71 },
+      { "type": "peak", "frequency": 470, "gainDb": -4.0, "q": 0.6 },
+      { "type": "peak", "frequency": 1300, "gainDb": -1.4, "q": 2.0 },
+      { "type": "peak", "frequency": 3350, "gainDb": -6.8, "q": 2.7 },
+      { "type": "highShelf", "frequency": 4000, "gainDb": -10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 5750, "gainDb": -5.5, "q": 5.0 }
+    ]
+  }
+}

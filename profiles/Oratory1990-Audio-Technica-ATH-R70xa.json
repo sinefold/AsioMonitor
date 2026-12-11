@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audio-Technica-ATH-R70xa",
+  "eq": {
+    "preampDb": -7.2,
+    "bands": [
+      { "type": "peak", "frequency": 25, "gainDb": 2.0, "q": 1.6 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 130, "gainDb": -3.3, "q": 0.6 },
+      { "type": "peak", "frequency": 370, "gainDb": 2.3, "q": 1.0 },
+      { "type": "peak", "frequency": 1250, "gainDb": -1.9, "q": 1.5 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 1.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3450, "gainDb": -3.6, "q": 4.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": 4.0, "q": 1.4 },
+      { "type": "peak", "frequency": 6500, "gainDb": -4.1, "q": 2.7 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

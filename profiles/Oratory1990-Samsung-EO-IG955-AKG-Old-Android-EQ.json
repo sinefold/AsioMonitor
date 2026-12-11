@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Samsung-EO-IG955-AKG-Old-Android-EQ",
+  "eq": {
+    "preampDb": -0.9,
+    "bands": [
+      { "type": "peak", "frequency": 60, "gainDb": -2.2, "q": 1.05 },
+      { "type": "peak", "frequency": 150, "gainDb": -5.5, "q": 0.98 },
+      { "type": "peak", "frequency": 400, "gainDb": -2.2, "q": 1.05 },
+      { "type": "peak", "frequency": 1000, "gainDb": 1.2, "q": 0.87 },
+      { "type": "peak", "frequency": 3000, "gainDb": 0.8, "q": 0.98 },
+      { "type": "peak", "frequency": 8000, "gainDb": -3.9, "q": 1.41 },
+      { "type": "peak", "frequency": 16000, "gainDb": -10.0, "q": 1.41 }
+    ]
+  }
+}

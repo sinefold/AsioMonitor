@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-SoftEars-Cerberus",
+  "eq": {
+    "preampDb": -9.3,
+    "bands": [
+      { "type": "peak", "frequency": 43, "gainDb": 4.4, "q": 0.5 },
+      { "type": "peak", "frequency": 300, "gainDb": -2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 1700, "gainDb": -2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 4200, "gainDb": -2.3, "q": 4.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": 10.0, "q": 0.7 },
+      { "type": "peak", "frequency": 10000, "gainDb": -4.0, "q": 4.0 }
+    ]
+  }
+}

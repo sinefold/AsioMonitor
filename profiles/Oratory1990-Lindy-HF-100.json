@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Lindy-HF-100",
+  "eq": {
+    "preampDb": -9.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 75, "gainDb": 6.3, "q": 0.71 },
+      { "type": "peak", "frequency": 230, "gainDb": -6.5, "q": 0.7 },
+      { "type": "peak", "frequency": 340, "gainDb": 10.5, "q": 1.5 },
+      { "type": "peak", "frequency": 2750, "gainDb": -2.4, "q": 4.0 },
+      { "type": "peak", "frequency": 3750, "gainDb": -1.1, "q": 7.0 },
+      { "type": "peak", "frequency": 5650, "gainDb": -10.5, "q": 2.1 },
+      { "type": "peak", "frequency": 7000, "gainDb": 6.0, "q": 1.4 },
+      { "type": "peak", "frequency": 8500, "gainDb": 8.0, "q": 1.4 },
+      { "type": "peak", "frequency": 10200, "gainDb": -4.0, "q": 7.0 },
+      { "type": "highShelf", "frequency": 12000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

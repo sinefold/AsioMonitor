@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-HyperX-Cloud-II",
+  "eq": {
+    "preampDb": -5.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 190, "gainDb": -1.5, "q": 1.2 },
+      { "type": "peak", "frequency": 290, "gainDb": 5.3, "q": 1.4 },
+      { "type": "lowShelf", "frequency": 350, "gainDb": -7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2400, "gainDb": -2.7, "q": 1.4 },
+      { "type": "peak", "frequency": 3000, "gainDb": -2.7, "q": 1.1 },
+      { "type": "peak", "frequency": 4300, "gainDb": 12.0, "q": 1.4 },
+      { "type": "peak", "frequency": 5150, "gainDb": -8.3, "q": 2.7 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": -4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 8500, "gainDb": -5.5, "q": 3.0 }
+    ]
+  }
+}

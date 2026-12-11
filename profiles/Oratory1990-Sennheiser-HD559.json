@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD559",
+  "eq": {
+    "preampDb": -6.8,
+    "bands": [
+      { "type": "peak", "frequency": 60, "gainDb": -4.2, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 190, "gainDb": -7.0, "q": 0.45 },
+      { "type": "peak", "frequency": 1500, "gainDb": 7.5, "q": 1.5 },
+      { "type": "peak", "frequency": 2950, "gainDb": -3.7, "q": 3.0 },
+      { "type": "peak", "frequency": 5200, "gainDb": -0.8, "q": 4.0 },
+      { "type": "peak", "frequency": 8400, "gainDb": -2.0, "q": 5.0 },
+      { "type": "peak", "frequency": 10500, "gainDb": 6.0, "q": 1.3 }
+    ]
+  }
+}

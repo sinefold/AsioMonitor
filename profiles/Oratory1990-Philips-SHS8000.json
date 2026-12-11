@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Philips-SHS8000",
+  "eq": {
+    "preampDb": -5.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 64, "gainDb": 6.0, "q": 0.7 },
+      { "type": "peak", "frequency": 220, "gainDb": -3.1, "q": 0.8 },
+      { "type": "peak", "frequency": 840, "gainDb": 1.7, "q": 1.5 },
+      { "type": "peak", "frequency": 2820, "gainDb": -4.1, "q": 3.2 },
+      { "type": "peak", "frequency": 4000, "gainDb": 1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 5200, "gainDb": -3.7, "q": 6.0 }
+    ]
+  }
+}

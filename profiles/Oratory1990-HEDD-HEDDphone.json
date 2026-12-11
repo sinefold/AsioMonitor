@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-HEDD-HEDDphone",
+  "eq": {
+    "preampDb": -5,
+    "bands": [
+      { "type": "peak", "frequency": 62, "gainDb": -3.3, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 265, "gainDb": -5.0, "q": 0.5 },
+      { "type": "peak", "frequency": 470, "gainDb": 3.3, "q": 1.4 },
+      { "type": "peak", "frequency": 740, "gainDb": -4.0, "q": 1.8 },
+      { "type": "highShelf", "frequency": 1300, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 1400, "gainDb": -2.0, "q": 3.0 },
+      { "type": "peak", "frequency": 3050, "gainDb": -4.4, "q": 2.0 },
+      { "type": "peak", "frequency": 4900, "gainDb": -2.9, "q": 4.0 },
+      { "type": "highShelf", "frequency": 12000, "gainDb": -8.0, "q": 0.71 }
+    ]
+  }
+}

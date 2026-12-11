@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-WF-XB700-oratory1990",
+  "eq": {
+    "preampDb": -2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 80, "gainDb": -6.0, "q": 0.71 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 2.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2920, "gainDb": -4.2, "q": 2.3 },
+      { "type": "peak", "frequency": 5250, "gainDb": -3.4, "q": 5.0 },
+      { "type": "peak", "frequency": 130, "gainDb": 1.5, "q": 0.9 },
+      { "type": "peak", "frequency": 810, "gainDb": 0.7, "q": 2.0 },
+      { "type": "peak", "frequency": 1400, "gainDb": -1.0, "q": 3.0 }
+    ]
+  }
+}

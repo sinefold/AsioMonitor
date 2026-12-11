@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-MMX100",
+  "eq": {
+    "preampDb": -3.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 115, "gainDb": -1.9, "q": 2.5 },
+      { "type": "lowShelf", "frequency": 180, "gainDb": -9.2, "q": 0.71 },
+      { "type": "peak", "frequency": 210, "gainDb": 6.5, "q": 1.6 },
+      { "type": "peak", "frequency": 2450, "gainDb": -1.8, "q": 3.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": 4.0, "q": 1.0 },
+      { "type": "peak", "frequency": 6500, "gainDb": -4.5, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

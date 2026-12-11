@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-1More-Sonoflow-NC",
+  "eq": {
+    "preampDb": -1,
+    "bands": [
+      { "type": "peak", "frequency": 50, "gainDb": -10.0, "q": 0.25 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 300, "gainDb": -1.8, "q": 1.5 },
+      { "type": "peak", "frequency": 600, "gainDb": 1.1, "q": 1.4 },
+      { "type": "peak", "frequency": 1200, "gainDb": -5.7, "q": 2.0 },
+      { "type": "peak", "frequency": 1800, "gainDb": -4.6, "q": 3.0 },
+      { "type": "peak", "frequency": 2400, "gainDb": 1.3, "q": 2.0 },
+      { "type": "peak", "frequency": 4600, "gainDb": -1.4, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

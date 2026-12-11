@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Anker-Soundcore-Life-Q30-ANC-on",
+  "eq": {
+    "preampDb": -3.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 140, "gainDb": -12.5, "q": 0.71 },
+      { "type": "peak", "frequency": 142, "gainDb": -1.8, "q": 2.0 },
+      { "type": "peak", "frequency": 230, "gainDb": 1.1, "q": 3.0 },
+      { "type": "peak", "frequency": 500, "gainDb": -6.1, "q": 4.0 },
+      { "type": "peak", "frequency": 700, "gainDb": 2.9, "q": 1.4 },
+      { "type": "peak", "frequency": 2600, "gainDb": -5.0, "q": 1.7 },
+      { "type": "peak", "frequency": 3300, "gainDb": 6.0, "q": 1.0 },
+      { "type": "peak", "frequency": 4450, "gainDb": -1.4, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -9.0, "q": 0.71 }
+    ]
+  }
+}

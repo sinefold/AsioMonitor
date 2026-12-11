@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-K712-Dekoni-Sheepskin-Earpads",
+  "eq": {
+    "preampDb": -7.9,
+    "bands": [
+      { "type": "peak", "frequency": 17, "gainDb": 2.0, "q": 1.5 },
+      { "type": "lowShelf", "frequency": 60, "gainDb": 2.0, "q": 0.6 },
+      { "type": "peak", "frequency": 220, "gainDb": -5.3, "q": 0.75 },
+      { "type": "peak", "frequency": 650, "gainDb": 1.8, "q": 3.0 },
+      { "type": "peak", "frequency": 1320, "gainDb": 2.0, "q": 3.0 },
+      { "type": "peak", "frequency": 2390, "gainDb": -6.8, "q": 1.7 },
+      { "type": "peak", "frequency": 3400, "gainDb": 3.0, "q": 4.0 },
+      { "type": "peak", "frequency": 3700, "gainDb": 8.0, "q": 2.0 },
+      { "type": "peak", "frequency": 5600, "gainDb": -4.6, "q": 6.0 },
+      { "type": "peak", "frequency": 7500, "gainDb": -2.0, "q": 2.0 }
+    ]
+  }
+}

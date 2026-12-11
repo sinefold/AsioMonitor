@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Warwick-Audio-Bravura",
+  "eq": {
+    "preampDb": -6.4,
+    "bands": [
+      { "type": "peak", "frequency": 70, "gainDb": -5.2, "q": 1.8 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 6.5, "q": 0.71 },
+      { "type": "peak", "frequency": 720, "gainDb": -3.3, "q": 1.6 },
+      { "type": "peak", "frequency": 820, "gainDb": 4.0, "q": 2.7 },
+      { "type": "peak", "frequency": 1100, "gainDb": -3.7, "q": 2.0 },
+      { "type": "peak", "frequency": 2000, "gainDb": 2.8, "q": 1.4 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 2.0, "q": 0.35 },
+      { "type": "peak", "frequency": 2550, "gainDb": -1.4, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

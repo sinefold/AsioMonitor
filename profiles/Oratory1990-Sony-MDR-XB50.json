@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-MDR-XB50",
+  "eq": {
+    "preampDb": -6.3,
+    "bands": [
+      { "type": "peak", "frequency": 200, "gainDb": -8.9, "q": 0.4 },
+      { "type": "peak", "frequency": 550, "gainDb": 7.6, "q": 1.0 },
+      { "type": "peak", "frequency": 1000, "gainDb": -0.8, "q": 2.5 },
+      { "type": "peak", "frequency": 1230, "gainDb": -4.5, "q": 1.5 },
+      { "type": "peak", "frequency": 1650, "gainDb": -2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 2950, "gainDb": 7.5, "q": 1.0 },
+      { "type": "peak", "frequency": 5200, "gainDb": -2.9, "q": 6.0 }
+    ]
+  }
+}

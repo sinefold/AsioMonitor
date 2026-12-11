@@ -1,0 +1,14 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Samsung-SM-R190-Galaxy-Buds-Pro",
+  "eq": {
+    "preampDb": -0.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 200, "gainDb": -5.4, "q": 0.3 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.6, "q": 0.7 },
+      { "type": "highShelf", "frequency": 6500, "gainDb": -5.0, "q": 0.71 }
+    ]
+  }
+}

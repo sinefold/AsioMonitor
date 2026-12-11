@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-XBA-N3-oratory1990",
+  "eq": {
+    "preampDb": -2.9,
+    "bands": [
+      { "type": "peak", "frequency": 230, "gainDb": -1.2, "q": 0.6 },
+      { "type": "peak", "frequency": 700, "gainDb": 1.4, "q": 0.6 },
+      { "type": "peak", "frequency": 1330, "gainDb": -3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2200, "gainDb": -1.8, "q": 2.5 },
+      { "type": "peak", "frequency": 3150, "gainDb": 3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 3850, "gainDb": -2.7, "q": 6.0 },
+      { "type": "peak", "frequency": 4950, "gainDb": -1.4, "q": 6.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": 2.7, "q": 1.4 },
+      { "type": "peak", "frequency": 7500, "gainDb": -4.4, "q": 5.0 }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD58X-Jubilee-2",
+  "eq": {
+    "preampDb": -8.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 25, "gainDb": 6.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 4.5, "q": 0.71 },
+      { "type": "peak", "frequency": 160, "gainDb": -3.0, "q": 0.55 },
+      { "type": "peak", "frequency": 1350, "gainDb": -2.2, "q": 1.5 },
+      { "type": "highShelf", "frequency": 1900, "gainDb": 4.5, "q": 0.71 },
+      { "type": "peak", "frequency": 3250, "gainDb": -3.8, "q": 2.1 },
+      { "type": "peak", "frequency": 5400, "gainDb": -7.0, "q": 3.5 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-CX2.00",
+  "eq": {
+    "preampDb": -6.3,
+    "bands": [
+      { "type": "peak", "frequency": 170, "gainDb": -5.0, "q": 0.5 },
+      { "type": "peak", "frequency": 800, "gainDb": 0.5, "q": 1.4 },
+      { "type": "peak", "frequency": 1500, "gainDb": -2.3, "q": 1.2 },
+      { "type": "peak", "frequency": 3700, "gainDb": 7.4, "q": 0.7 },
+      { "type": "peak", "frequency": 6100, "gainDb": 0.0, "q": 5.0 },
+      { "type": "peak", "frequency": 7000, "gainDb": -8.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

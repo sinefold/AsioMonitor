@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Amazon-Echo-Buds",
+  "eq": {
+    "preampDb": -4.4,
+    "bands": [
+      { "type": "peak", "frequency": 75, "gainDb": -4.3, "q": 1.1 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": -2.0, "q": 0.71 },
+      { "type": "peak", "frequency": 145, "gainDb": 6.0, "q": 0.8 },
+      { "type": "peak", "frequency": 420, "gainDb": -0.9, "q": 1.4 },
+      { "type": "peak", "frequency": 1100, "gainDb": -0.6, "q": 2.0 },
+      { "type": "peak", "frequency": 1750, "gainDb": 1.6, "q": 3.5 },
+      { "type": "peak", "frequency": 2350, "gainDb": -2.3, "q": 4.0 },
+      { "type": "peak", "frequency": 5500, "gainDb": 3.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

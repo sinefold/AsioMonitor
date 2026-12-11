@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-MMX150",
+  "eq": {
+    "preampDb": -3.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 115, "gainDb": -1.9, "q": 2.5 },
+      { "type": "lowShelf", "frequency": 180, "gainDb": -9.0, "q": 0.71 },
+      { "type": "peak", "frequency": 220, "gainDb": 6.0, "q": 1.6 },
+      { "type": "peak", "frequency": 1200, "gainDb": 0.8, "q": 0.7 },
+      { "type": "peak", "frequency": 2500, "gainDb": -1.2, "q": 3.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": 4.0, "q": 1.0 },
+      { "type": "peak", "frequency": 6600, "gainDb": -6.5, "q": 2.5 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

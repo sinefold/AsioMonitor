@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Koss-Porta-Pro-Yaxi-earpads-Pads",
+  "eq": {
+    "preampDb": -3.6,
+    "bands": [
+      { "type": "peak", "frequency": 100, "gainDb": -7.2, "q": 0.35 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 700, "gainDb": 0.4, "q": 1.0 },
+      { "type": "peak", "frequency": 4700, "gainDb": -6.7, "q": 4.0 },
+      { "type": "peak", "frequency": 5800, "gainDb": -3.0, "q": 6.0 }
+    ]
+  }
+}

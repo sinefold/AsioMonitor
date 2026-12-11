@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-T1-3rd",
+  "eq": {
+    "preampDb": -8.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 110, "gainDb": -9.7, "q": 0.15 },
+      { "type": "peak", "frequency": 2200, "gainDb": 10.0, "q": 0.9 },
+      { "type": "peak", "frequency": 5650, "gainDb": -5.7, "q": 3.5 },
+      { "type": "peak", "frequency": 7800, "gainDb": -3.7, "q": 6.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 11100, "gainDb": -3.6, "q": 6.0 }
+    ]
+  }
+}

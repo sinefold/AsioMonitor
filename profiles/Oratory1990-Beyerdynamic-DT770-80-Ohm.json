@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-DT770-80-Ohm",
+  "eq": {
+    "preampDb": -3.7,
+    "bands": [
+      { "type": "peak", "frequency": 65, "gainDb": -9.7, "q": 0.35 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 210, "gainDb": 7.8, "q": 1.6 },
+      { "type": "peak", "frequency": 950, "gainDb": -1.0, "q": 3.0 },
+      { "type": "peak", "frequency": 2600, "gainDb": -3.1, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 1.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3700, "gainDb": 5.0, "q": 2.0 },
+      { "type": "peak", "frequency": 4700, "gainDb": -3.0, "q": 4.0 },
+      { "type": "peak", "frequency": 7200, "gainDb": -6.5, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

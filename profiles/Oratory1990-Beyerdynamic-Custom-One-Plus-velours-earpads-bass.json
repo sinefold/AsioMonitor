@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-Custom-One-Plus-velours-earpads-bass",
+  "eq": {
+    "preampDb": -2.3,
+    "bands": [
+      { "type": "peak", "frequency": 48, "gainDb": -6.5, "q": 0.5 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 125, "gainDb": -2.5, "q": 2.0 },
+      { "type": "peak", "frequency": 200, "gainDb": 2.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2600, "gainDb": -2.8, "q": 1.7 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 2.8, "q": 0.71 },
+      { "type": "peak", "frequency": 3900, "gainDb": -1.0, "q": 6.0 },
+      { "type": "peak", "frequency": 5700, "gainDb": -5.0, "q": 4.5 },
+      { "type": "peak", "frequency": 8100, "gainDb": -3.7, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

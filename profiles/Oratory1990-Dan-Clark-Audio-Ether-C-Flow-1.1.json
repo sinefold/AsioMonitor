@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Dan-Clark-Audio-Ether-C-Flow-1.1",
+  "eq": {
+    "preampDb": -5.2,
+    "bands": [
+      { "type": "peak", "frequency": 20, "gainDb": -4.0, "q": 0.4 },
+      { "type": "peak", "frequency": 102, "gainDb": -2.0, "q": 2.4 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 170, "gainDb": 1.7, "q": 2.4 },
+      { "type": "highShelf", "frequency": 1200, "gainDb": 7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 1250, "gainDb": -3.3, "q": 1.4 },
+      { "type": "peak", "frequency": 2950, "gainDb": -3.0, "q": 6.0 },
+      { "type": "peak", "frequency": 3570, "gainDb": -3.3, "q": 6.0 },
+      { "type": "peak", "frequency": 5800, "gainDb": -7.6, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -7.0, "q": 0.71 }
+    ]
+  }
+}

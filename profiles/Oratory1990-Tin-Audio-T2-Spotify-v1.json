@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Tin-Audio-T2-Spotify-v1",
+  "eq": {
+    "preampDb": -5.2,
+    "bands": [
+      { "type": "peak", "frequency": 60, "gainDb": 5.2, "q": 1.0 },
+      { "type": "peak", "frequency": 150, "gainDb": 0.0, "q": 1.0 },
+      { "type": "peak", "frequency": 400, "gainDb": -3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 1000, "gainDb": -1.0, "q": 1.0 },
+      { "type": "peak", "frequency": 2400, "gainDb": 2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 15000, "gainDb": -1.0, "q": 1.0 }
+    ]
+  }
+}

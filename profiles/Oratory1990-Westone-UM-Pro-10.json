@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Westone-UM-Pro-10",
+  "eq": {
+    "preampDb": -7.2,
+    "bands": [
+      { "type": "highShelf", "frequency": 150, "gainDb": -7.5, "q": 0.71 },
+      { "type": "peak", "frequency": 900, "gainDb": 2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 1400, "gainDb": -2.5, "q": 2.0 },
+      { "type": "highShelf", "frequency": 2100, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 4000, "gainDb": -1.0, "q": 3.0 },
+      { "type": "peak", "frequency": 5800, "gainDb": 3.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 6.0, "q": 0.71 },
+      { "type": "peak", "frequency": 19000, "gainDb": -15.0, "q": 3.0 }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audio-Technica-ATH-GDL3-preliminary-setting",
+  "eq": {
+    "preampDb": -11.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 65, "gainDb": -7.3, "q": 0.5 },
+      { "type": "peak", "frequency": 215, "gainDb": -3.8, "q": 0.8 },
+      { "type": "peak", "frequency": 1750, "gainDb": 12.0, "q": 1.4 },
+      { "type": "peak", "frequency": 1000, "gainDb": -2.1, "q": 1.4 },
+      { "type": "peak", "frequency": 6000, "gainDb": -8.4, "q": 2.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -10.0, "q": 0.71 }
+    ]
+  }
+}

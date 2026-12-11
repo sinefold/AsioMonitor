@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Philips-Fidelio-NC1",
+  "eq": {
+    "preampDb": -4.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 120, "gainDb": -4.5, "q": 0.71 },
+      { "type": "peak", "frequency": 200, "gainDb": -3.0, "q": 0.7 },
+      { "type": "peak", "frequency": 1900, "gainDb": 4.1, "q": 0.7 },
+      { "type": "peak", "frequency": 2000, "gainDb": 1.9, "q": 1.6 },
+      { "type": "peak", "frequency": 3900, "gainDb": -6.0, "q": 0.9 },
+      { "type": "peak", "frequency": 6300, "gainDb": -3.4, "q": 6.0 },
+      { "type": "peak", "frequency": 9000, "gainDb": 3.0, "q": 1.0 }
+    ]
+  }
+}

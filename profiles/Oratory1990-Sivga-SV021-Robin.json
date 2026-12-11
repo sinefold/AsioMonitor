@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sivga-SV021-Robin",
+  "eq": {
+    "preampDb": -6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 170, "gainDb": -1.6, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 240, "gainDb": -8.0, "q": 0.71 },
+      { "type": "peak", "frequency": 470, "gainDb": 7.2, "q": 1.1 },
+      { "type": "peak", "frequency": 1100, "gainDb": -3.4, "q": 1.2 },
+      { "type": "peak", "frequency": 2600, "gainDb": -2.5, "q": 4.0 },
+      { "type": "peak", "frequency": 3300, "gainDb": 5.0, "q": 1.0 },
+      { "type": "peak", "frequency": 5400, "gainDb": -2.4, "q": 5.0 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": -5.0, "q": 0.71 }
+    ]
+  }
+}

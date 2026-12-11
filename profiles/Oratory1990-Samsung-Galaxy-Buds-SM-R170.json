@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Samsung-Galaxy-Buds-SM-R170",
+  "eq": {
+    "preampDb": -3.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 3.5, "q": 0.71 },
+      { "type": "peak", "frequency": 150, "gainDb": 1.0, "q": 1.5 },
+      { "type": "peak", "frequency": 260, "gainDb": -1.6, "q": 0.5 },
+      { "type": "peak", "frequency": 730, "gainDb": 0.7, "q": 2.0 },
+      { "type": "peak", "frequency": 1400, "gainDb": -1.2, "q": 2.0 },
+      { "type": "peak", "frequency": 2870, "gainDb": -2.2, "q": 2.3 },
+      { "type": "peak", "frequency": 4100, "gainDb": 2.7, "q": 1.1 },
+      { "type": "peak", "frequency": 6730, "gainDb": -4.7, "q": 2.8 },
+      { "type": "peak", "frequency": 9200, "gainDb": 3.0, "q": 1.0 }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD800",
+  "eq": {
+    "preampDb": -7.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 32, "gainDb": 3.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 100, "gainDb": 4.5, "q": 0.71 },
+      { "type": "peak", "frequency": 210, "gainDb": -2.3, "q": 0.9 },
+      { "type": "peak", "frequency": 1000, "gainDb": -0.9, "q": 1.4 },
+      { "type": "peak", "frequency": 2100, "gainDb": 4.2, "q": 0.9 },
+      { "type": "peak", "frequency": 2600, "gainDb": -1.0, "q": 4.0 },
+      { "type": "peak", "frequency": 5800, "gainDb": -7.2, "q": 3.5 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -0.5, "q": 0.71 },
+      { "type": "peak", "frequency": 11000, "gainDb": -2.0, "q": 6.0 }
+    ]
+  }
+}

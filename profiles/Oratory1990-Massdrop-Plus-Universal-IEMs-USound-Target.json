@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Massdrop-Plus-Universal-IEMs-USound-Target",
+  "eq": {
+    "preampDb": -2,
+    "bands": [
+      { "type": "peak", "frequency": 300, "gainDb": -3.9, "q": 0.5 },
+      { "type": "peak", "frequency": 800, "gainDb": 3.3, "q": 1.5 },
+      { "type": "highShelf", "frequency": 850, "gainDb": -7.0, "q": 0.7 },
+      { "type": "peak", "frequency": 1050, "gainDb": 0.7, "q": 3.0 },
+      { "type": "peak", "frequency": 2300, "gainDb": -0.4, "q": 3.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 4.0, "q": 0.7 },
+      { "type": "peak", "frequency": 3450, "gainDb": 0.9, "q": 3.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": 5.0, "q": 0.7 }
+    ]
+  }
+}

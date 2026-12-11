@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-MDR-EX800",
+  "eq": {
+    "preampDb": -9,
+    "bands": [
+      { "type": "peak", "frequency": 30, "gainDb": 2.0, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 145, "gainDb": 7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 380, "gainDb": -0.7, "q": 1.0 },
+      { "type": "peak", "frequency": 950, "gainDb": 2.8, "q": 1.2 },
+      { "type": "peak", "frequency": 1600, "gainDb": -4.9, "q": 1.0 },
+      { "type": "peak", "frequency": 3700, "gainDb": 10.5, "q": 0.9 },
+      { "type": "peak", "frequency": 5400, "gainDb": -7.5, "q": 4.0 },
+      { "type": "peak", "frequency": 8200, "gainDb": -2.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 6.0, "q": 0.71 }
+    ]
+  }
+}

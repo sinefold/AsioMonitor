@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Raal-SR1a",
+  "eq": {
+    "preampDb": -11.2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 6.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 200, "gainDb": -1.5, "q": 1.0 },
+      { "type": "peak", "frequency": 1900, "gainDb": -6.0, "q": 1.7 },
+      { "type": "peak", "frequency": 3300, "gainDb": -1.0, "q": 6.0 },
+      { "type": "peak", "frequency": 3780, "gainDb": -3.5, "q": 6.0 },
+      { "type": "peak", "frequency": 4200, "gainDb": 4.0, "q": 1.2 },
+      { "type": "peak", "frequency": 5200, "gainDb": -0.7, "q": 3.0 },
+      { "type": "peak", "frequency": 5700, "gainDb": -3.1, "q": 2.4 },
+      { "type": "highShelf", "frequency": 12000, "gainDb": 3.0, "q": 0.71 }
+    ]
+  }
+}

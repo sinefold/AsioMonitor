@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Modhouse-Tungsten-double-sided-perforated-earpads-hybrid",
+  "eq": {
+    "preampDb": -5.5,
+    "bands": [
+      { "type": "peak", "frequency": 75, "gainDb": -1.0, "q": 1.4 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 200, "gainDb": -1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 1600, "gainDb": 3.0, "q": 1.5 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3000, "gainDb": -2.7, "q": 3.0 },
+      { "type": "peak", "frequency": 5500, "gainDb": -2.4, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

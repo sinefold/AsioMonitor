@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-DT770-Dekoni-Hybrid-Earpads",
+  "eq": {
+    "preampDb": -9.3,
+    "bands": [
+      { "type": "peak", "frequency": 48, "gainDb": -3.9, "q": 0.5 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 210, "gainDb": 9.7, "q": 1.0 },
+      { "type": "highShelf", "frequency": 1600, "gainDb": 6.5, "q": 0.71 },
+      { "type": "peak", "frequency": 2650, "gainDb": -4.8, "q": 1.6 },
+      { "type": "peak", "frequency": 4200, "gainDb": 3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 5450, "gainDb": -7.6, "q": 4.0 },
+      { "type": "peak", "frequency": 6250, "gainDb": -2.1, "q": 5.0 },
+      { "type": "peak", "frequency": 8400, "gainDb": -4.6, "q": 5.5 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -10.0, "q": 0.71 }
+    ]
+  }
+}

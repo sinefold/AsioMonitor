@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-ULT-Wear-ANC-on",
+  "eq": {
+    "preampDb": -6.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 43, "gainDb": -6.8, "q": 0.7 },
+      { "type": "peak", "frequency": 105, "gainDb": -8.5, "q": 1.0 },
+      { "type": "peak", "frequency": 190, "gainDb": -1.7, "q": 1.9 },
+      { "type": "peak", "frequency": 360, "gainDb": 1.1, "q": 2.0 },
+      { "type": "peak", "frequency": 650, "gainDb": -1.2, "q": 3.0 },
+      { "type": "highShelf", "frequency": 1000, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1280, "gainDb": -1.5, "q": 5.0 },
+      { "type": "peak", "frequency": 4500, "gainDb": 2.0, "q": 2.0 },
+      { "type": "peak", "frequency": 5800, "gainDb": -3.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": -5.0, "q": 0.71 }
+    ]
+  }
+}

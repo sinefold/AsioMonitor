@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Jabra-Elite-75t-oratory1990-target",
+  "eq": {
+    "preampDb": -6.9,
+    "bands": [
+      { "type": "peak", "frequency": 57, "gainDb": -2.5, "q": 1.4 },
+      { "type": "lowShelf", "frequency": 92, "gainDb": -10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 160, "gainDb": 6.0, "q": 1.0 },
+      { "type": "peak", "frequency": 350, "gainDb": -1.5, "q": 1.8 },
+      { "type": "peak", "frequency": 900, "gainDb": 2.5, "q": 2.0 },
+      { "type": "lowShelf", "frequency": 1000, "gainDb": 2.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1260, "gainDb": -6.0, "q": 0.6 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.1, "q": 2.0 },
+      { "type": "peak", "frequency": 3800, "gainDb": 2.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 8500, "gainDb": -5.0, "q": 0.71 }
+    ]
+  }
+}

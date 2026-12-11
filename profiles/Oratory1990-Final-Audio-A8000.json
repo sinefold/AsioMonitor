@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Final-Audio-A8000",
+  "eq": {
+    "preampDb": -3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 180, "gainDb": -2.2, "q": 0.6 },
+      { "type": "peak", "frequency": 800, "gainDb": 1.4, "q": 1.0 },
+      { "type": "peak", "frequency": 1400, "gainDb": -0.9, "q": 2.0 },
+      { "type": "peak", "frequency": 2280, "gainDb": -5.0, "q": 1.4 },
+      { "type": "peak", "frequency": 3500, "gainDb": 5.5, "q": 1.2 },
+      { "type": "peak", "frequency": 5300, "gainDb": -5.7, "q": 3.3 },
+      { "type": "peak", "frequency": 7500, "gainDb": -1.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 2.0, "q": 0.71 }
+    ]
+  }
+}

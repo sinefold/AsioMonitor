@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD650-10-Band-Graphic-EQ",
+  "eq": {
+    "preampDb": -8.6,
+    "bands": [
+      { "type": "peak", "frequency": 31.5, "gainDb": 7.9, "q": 1.41 },
+      { "type": "peak", "frequency": 63, "gainDb": 3.9, "q": 1.41 },
+      { "type": "peak", "frequency": 125, "gainDb": -0.8, "q": 1.41 },
+      { "type": "peak", "frequency": 250, "gainDb": -1.9, "q": 1.41 },
+      { "type": "peak", "frequency": 500, "gainDb": 0.0, "q": 1.41 },
+      { "type": "peak", "frequency": 1000, "gainDb": -0.4, "q": 1.41 },
+      { "type": "peak", "frequency": 2000, "gainDb": 1.6, "q": 1.41 },
+      { "type": "peak", "frequency": 4000, "gainDb": 2.6, "q": 1.41 },
+      { "type": "peak", "frequency": 8000, "gainDb": 2.0, "q": 1.41 },
+      { "type": "peak", "frequency": 16000, "gainDb": 0.0, "q": 1.41 }
+    ]
+  }
+}

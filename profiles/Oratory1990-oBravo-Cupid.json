@@ -1,0 +1,14 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-oBravo-Cupid",
+  "eq": {
+    "preampDb": -2.5,
+    "bands": [
+      { "type": "peak", "frequency": 250, "gainDb": -1.6, "q": 1.0 },
+      { "type": "peak", "frequency": 800, "gainDb": 2.7, "q": 1.0 },
+      { "type": "peak", "frequency": 2750, "gainDb": -3.2, "q": 2.5 },
+      { "type": "peak", "frequency": 4330, "gainDb": -5.4, "q": 3.8 }
+    ]
+  }
+}

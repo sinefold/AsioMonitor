@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Final-Audio-Heaven-IV-oratory-target",
+  "eq": {
+    "preampDb": -4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 300, "gainDb": -4.0, "q": 0.6 },
+      { "type": "peak", "frequency": 1350, "gainDb": -1.8, "q": 2.0 },
+      { "type": "highShelf", "frequency": 1800, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3050, "gainDb": -4.4, "q": 2.5 },
+      { "type": "peak", "frequency": 6300, "gainDb": -2.3, "q": 4.0 },
+      { "type": "peak", "frequency": 8300, "gainDb": -3.0, "q": 4.0 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fiio-FT1",
+  "eq": {
+    "preampDb": -1.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 90, "gainDb": -10.6, "q": 0.48 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 130, "gainDb": -2.7, "q": 1.0 },
+      { "type": "peak", "frequency": 650, "gainDb": -0.6, "q": 6.0 },
+      { "type": "peak", "frequency": 1140, "gainDb": -1.5, "q": 2.0 },
+      { "type": "peak", "frequency": 1840, "gainDb": -3.5, "q": 1.8 },
+      { "type": "peak", "frequency": 2850, "gainDb": -1.7, "q": 3.5 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 5.0, "q": 0.4 },
+      { "type": "peak", "frequency": 5180, "gainDb": -7.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -10.0, "q": 0.71 }
+    ]
+  }
+}

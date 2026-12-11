@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Ikko-OH-1-2",
+  "eq": {
+    "preampDb": -1.9,
+    "bands": [
+      { "type": "peak", "frequency": 33, "gainDb": 0.5, "q": 1.2 },
+      { "type": "peak", "frequency": 210, "gainDb": -3.8, "q": 0.5 },
+      { "type": "highShelf", "frequency": 300, "gainDb": 1.9, "q": 0.7 },
+      { "type": "peak", "frequency": 900, "gainDb": 0.7, "q": 2.5 },
+      { "type": "peak", "frequency": 1200, "gainDb": -0.6, "q": 2.0 },
+      { "type": "peak", "frequency": 2000, "gainDb": -3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 4400, "gainDb": -2.9, "q": 3.5 },
+      { "type": "peak", "frequency": 5000, "gainDb": -1.7, "q": 8.0 }
+    ]
+  }
+}

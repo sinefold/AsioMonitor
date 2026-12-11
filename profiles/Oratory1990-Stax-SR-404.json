@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Stax-SR-404",
+  "eq": {
+    "preampDb": -2.5,
+    "bands": [
+      { "type": "peak", "frequency": 75, "gainDb": -4.0, "q": 2.0 },
+      { "type": "peak", "frequency": 1500, "gainDb": -5.7, "q": 1.41 },
+      { "type": "peak", "frequency": 1950, "gainDb": -0.6, "q": 5.0 },
+      { "type": "peak", "frequency": 3320, "gainDb": -1.7, "q": 3.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": 3.0, "q": 1.5 },
+      { "type": "peak", "frequency": 5900, "gainDb": -8.5, "q": 3.5 },
+      { "type": "peak", "frequency": 7000, "gainDb": 4.0, "q": 1.0 },
+      { "type": "peak", "frequency": 10500, "gainDb": -7.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 16000, "gainDb": -4.0, "q": 0.7 }
+    ]
+  }
+}

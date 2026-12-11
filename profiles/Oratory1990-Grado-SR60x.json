@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Grado-SR60x",
+  "eq": {
+    "preampDb": -5.1,
+    "bands": [
+      { "type": "peak", "frequency": 80, "gainDb": -2.0, "q": 0.5 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1600, "gainDb": 3.0, "q": 1.8 },
+      { "type": "peak", "frequency": 2000, "gainDb": -11.4, "q": 2.0 },
+      { "type": "peak", "frequency": 3700, "gainDb": 2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 4400, "gainDb": -7.2, "q": 3.5 },
+      { "type": "peak", "frequency": 8500, "gainDb": -2.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

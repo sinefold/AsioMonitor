@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fiio-FT7-Leather-earpads",
+  "eq": {
+    "preampDb": -5.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 115, "gainDb": 5.5, "q": 0.68 },
+      { "type": "peak", "frequency": 210, "gainDb": -0.8, "q": 2.0 },
+      { "type": "peak", "frequency": 290, "gainDb": 1.6, "q": 1.4 },
+      { "type": "peak", "frequency": 580, "gainDb": 1.5, "q": 1.4 },
+      { "type": "peak", "frequency": 1100, "gainDb": -1.9, "q": 2.6 },
+      { "type": "peak", "frequency": 2100, "gainDb": 4.0, "q": 1.6 },
+      { "type": "peak", "frequency": 3000, "gainDb": -2.1, "q": 3.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 1.0, "q": 0.35 },
+      { "type": "peak", "frequency": 5140, "gainDb": 4.8, "q": 1.4 },
+      { "type": "peak", "frequency": 11000, "gainDb": -4.0, "q": 1.4 }
+    ]
+  }
+}

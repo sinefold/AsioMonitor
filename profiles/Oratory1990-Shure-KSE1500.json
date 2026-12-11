@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shure-KSE1500",
+  "eq": {
+    "preampDb": -9.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 55, "gainDb": 3.0, "q": 0.7 },
+      { "type": "peak", "frequency": 200, "gainDb": -2.2, "q": 0.75 },
+      { "type": "peak", "frequency": 650, "gainDb": 1.9, "q": 0.8 },
+      { "type": "peak", "frequency": 1950, "gainDb": -10.0, "q": 0.85 },
+      { "type": "peak", "frequency": 4000, "gainDb": 12.0, "q": 0.5 },
+      { "type": "peak", "frequency": 3000, "gainDb": 2.4, "q": 2.0 },
+      { "type": "peak", "frequency": 9500, "gainDb": -12.0, "q": 3.0 },
+      { "type": "peak", "frequency": 11000, "gainDb": -6.0, "q": 4.0 }
+    ]
+  }
+}

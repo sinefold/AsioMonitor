@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sash-Tres-45-leather-earpads-closed-back",
+  "eq": {
+    "preampDb": -5.4,
+    "bands": [
+      { "type": "peak", "frequency": 85, "gainDb": -3.5, "q": 1.1 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 360, "gainDb": 0.9, "q": 2.0 },
+      { "type": "peak", "frequency": 670, "gainDb": -2.5, "q": 2.4 },
+      { "type": "peak", "frequency": 800, "gainDb": 3.0, "q": 1.4 },
+      { "type": "peak", "frequency": 1450, "gainDb": -1.8, "q": 5.0 },
+      { "type": "peak", "frequency": 2500, "gainDb": -6.0, "q": 0.7 },
+      { "type": "peak", "frequency": 7000, "gainDb": -3.2, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -7.0, "q": 0.71 }
+    ]
+  }
+}

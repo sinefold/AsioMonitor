@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Etymotic-Research-ER-4SR",
+  "eq": {
+    "preampDb": -10,
+    "bands": [
+      { "type": "lowShelf", "frequency": 155, "gainDb": 10.0, "q": 0.7 },
+      { "type": "peak", "frequency": 810, "gainDb": 0.8, "q": 2.0 },
+      { "type": "peak", "frequency": 1450, "gainDb": -2.9, "q": 1.5 },
+      { "type": "peak", "frequency": 2500, "gainDb": -4.0, "q": 1.5 },
+      { "type": "peak", "frequency": 4800, "gainDb": -1.4, "q": 2.0 },
+      { "type": "peak", "frequency": 7300, "gainDb": 7.0, "q": 1.5 },
+      { "type": "peak", "frequency": 9700, "gainDb": -3.3, "q": 3.0 }
+    ]
+  }
+}

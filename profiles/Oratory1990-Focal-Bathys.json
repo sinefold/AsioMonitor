@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Focal-Bathys",
+  "eq": {
+    "preampDb": -5.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 430, "gainDb": -2.0, "q": 1.2 },
+      { "type": "peak", "frequency": 910, "gainDb": 7.7, "q": 1.4 },
+      { "type": "peak", "frequency": 1150, "gainDb": -4.6, "q": 2.0 },
+      { "type": "peak", "frequency": 2850, "gainDb": -1.5, "q": 6.0 },
+      { "type": "peak", "frequency": 3250, "gainDb": -1.5, "q": 6.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": 4.5, "q": 0.7 },
+      { "type": "peak", "frequency": 4350, "gainDb": -1.0, "q": 5.0 },
+      { "type": "peak", "frequency": 5750, "gainDb": -1.5, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

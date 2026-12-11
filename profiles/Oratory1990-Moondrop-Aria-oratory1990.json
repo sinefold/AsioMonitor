@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-Aria-oratory1990",
+  "eq": {
+    "preampDb": -1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 290, "gainDb": -0.7, "q": 1.0 },
+      { "type": "peak", "frequency": 800, "gainDb": 1.2, "q": 1.0 },
+      { "type": "peak", "frequency": 1420, "gainDb": -2.9, "q": 1.3 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

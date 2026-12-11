@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Hifiman-HE1000-stealth",
+  "eq": {
+    "preampDb": -5.2,
+    "bands": [
+      { "type": "peak", "frequency": 70, "gainDb": -2.3, "q": 0.4 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 710, "gainDb": 1.2, "q": 1.1 },
+      { "type": "peak", "frequency": 1000, "gainDb": -2.0, "q": 1.8 },
+      { "type": "peak", "frequency": 1950, "gainDb": 6.6, "q": 1.4 },
+      { "type": "peak", "frequency": 2900, "gainDb": -4.9, "q": 2.0 },
+      { "type": "peak", "frequency": 5200, "gainDb": -1.6, "q": 5.0 },
+      { "type": "peak", "frequency": 7900, "gainDb": -2.5, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shure-SE215-USound-Target",
+  "eq": {
+    "preampDb": -5.1,
+    "bands": [
+      { "type": "peak", "frequency": 90, "gainDb": 0.9, "q": 1.0 },
+      { "type": "peak", "frequency": 255, "gainDb": -3.8, "q": 0.8 },
+      { "type": "peak", "frequency": 830, "gainDb": 1.7, "q": 1.4 },
+      { "type": "peak", "frequency": 2250, "gainDb": -3.8, "q": 1.7 },
+      { "type": "peak", "frequency": 3400, "gainDb": 3.6, "q": 2.0 },
+      { "type": "peak", "frequency": 4925, "gainDb": -6.7, "q": 4.5 },
+      { "type": "peak", "frequency": 6700, "gainDb": 5.5, "q": 2.5 }
+    ]
+  }
+}

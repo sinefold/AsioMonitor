@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-DT770-32-Ohm",
+  "eq": {
+    "preampDb": -4.3,
+    "bands": [
+      { "type": "peak", "frequency": 46, "gainDb": -10.0, "q": 0.35 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 215, "gainDb": 5.5, "q": 1.8 },
+      { "type": "peak", "frequency": 700, "gainDb": 0.6, "q": 1.0 },
+      { "type": "peak", "frequency": 970, "gainDb": -0.6, "q": 4.0 },
+      { "type": "peak", "frequency": 2550, "gainDb": -4.8, "q": 1.7 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 1.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3650, "gainDb": 6.0, "q": 1.5 },
+      { "type": "peak", "frequency": 8500, "gainDb": -6.5, "q": 1.7 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -5.0, "q": 0.71 }
+    ]
+  }
+}

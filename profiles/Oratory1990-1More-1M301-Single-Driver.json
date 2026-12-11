@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-1More-1M301-Single-Driver",
+  "eq": {
+    "preampDb": -6.9,
+    "bands": [
+      { "type": "peak", "frequency": 80, "gainDb": -9.6, "q": 0.4 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 300, "gainDb": -2.5, "q": 1.0 },
+      { "type": "peak", "frequency": 2100, "gainDb": 2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 3200, "gainDb": -4.0, "q": 2.5 },
+      { "type": "peak", "frequency": 5200, "gainDb": -6.7, "q": 2.8 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

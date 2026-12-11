@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Apple-AirPods-Max-ANC-on-or-Transparency-mode",
+  "eq": {
+    "preampDb": -4,
+    "bands": [
+      { "type": "peak", "frequency": 17, "gainDb": -2.8, "q": 0.8 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 210, "gainDb": -1.5, "q": 1.5 },
+      { "type": "peak", "frequency": 1200, "gainDb": -2.4, "q": 1.4 },
+      { "type": "highShelf", "frequency": 1300, "gainDb": 4.5, "q": 0.71 },
+      { "type": "peak", "frequency": 2900, "gainDb": -0.8, "q": 5.0 },
+      { "type": "peak", "frequency": 4920, "gainDb": -2.5, "q": 6.0 },
+      { "type": "peak", "frequency": 6300, "gainDb": -1.0, "q": 6.0 },
+      { "type": "peak", "frequency": 8450, "gainDb": -2.0, "q": 7.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -9.0, "q": 0.71 }
+    ]
+  }
+}

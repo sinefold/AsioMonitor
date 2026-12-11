@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-Momentum-3-Wireless",
+  "eq": {
+    "preampDb": -0.8,
+    "bands": [
+      { "type": "peak", "frequency": 40, "gainDb": -9.5, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 115, "gainDb": -6.4, "q": 1.0 },
+      { "type": "peak", "frequency": 320, "gainDb": -1.5, "q": 2.0 },
+      { "type": "peak", "frequency": 520, "gainDb": 1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 1250, "gainDb": 1.2, "q": 1.5 },
+      { "type": "peak", "frequency": 2400, "gainDb": -3.8, "q": 1.0 },
+      { "type": "peak", "frequency": 6400, "gainDb": -4.5, "q": 3.0 },
+      { "type": "peak", "frequency": 8400, "gainDb": -2.8, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-XBA-H3-USound-Target",
+  "eq": {
+    "preampDb": -8.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 150, "gainDb": 6.2, "q": 0.7 },
+      { "type": "peak", "frequency": 720, "gainDb": 3.5, "q": 0.7 },
+      { "type": "peak", "frequency": 1450, "gainDb": -1.2, "q": 1.8 },
+      { "type": "peak", "frequency": 2650, "gainDb": 8.3, "q": 2.0 },
+      { "type": "peak", "frequency": 3300, "gainDb": -1.4, "q": 6.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": 1.0, "q": 6.0 },
+      { "type": "peak", "frequency": 4750, "gainDb": -3.9, "q": 5.0 },
+      { "type": "peak", "frequency": 6700, "gainDb": 7.1, "q": 2.5 },
+      { "type": "peak", "frequency": 8200, "gainDb": 1.8, "q": 7.0 },
+      { "type": "peak", "frequency": 10500, "gainDb": -4.3, "q": 3.0 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audeze-LCD-X-2021-revision",
+  "eq": {
+    "preampDb": -9.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 30, "gainDb": 3.0, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 220, "gainDb": -0.7, "q": 1.4 },
+      { "type": "peak", "frequency": 790, "gainDb": -2.0, "q": 2.4 },
+      { "type": "peak", "frequency": 1400, "gainDb": -1.3, "q": 3.0 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 7.0, "q": 0.35 },
+      { "type": "peak", "frequency": 2780, "gainDb": -3.3, "q": 2.7 },
+      { "type": "peak", "frequency": 3800, "gainDb": 6.5, "q": 1.0 },
+      { "type": "peak", "frequency": 5650, "gainDb": -5.5, "q": 3.5 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -7.0, "q": 0.71 }
+    ]
+  }
+}

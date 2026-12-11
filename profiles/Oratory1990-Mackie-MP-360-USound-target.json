@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Mackie-MP-360-USound-target",
+  "eq": {
+    "preampDb": -5.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 90, "gainDb": 2.5, "q": 0.71 },
+      { "type": "peak", "frequency": 350, "gainDb": -5.0, "q": 0.7 },
+      { "type": "peak", "frequency": 1440, "gainDb": -6.1, "q": 1.0 },
+      { "type": "peak", "frequency": 2750, "gainDb": 8.0, "q": 1.0 },
+      { "type": "peak", "frequency": 6700, "gainDb": -3.0, "q": 5.0 },
+      { "type": "peak", "frequency": 7600, "gainDb": -4.0, "q": 5.0 }
+    ]
+  }
+}

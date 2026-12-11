@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-B-O-H9i",
+  "eq": {
+    "preampDb": -8.1,
+    "bands": [
+      { "type": "peak", "frequency": 22.5, "gainDb": -10.0, "q": 1.1 },
+      { "type": "peak", "frequency": 350, "gainDb": 1.9, "q": 2.0 },
+      { "type": "peak", "frequency": 470, "gainDb": 1.0, "q": 3.0 },
+      { "type": "peak", "frequency": 600, "gainDb": 1.8, "q": 2.0 },
+      { "type": "peak", "frequency": 1420, "gainDb": -13.4, "q": 1.9 },
+      { "type": "peak", "frequency": 2120, "gainDb": 3.5, "q": 2.0 },
+      { "type": "peak", "frequency": 3350, "gainDb": -8.0, "q": 2.2 },
+      { "type": "peak", "frequency": 6000, "gainDb": 10.0, "q": 0.3 },
+      { "type": "peak", "frequency": 8700, "gainDb": -10.0, "q": 5.0 },
+      { "type": "peak", "frequency": 10500, "gainDb": -10.0, "q": 4.5 }
+    ]
+  }
+}

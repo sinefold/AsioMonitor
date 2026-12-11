@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Focal-Celestee",
+  "eq": {
+    "preampDb": -4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 43, "gainDb": -6.5, "q": 0.71 },
+      { "type": "peak", "frequency": 90, "gainDb": -5.7, "q": 1.4 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 240, "gainDb": 1.5, "q": 1.1 },
+      { "type": "peak", "frequency": 1070, "gainDb": -1.7, "q": 1.1 },
+      { "type": "peak", "frequency": 2900, "gainDb": -1.5, "q": 3.0 },
+      { "type": "highShelf", "frequency": 4000, "gainDb": 7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 5800, "gainDb": -3.7, "q": 5.0 },
+      { "type": "peak", "frequency": 8100, "gainDb": -5.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -6.0, "q": 0.71 }
+    ]
+  }
+}

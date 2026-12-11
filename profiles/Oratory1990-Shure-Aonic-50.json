@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shure-Aonic-50",
+  "eq": {
+    "preampDb": -5.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 128, "gainDb": -7.3, "q": 1.0 },
+      { "type": "peak", "frequency": 500, "gainDb": 3.5, "q": 0.9 },
+      { "type": "peak", "frequency": 1900, "gainDb": -2.5, "q": 2.5 },
+      { "type": "peak", "frequency": 3000, "gainDb": -5.4, "q": 3.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": 2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 4650, "gainDb": -3.0, "q": 5.0 },
+      { "type": "peak", "frequency": 5500, "gainDb": -5.4, "q": 2.3 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

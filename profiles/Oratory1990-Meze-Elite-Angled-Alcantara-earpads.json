@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Meze-Elite-Angled-Alcantara-earpads",
+  "eq": {
+    "preampDb": -12.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 36, "gainDb": 8.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 200, "gainDb": -1.9, "q": 0.7 },
+      { "type": "peak", "frequency": 410, "gainDb": 2.7, "q": 2.0 },
+      { "type": "peak", "frequency": 1950, "gainDb": 5.8, "q": 1.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3700, "gainDb": -2.4, "q": 2.0 },
+      { "type": "peak", "frequency": 5300, "gainDb": -2.3, "q": 3.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -7.0, "q": 0.71 }
+    ]
+  }
+}

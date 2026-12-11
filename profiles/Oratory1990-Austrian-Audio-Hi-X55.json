@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Austrian-Audio-Hi-X55",
+  "eq": {
+    "preampDb": -4.4,
+    "bands": [
+      { "type": "peak", "frequency": 15, "gainDb": -6.0, "q": 0.6 },
+      { "type": "peak", "frequency": 70, "gainDb": 1.9, "q": 1.6 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 129, "gainDb": -7.7, "q": 0.7 },
+      { "type": "peak", "frequency": 470, "gainDb": 3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 1250, "gainDb": -6.0, "q": 1.4 },
+      { "type": "peak", "frequency": 3000, "gainDb": 5.0, "q": 1.4 },
+      { "type": "peak", "frequency": 6850, "gainDb": -2.9, "q": 6.0 },
+      { "type": "peak", "frequency": 7500, "gainDb": -2.1, "q": 6.0 },
+      { "type": "peak", "frequency": 10400, "gainDb": -5.0, "q": 5.0 }
+    ]
+  }
+}

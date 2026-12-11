@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-K361",
+  "eq": {
+    "preampDb": -2.6,
+    "bands": [
+      { "type": "peak", "frequency": 36, "gainDb": -9.1, "q": 0.48 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 140, "gainDb": -2.8, "q": 1.4 },
+      { "type": "peak", "frequency": 350, "gainDb": 0.8, "q": 1.4 },
+      { "type": "peak", "frequency": 1300, "gainDb": -1.8, "q": 0.8 },
+      { "type": "peak", "frequency": 2800, "gainDb": -2.3, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 3.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3800, "gainDb": 2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 6050, "gainDb": -3.3, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

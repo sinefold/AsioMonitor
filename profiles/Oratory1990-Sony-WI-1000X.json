@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-WI-1000X",
+  "eq": {
+    "preampDb": -4.4,
+    "bands": [
+      { "type": "peak", "frequency": 200, "gainDb": -4.6, "q": 0.6 },
+      { "type": "highShelf", "frequency": 1000, "gainDb": 5.0, "q": 0.7 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.1, "q": 6.0 },
+      { "type": "peak", "frequency": 3950, "gainDb": -2.1, "q": 5.0 },
+      { "type": "peak", "frequency": 5475, "gainDb": -2.6, "q": 6.0 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": -8.0, "q": 0.7 },
+      { "type": "peak", "frequency": 7700, "gainDb": -3.3, "q": 7.0 }
+    ]
+  }
+}

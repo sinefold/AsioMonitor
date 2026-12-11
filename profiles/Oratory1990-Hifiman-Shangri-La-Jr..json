@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Hifiman-Shangri-La-Jr.",
+  "eq": {
+    "preampDb": -8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 49, "gainDb": 2.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 500, "gainDb": 0.6, "q": 1.4 },
+      { "type": "peak", "frequency": 1950, "gainDb": 5.0, "q": 1.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": -2.8, "q": 2.5 },
+      { "type": "peak", "frequency": 4500, "gainDb": -1.2, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 11000, "gainDb": -4.0, "q": 6.0 }
+    ]
+  }
+}

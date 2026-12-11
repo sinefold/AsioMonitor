@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-PULSE-Elite",
+  "eq": {
+    "preampDb": -2.9,
+    "bands": [
+      { "type": "peak", "frequency": 73, "gainDb": -4.3, "q": 2.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 200, "gainDb": -2.5, "q": 0.71 },
+      { "type": "peak", "frequency": 500, "gainDb": 2.1, "q": 2.0 },
+      { "type": "peak", "frequency": 2200, "gainDb": -2.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 12000, "gainDb": -10.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fostex-TH-X00-Mahogany",
+  "eq": {
+    "preampDb": -8.3,
+    "bands": [
+      { "type": "peak", "frequency": 200, "gainDb": -2.1, "q": 1.0 },
+      { "type": "highShelf", "frequency": 600, "gainDb": -4.0, "q": 1.0 },
+      { "type": "peak", "frequency": 800, "gainDb": -1.5, "q": 4.0 },
+      { "type": "peak", "frequency": 2200, "gainDb": -1.7, "q": 1.5 },
+      { "type": "peak", "frequency": 4000, "gainDb": 10.0, "q": 1.5 },
+      { "type": "peak", "frequency": 4200, "gainDb": 3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": -2.9, "q": 5.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": -6.9, "q": 5.0 }
+    ]
+  }
+}

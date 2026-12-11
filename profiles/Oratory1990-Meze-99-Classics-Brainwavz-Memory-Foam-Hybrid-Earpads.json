@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Meze-99-Classics-Brainwavz-Memory-Foam-Hybrid-Earpads",
+  "eq": {
+    "preampDb": -6.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 28, "gainDb": 4.5, "q": 0.7 },
+      { "type": "peak", "frequency": 180, "gainDb": -0.9, "q": 2.0 },
+      { "type": "lowShelf", "frequency": 250, "gainDb": -2.0, "q": 0.7 },
+      { "type": "peak", "frequency": 348, "gainDb": 7.0, "q": 1.7 },
+      { "type": "peak", "frequency": 580, "gainDb": -1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2800, "gainDb": -2.4, "q": 2.0 },
+      { "type": "peak", "frequency": 3900, "gainDb": 2.0, "q": 4.0 },
+      { "type": "peak", "frequency": 5800, "gainDb": -8.1, "q": 2.0 },
+      { "type": "peak", "frequency": 8450, "gainDb": -6.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -1.0, "q": 0.7 }
+    ]
+  }
+}

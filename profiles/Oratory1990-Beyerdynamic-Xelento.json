@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-Xelento",
+  "eq": {
+    "preampDb": -2.9,
+    "bands": [
+      { "type": "peak", "frequency": 35, "gainDb": -2.3, "q": 0.8 },
+      { "type": "peak", "frequency": 210, "gainDb": -3.2, "q": 0.6 },
+      { "type": "peak", "frequency": 830, "gainDb": 2.9, "q": 0.9 },
+      { "type": "peak", "frequency": 1380, "gainDb": -2.3, "q": 1.7 },
+      { "type": "peak", "frequency": 3450, "gainDb": 3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 5150, "gainDb": -4.4, "q": 5.0 },
+      { "type": "peak", "frequency": 8100, "gainDb": -4.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": 2.0, "q": 0.71 }
+    ]
+  }
+}

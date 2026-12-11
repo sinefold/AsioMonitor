@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Tripowin-Olina-oratory1990",
+  "eq": {
+    "preampDb": -2.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 160, "gainDb": 2.5, "q": 0.71 },
+      { "type": "peak", "frequency": 790, "gainDb": 2.0, "q": 0.8 },
+      { "type": "peak", "frequency": 1400, "gainDb": -2.7, "q": 1.5 },
+      { "type": "peak", "frequency": 2450, "gainDb": -2.0, "q": 2.0 },
+      { "type": "peak", "frequency": 5200, "gainDb": -2.0, "q": 4.0 }
+    ]
+  }
+}

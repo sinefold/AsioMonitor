@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Superlux-HD681-velours-earpads",
+  "eq": {
+    "preampDb": -5.4,
+    "bands": [
+      { "type": "peak", "frequency": 63, "gainDb": -2.0, "q": 1.4 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 480, "gainDb": 2.7, "q": 1.0 },
+      { "type": "peak", "frequency": 1000, "gainDb": -1.7, "q": 2.5 },
+      { "type": "peak", "frequency": 2400, "gainDb": -2.9, "q": 2.2 },
+      { "type": "peak", "frequency": 4800, "gainDb": -6.9, "q": 5.0 },
+      { "type": "peak", "frequency": 5700, "gainDb": -2.4, "q": 4.0 },
+      { "type": "highShelf", "frequency": 7900, "gainDb": -4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 8000, "gainDb": -3.6, "q": 4.0 }
+    ]
+  }
+}

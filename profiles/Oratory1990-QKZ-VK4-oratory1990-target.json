@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-QKZ-VK4-oratory1990-target",
+  "eq": {
+    "preampDb": -1,
+    "bands": [
+      { "type": "peak", "frequency": 20, "gainDb": -3.0, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 125, "gainDb": 0.1, "q": 0.71 },
+      { "type": "peak", "frequency": 800, "gainDb": 0.8, "q": 1.4 },
+      { "type": "peak", "frequency": 1410, "gainDb": -2.2, "q": 1.3 },
+      { "type": "peak", "frequency": 2700, "gainDb": 1.7, "q": 1.5 },
+      { "type": "peak", "frequency": 4300, "gainDb": -2.0, "q": 2.6 },
+      { "type": "peak", "frequency": 8000, "gainDb": -3.0, "q": 3.0 }
+    ]
+  }
+}

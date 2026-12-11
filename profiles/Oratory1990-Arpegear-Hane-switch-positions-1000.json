@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Arpegear-Hane-switch-positions-1000",
+  "eq": {
+    "preampDb": -3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 150, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 150, "gainDb": 0.0, "q": 1.2 },
+      { "type": "peak", "frequency": 800, "gainDb": 1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 1420, "gainDb": -3.1, "q": 1.4 },
+      { "type": "peak", "frequency": 2600, "gainDb": -2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 4900, "gainDb": -1.6, "q": 3.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

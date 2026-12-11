@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Hifiman-HE5XX",
+  "eq": {
+    "preampDb": -10.8,
+    "bands": [
+      { "type": "peak", "frequency": 25, "gainDb": 5.3, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 470, "gainDb": -1.0, "q": 4.0 },
+      { "type": "peak", "frequency": 530, "gainDb": 1.8, "q": 1.2 },
+      { "type": "highShelf", "frequency": 800, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 910, "gainDb": -3.4, "q": 3.0 },
+      { "type": "peak", "frequency": 1300, "gainDb": -3.3, "q": 3.0 },
+      { "type": "peak", "frequency": 5400, "gainDb": -4.8, "q": 4.5 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -7.0, "q": 0.71 }
+    ]
+  }
+}

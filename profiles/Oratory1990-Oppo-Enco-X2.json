@@ -1,0 +1,14 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Oppo-Enco-X2",
+  "eq": {
+    "preampDb": -7.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 125, "gainDb": 3.5, "q": 1.4 },
+      { "type": "peak", "frequency": 275, "gainDb": -5.6, "q": 0.6 },
+      { "type": "peak", "frequency": 2200, "gainDb": 7.8, "q": 0.9 }
+    ]
+  }
+}

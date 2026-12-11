@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Ludos-Ultra-USound-Target",
+  "eq": {
+    "preampDb": -1.5,
+    "bands": [
+      { "type": "peak", "frequency": 20, "gainDb": -2.9, "q": 0.6 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 0.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 440, "gainDb": -7.0, "q": 0.68 },
+      { "type": "peak", "frequency": 1700, "gainDb": -3.6, "q": 1.4 },
+      { "type": "peak", "frequency": 2450, "gainDb": -2.8, "q": 2.5 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 0.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3850, "gainDb": 3.1, "q": 1.7 },
+      { "type": "peak", "frequency": 5700, "gainDb": -7.7, "q": 3.5 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

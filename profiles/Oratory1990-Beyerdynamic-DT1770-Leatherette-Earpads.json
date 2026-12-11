@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-DT1770-Leatherette-Earpads",
+  "eq": {
+    "preampDb": -3.6,
+    "bands": [
+      { "type": "peak", "frequency": 70, "gainDb": 2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 160, "gainDb": -11.2, "q": 0.6 },
+      { "type": "peak", "frequency": 243, "gainDb": 8.7, "q": 1.4 },
+      { "type": "highShelf", "frequency": 250, "gainDb": 1.6, "q": 0.71 },
+      { "type": "peak", "frequency": 1100, "gainDb": -1.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 2.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2650, "gainDb": -1.6, "q": 4.5 },
+      { "type": "peak", "frequency": 6100, "gainDb": -2.2, "q": 4.0 },
+      { "type": "peak", "frequency": 8300, "gainDb": -5.5, "q": 3.0 }
+    ]
+  }
+}

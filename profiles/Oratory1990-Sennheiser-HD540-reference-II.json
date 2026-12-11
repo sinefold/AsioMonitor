@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD540-reference-II",
+  "eq": {
+    "preampDb": -6.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 55, "gainDb": 6.7, "q": 0.7 },
+      { "type": "peak", "frequency": 205, "gainDb": -5.6, "q": 0.7 },
+      { "type": "peak", "frequency": 500, "gainDb": -2.1, "q": 0.9 },
+      { "type": "peak", "frequency": 1850, "gainDb": 2.0, "q": 2.3 },
+      { "type": "peak", "frequency": 2850, "gainDb": -1.4, "q": 3.0 },
+      { "type": "peak", "frequency": 3650, "gainDb": 2.1, "q": 6.0 },
+      { "type": "highShelf", "frequency": 4500, "gainDb": -4.0, "q": 0.7 },
+      { "type": "peak", "frequency": 6200, "gainDb": -4.7, "q": 7.0 },
+      { "type": "peak", "frequency": 7300, "gainDb": 2.0, "q": 4.0 },
+      { "type": "peak", "frequency": 8450, "gainDb": -2.0, "q": 6.0 }
+    ]
+  }
+}

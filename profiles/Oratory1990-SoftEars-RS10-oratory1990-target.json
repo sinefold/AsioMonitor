@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-SoftEars-RS10-oratory1990-target",
+  "eq": {
+    "preampDb": -4.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 200, "gainDb": 4.3, "q": 0.71 },
+      { "type": "peak", "frequency": 1350, "gainDb": -2.2, "q": 2.0 },
+      { "type": "peak", "frequency": 2700, "gainDb": -2.5, "q": 1.6 },
+      { "type": "peak", "frequency": 4200, "gainDb": -2.5, "q": 2.0 },
+      { "type": "peak", "frequency": 6200, "gainDb": 5.0, "q": 1.4 },
+      { "type": "peak", "frequency": 9000, "gainDb": -2.3, "q": 2.0 },
+      { "type": "highShelf", "frequency": 12000, "gainDb": 2.0, "q": 0.71 }
+    ]
+  }
+}

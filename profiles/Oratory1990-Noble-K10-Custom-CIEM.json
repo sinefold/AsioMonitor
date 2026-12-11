@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Noble-K10-Custom-CIEM",
+  "eq": {
+    "preampDb": -7.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 57, "gainDb": 2.1, "q": 0.71 },
+      { "type": "peak", "frequency": 200, "gainDb": -4.9, "q": 0.45 },
+      { "type": "peak", "frequency": 800, "gainDb": 3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 1750, "gainDb": -6.3, "q": 0.7 },
+      { "type": "peak", "frequency": 3270, "gainDb": -2.2, "q": 6.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": 11.0, "q": 0.7 },
+      { "type": "peak", "frequency": 5420, "gainDb": -13.7, "q": 3.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": 4.0, "q": 1.0 },
+      { "type": "peak", "frequency": 9400, "gainDb": -4.5, "q": 6.0 },
+      { "type": "peak", "frequency": 11350, "gainDb": -7.0, "q": 4.0 }
+    ]
+  }
+}

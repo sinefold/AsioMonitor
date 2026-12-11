@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-DT177X-Go-Velours-Earpads",
+  "eq": {
+    "preampDb": -8.6,
+    "bands": [
+      { "type": "peak", "frequency": 35, "gainDb": -1.8, "q": 1.0 },
+      { "type": "peak", "frequency": 60, "gainDb": 2.5, "q": 1.0 },
+      { "type": "peak", "frequency": 130, "gainDb": -7.3, "q": 0.7 },
+      { "type": "peak", "frequency": 300, "gainDb": 2.4, "q": 1.0 },
+      { "type": "peak", "frequency": 1075, "gainDb": -0.9, "q": 2.0 },
+      { "type": "peak", "frequency": 2600, "gainDb": 9.0, "q": 1.0 },
+      { "type": "peak", "frequency": 3500, "gainDb": -1.8, "q": 3.0 },
+      { "type": "peak", "frequency": 7200, "gainDb": -4.7, "q": 4.0 },
+      { "type": "peak", "frequency": 8300, "gainDb": -3.4, "q": 6.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": 6.0, "q": 0.7 }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-DT900-Pro-X",
+  "eq": {
+    "preampDb": -4.6,
+    "bands": [
+      { "type": "peak", "frequency": 47, "gainDb": -2.1, "q": 0.6 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 220, "gainDb": -2.4, "q": 0.5 },
+      { "type": "peak", "frequency": 2600, "gainDb": -1.8, "q": 2.5 },
+      { "type": "peak", "frequency": 3800, "gainDb": 2.2, "q": 1.4 },
+      { "type": "peak", "frequency": 6350, "gainDb": -5.5, "q": 2.0 },
+      { "type": "peak", "frequency": 9000, "gainDb": 1.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-V-Moda-M200",
+  "eq": {
+    "preampDb": -12.8,
+    "bands": [
+      { "type": "peak", "frequency": 85, "gainDb": 1.5, "q": 2.5 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 300, "gainDb": 1.5, "q": 0.71 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 9.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2850, "gainDb": -4.4, "q": 1.5 },
+      { "type": "peak", "frequency": 4400, "gainDb": 8.0, "q": 1.0 },
+      { "type": "peak", "frequency": 5050, "gainDb": -2.3, "q": 5.0 },
+      { "type": "peak", "frequency": 5250, "gainDb": -8.1, "q": 4.9 },
+      { "type": "peak", "frequency": 8600, "gainDb": -2.8, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Focal-Elegia",
+  "eq": {
+    "preampDb": -6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 120, "gainDb": -2.0, "q": 0.71 },
+      { "type": "peak", "frequency": 162, "gainDb": 2.1, "q": 2.0 },
+      { "type": "peak", "frequency": 1000, "gainDb": -2.7, "q": 0.8 },
+      { "type": "peak", "frequency": 1750, "gainDb": -3.2, "q": 1.8 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 9.0, "q": 0.35 },
+      { "type": "peak", "frequency": 2950, "gainDb": -1.0, "q": 2.5 },
+      { "type": "peak", "frequency": 5620, "gainDb": -5.4, "q": 4.5 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 11100, "gainDb": -5.0, "q": 6.0 }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beats-Powerbeats-Pro-oratory1990",
+  "eq": {
+    "preampDb": -4.5,
+    "bands": [
+      { "type": "peak", "frequency": 130, "gainDb": 2.1, "q": 0.5 },
+      { "type": "peak", "frequency": 1380, "gainDb": -3.8, "q": 1.5 },
+      { "type": "peak", "frequency": 2740, "gainDb": -7.8, "q": 2.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": 3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 4650, "gainDb": -4.6, "q": 4.0 },
+      { "type": "peak", "frequency": 6500, "gainDb": 5.0, "q": 1.0 },
+      { "type": "peak", "frequency": 9000, "gainDb": -3.0, "q": 4.0 }
+    ]
+  }
+}

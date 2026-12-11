@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-E-MU-Teak",
+  "eq": {
+    "preampDb": -3.9,
+    "bands": [
+      { "type": "peak", "frequency": 48, "gainDb": -5.0, "q": 0.35 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 440, "gainDb": 2.2, "q": 1.1 },
+      { "type": "peak", "frequency": 850, "gainDb": -2.6, "q": 1.5 },
+      { "type": "peak", "frequency": 2850, "gainDb": 3.8, "q": 1.4 },
+      { "type": "peak", "frequency": 5550, "gainDb": -6.1, "q": 2.5 },
+      { "type": "peak", "frequency": 8000, "gainDb": 4.5, "q": 1.0 },
+      { "type": "highShelf", "frequency": 9500, "gainDb": -2.0, "q": 0.71 },
+      { "type": "peak", "frequency": 10800, "gainDb": -10.0, "q": 5.0 }
+    ]
+  }
+}

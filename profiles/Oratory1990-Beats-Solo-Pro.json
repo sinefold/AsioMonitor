@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beats-Solo-Pro",
+  "eq": {
+    "preampDb": -2.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": -1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 170, "gainDb": 0.8, "q": 2.0 },
+      { "type": "peak", "frequency": 350, "gainDb": 2.5, "q": 0.5 },
+      { "type": "peak", "frequency": 1100, "gainDb": -1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 2250, "gainDb": 3.8, "q": 1.4 },
+      { "type": "peak", "frequency": 3050, "gainDb": -3.7, "q": 2.0 },
+      { "type": "peak", "frequency": 4700, "gainDb": -2.7, "q": 3.5 },
+      { "type": "peak", "frequency": 8000, "gainDb": -4.5, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

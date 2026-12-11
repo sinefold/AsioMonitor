@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-KXXS-oratory1990-target",
+  "eq": {
+    "preampDb": -1.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 150, "gainDb": 1.8, "q": 0.71 },
+      { "type": "peak", "frequency": 280, "gainDb": -0.8, "q": 0.7 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.7, "q": 1.0 },
+      { "type": "peak", "frequency": 1370, "gainDb": -3.5, "q": 1.6 },
+      { "type": "peak", "frequency": 2250, "gainDb": -2.9, "q": 1.4 },
+      { "type": "peak", "frequency": 4850, "gainDb": -5.0, "q": 1.9 },
+      { "type": "peak", "frequency": 5000, "gainDb": 4.0, "q": 1.0 }
+    ]
+  }
+}

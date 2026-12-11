@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Stax-SR-Lambda-Pro-Classic-with-good-seal",
+  "eq": {
+    "preampDb": -5.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 600, "gainDb": 0.5, "q": 1.0 },
+      { "type": "peak", "frequency": 1880, "gainDb": -5.5, "q": 1.3 },
+      { "type": "peak", "frequency": 5950, "gainDb": -6.8, "q": 4.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": 5.0, "q": 0.7 },
+      { "type": "peak", "frequency": 7200, "gainDb": -2.4, "q": 6.0 },
+      { "type": "peak", "frequency": 8430, "gainDb": -3.4, "q": 7.0 },
+      { "type": "peak", "frequency": 10350, "gainDb": -6.7, "q": 5.0 },
+      { "type": "highShelf", "frequency": 14000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

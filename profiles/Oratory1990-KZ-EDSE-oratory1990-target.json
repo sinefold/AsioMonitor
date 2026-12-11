@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-KZ-EDSE-oratory1990-target",
+  "eq": {
+    "preampDb": -4.7,
+    "bands": [
+      { "type": "peak", "frequency": 15, "gainDb": -5.4, "q": 0.4 },
+      { "type": "highShelf", "frequency": 450, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1350, "gainDb": -1.5, "q": 2.0 },
+      { "type": "peak", "frequency": 2200, "gainDb": 1.4, "q": 2.0 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": -8.5, "q": 0.71 },
+      { "type": "peak", "frequency": 3300, "gainDb": -3.5, "q": 3.0 },
+      { "type": "peak", "frequency": 4600, "gainDb": 2.2, "q": 2.0 },
+      { "type": "peak", "frequency": 6200, "gainDb": -8.0, "q": 4.5 }
+    ]
+  }
+}

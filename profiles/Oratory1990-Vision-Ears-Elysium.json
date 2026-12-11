@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Vision-Ears-Elysium",
+  "eq": {
+    "preampDb": -4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 130, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 300, "gainDb": -1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 820, "gainDb": 1.4, "q": 1.4 },
+      { "type": "peak", "frequency": 1400, "gainDb": -1.5, "q": 2.0 },
+      { "type": "peak", "frequency": 2550, "gainDb": 2.8, "q": 1.4 },
+      { "type": "peak", "frequency": 4200, "gainDb": -0.9, "q": 4.0 },
+      { "type": "peak", "frequency": 7150, "gainDb": 3.0, "q": 1.4 },
+      { "type": "peak", "frequency": 15500, "gainDb": -4.0, "q": 1.4 }
+    ]
+  }
+}

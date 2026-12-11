@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fostex-TH909",
+  "eq": {
+    "preampDb": -7.7,
+    "bands": [
+      { "type": "peak", "frequency": 40, "gainDb": -3.3, "q": 0.5 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 420, "gainDb": -1.1, "q": 1.0 },
+      { "type": "peak", "frequency": 1300, "gainDb": 6.5, "q": 0.7 },
+      { "type": "peak", "frequency": 1700, "gainDb": -1.9, "q": 1.7 },
+      { "type": "peak", "frequency": 2550, "gainDb": 5.0, "q": 1.4 },
+      { "type": "peak", "frequency": 3400, "gainDb": -3.2, "q": 3.5 },
+      { "type": "peak", "frequency": 4300, "gainDb": 2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 5600, "gainDb": -4.5, "q": 5.0 },
+      { "type": "peak", "frequency": 9500, "gainDb": 2.5, "q": 1.4 }
+    ]
+  }
+}

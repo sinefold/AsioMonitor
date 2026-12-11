@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shure-SRH840A",
+  "eq": {
+    "preampDb": -3.6,
+    "bands": [
+      { "type": "peak", "frequency": 53, "gainDb": -7.4, "q": 0.35 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 250, "gainDb": 2.3, "q": 2.0 },
+      { "type": "peak", "frequency": 740, "gainDb": 2.2, "q": 1.5 },
+      { "type": "peak", "frequency": 1650, "gainDb": 3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": -2.8, "q": 2.5 },
+      { "type": "peak", "frequency": 4300, "gainDb": 4.0, "q": 1.0 },
+      { "type": "peak", "frequency": 5150, "gainDb": -3.8, "q": 4.5 },
+      { "type": "peak", "frequency": 6100, "gainDb": -2.5, "q": 4.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

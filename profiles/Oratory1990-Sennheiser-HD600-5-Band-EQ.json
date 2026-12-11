@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD600-5-Band-EQ",
+  "eq": {
+    "preampDb": -6.5,
+    "bands": [
+      { "type": "peak", "frequency": 3250, "gainDb": -2.7, "q": 3.0 },
+      { "type": "lowShelf", "frequency": 65, "gainDb": 6.5, "q": 0.7 },
+      { "type": "peak", "frequency": 200, "gainDb": -2.4, "q": 1.1 },
+      { "type": "peak", "frequency": 1250, "gainDb": -1.2, "q": 2.0 },
+      { "type": "peak", "frequency": 4250, "gainDb": 3.0, "q": 5.0 }
+    ]
+  }
+}

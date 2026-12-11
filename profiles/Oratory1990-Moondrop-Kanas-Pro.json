@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-Kanas-Pro",
+  "eq": {
+    "preampDb": -5.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 2.0, "q": 0.7 },
+      { "type": "peak", "frequency": 190, "gainDb": -2.2, "q": 0.7 },
+      { "type": "highShelf", "frequency": 550, "gainDb": 3.0, "q": 0.7 },
+      { "type": "peak", "frequency": 950, "gainDb": 0.7, "q": 2.0 },
+      { "type": "peak", "frequency": 1550, "gainDb": -3.8, "q": 1.1 },
+      { "type": "peak", "frequency": 3100, "gainDb": 1.4, "q": 2.0 },
+      { "type": "peak", "frequency": 4300, "gainDb": -1.8, "q": 1.8 },
+      { "type": "peak", "frequency": 6500, "gainDb": 3.0, "q": 1.0 }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AIAIAI-TMA-2-HD-Wireless",
+  "eq": {
+    "preampDb": -4.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 150, "gainDb": -8.0, "q": 0.2 },
+      { "type": "peak", "frequency": 800, "gainDb": 5.4, "q": 0.8 },
+      { "type": "peak", "frequency": 1170, "gainDb": -4.5, "q": 2.0 },
+      { "type": "peak", "frequency": 2540, "gainDb": -1.6, "q": 4.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": 6.5, "q": 0.8 },
+      { "type": "peak", "frequency": 3900, "gainDb": -3.1, "q": 3.0 },
+      { "type": "peak", "frequency": 7000, "gainDb": -2.8, "q": 2.5 }
+    ]
+  }
+}

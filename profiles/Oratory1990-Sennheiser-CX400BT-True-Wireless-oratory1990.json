@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-CX400BT-True-Wireless-oratory1990",
+  "eq": {
+    "preampDb": -7.9,
+    "bands": [
+      { "type": "peak", "frequency": 230, "gainDb": -1.5, "q": 0.5 },
+      { "type": "peak", "frequency": 700, "gainDb": 1.1, "q": 1.0 },
+      { "type": "peak", "frequency": 1600, "gainDb": -5.5, "q": 1.2 },
+      { "type": "peak", "frequency": 4000, "gainDb": 9.0, "q": 0.6 },
+      { "type": "peak", "frequency": 7200, "gainDb": -4.5, "q": 3.0 },
+      { "type": "peak", "frequency": 10200, "gainDb": -5.7, "q": 2.5 }
+    ]
+  }
+}

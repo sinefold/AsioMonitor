@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Apple-ME186-In-Ear-Headphones",
+  "eq": {
+    "preampDb": -1.3,
+    "bands": [
+      { "type": "peak", "frequency": 300, "gainDb": -5.8, "q": 0.6 },
+      { "type": "peak", "frequency": 600, "gainDb": -1.2, "q": 1.4 },
+      { "type": "peak", "frequency": 1300, "gainDb": -3.5, "q": 1.5 },
+      { "type": "peak", "frequency": 2975, "gainDb": -4.8, "q": 3.0 },
+      { "type": "peak", "frequency": 4300, "gainDb": -1.3, "q": 4.0 },
+      { "type": "peak", "frequency": 6500, "gainDb": 2.3, "q": 1.3 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -4.0, "q": 0.7 }
+    ]
+  }
+}

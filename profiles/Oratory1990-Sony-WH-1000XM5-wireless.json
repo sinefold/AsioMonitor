@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-WH-1000XM5-wireless",
+  "eq": {
+    "preampDb": -3.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 270, "gainDb": -9.5, "q": 0.71 },
+      { "type": "peak", "frequency": 880, "gainDb": -1.4, "q": 3.0 },
+      { "type": "peak", "frequency": 1170, "gainDb": 1.9, "q": 2.0 },
+      { "type": "peak", "frequency": 1800, "gainDb": -1.9, "q": 3.0 },
+      { "type": "peak", "frequency": 2230, "gainDb": 6.0, "q": 1.4 },
+      { "type": "peak", "frequency": 3200, "gainDb": -5.3, "q": 1.8 },
+      { "type": "peak", "frequency": 6200, "gainDb": -3.8, "q": 3.3 },
+      { "type": "peak", "frequency": 8900, "gainDb": -3.0, "q": 6.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": 3.0, "q": 0.71 }
+    ]
+  }
+}

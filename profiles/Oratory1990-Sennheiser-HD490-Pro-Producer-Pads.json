@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD490-Pro-Producer-Pads",
+  "eq": {
+    "preampDb": -4.7,
+    "bands": [
+      { "type": "peak", "frequency": 54, "gainDb": -4.0, "q": 0.35 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1000, "gainDb": -0.6, "q": 2.0 },
+      { "type": "peak", "frequency": 2000, "gainDb": 3.2, "q": 1.6 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 5.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3000, "gainDb": -1.3, "q": 2.0 },
+      { "type": "peak", "frequency": 4170, "gainDb": -3.0, "q": 4.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": -4.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

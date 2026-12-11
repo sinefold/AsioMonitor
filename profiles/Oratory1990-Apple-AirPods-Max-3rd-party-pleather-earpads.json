@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Apple-AirPods-Max-3rd-party-pleather-earpads",
+  "eq": {
+    "preampDb": -7.4,
+    "bands": [
+      { "type": "peak", "frequency": 23, "gainDb": -3.1, "q": 0.7 },
+      { "type": "peak", "frequency": 215, "gainDb": -1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 500, "gainDb": 1.0, "q": 1.0 },
+      { "type": "peak", "frequency": 1120, "gainDb": -12.2, "q": 1.9 },
+      { "type": "highShelf", "frequency": 1450, "gainDb": 9.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2850, "gainDb": -2.0, "q": 3.0 },
+      { "type": "peak", "frequency": 5100, "gainDb": -3.3, "q": 7.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": -5.9, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -16.0, "q": 0.71 }
+    ]
+  }
+}

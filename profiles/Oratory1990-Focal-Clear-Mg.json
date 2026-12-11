@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Focal-Clear-Mg",
+  "eq": {
+    "preampDb": -11.2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 31, "gainDb": 3.8, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 550, "gainDb": 2.7, "q": 0.8 },
+      { "type": "peak", "frequency": 1350, "gainDb": -2.9, "q": 1.8 },
+      { "type": "highShelf", "frequency": 1800, "gainDb": 9.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2960, "gainDb": -4.3, "q": 2.5 },
+      { "type": "peak", "frequency": 3550, "gainDb": -2.1, "q": 4.0 },
+      { "type": "peak", "frequency": 6050, "gainDb": -6.1, "q": 5.0 },
+      { "type": "peak", "frequency": 7000, "gainDb": 5.0, "q": 1.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -8.0, "q": 0.71 }
+    ]
+  }
+}

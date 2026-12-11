@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fiio-FA7-USound-Target",
+  "eq": {
+    "preampDb": -3.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 280, "gainDb": -6.5, "q": 0.53 },
+      { "type": "peak", "frequency": 930, "gainDb": 1.1, "q": 2.5 },
+      { "type": "peak", "frequency": 1360, "gainDb": -1.6, "q": 2.3 },
+      { "type": "peak", "frequency": 3230, "gainDb": -1.0, "q": 5.0 },
+      { "type": "peak", "frequency": 4520, "gainDb": -1.9, "q": 5.0 },
+      { "type": "peak", "frequency": 4800, "gainDb": 5.0, "q": 0.75 },
+      { "type": "peak", "frequency": 6650, "gainDb": -1.5, "q": 6.0 },
+      { "type": "peak", "frequency": 8600, "gainDb": -2.0, "q": 2.0 }
+    ]
+  }
+}

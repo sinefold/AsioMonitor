@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD600",
+  "eq": {
+    "preampDb": -9.3,
+    "bands": [
+      { "type": "peak", "frequency": 20, "gainDb": 4.0, "q": 1.1 },
+      { "type": "peak", "frequency": 97, "gainDb": -2.5, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 215, "gainDb": -1.7, "q": 1.1 },
+      { "type": "peak", "frequency": 1400, "gainDb": -2.1, "q": 1.5 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.3, "q": 3.0 },
+      { "type": "peak", "frequency": 3370, "gainDb": -3.9, "q": 2.5 },
+      { "type": "peak", "frequency": 5350, "gainDb": -3.5, "q": 3.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

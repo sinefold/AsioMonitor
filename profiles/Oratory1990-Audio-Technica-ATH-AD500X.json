@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audio-Technica-ATH-AD500X",
+  "eq": {
+    "preampDb": -10.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 35, "gainDb": 6.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 160, "gainDb": -3.0, "q": 0.5 },
+      { "type": "peak", "frequency": 1350, "gainDb": -2.9, "q": 1.0 },
+      { "type": "peak", "frequency": 2700, "gainDb": 5.3, "q": 1.4 },
+      { "type": "peak", "frequency": 2800, "gainDb": -3.7, "q": 5.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 4170, "gainDb": -7.0, "q": 4.7 },
+      { "type": "peak", "frequency": 5700, "gainDb": -3.0, "q": 6.0 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

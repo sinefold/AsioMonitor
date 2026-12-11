@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sivga-Phoenix",
+  "eq": {
+    "preampDb": -2.5,
+    "bands": [
+      { "type": "peak", "frequency": 45, "gainDb": -5.5, "q": 0.5 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 280, "gainDb": -5.1, "q": 0.4 },
+      { "type": "peak", "frequency": 1200, "gainDb": 0.9, "q": 0.6 },
+      { "type": "peak", "frequency": 2550, "gainDb": -3.5, "q": 3.3 },
+      { "type": "peak", "frequency": 3150, "gainDb": 4.5, "q": 1.4 },
+      { "type": "peak", "frequency": 4000, "gainDb": -1.0, "q": 7.0 },
+      { "type": "peak", "frequency": 4500, "gainDb": -5.2, "q": 3.0 },
+      { "type": "peak", "frequency": 8900, "gainDb": -3.5, "q": 7.0 }
+    ]
+  }
+}

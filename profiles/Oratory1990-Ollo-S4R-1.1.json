@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Ollo-S4R-1.1",
+  "eq": {
+    "preampDb": -7.2,
+    "bands": [
+      { "type": "peak", "frequency": 53, "gainDb": 2.4, "q": 1.4 },
+      { "type": "peak", "frequency": 93, "gainDb": -2.0, "q": 1.6 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 950, "gainDb": -1.6, "q": 1.4 },
+      { "type": "peak", "frequency": 2000, "gainDb": -2.5, "q": 1.4 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 4000, "gainDb": -3.0, "q": 7.0 },
+      { "type": "peak", "frequency": 5680, "gainDb": -7.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 12000, "gainDb": -8.0, "q": 0.71 }
+    ]
+  }
+}

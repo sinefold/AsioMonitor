@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-K267",
+  "eq": {
+    "preampDb": -6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 30, "gainDb": -4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 42, "gainDb": -3.5, "q": 5.0 },
+      { "type": "lowShelf", "frequency": 70, "gainDb": 5.5, "q": 1.7 },
+      { "type": "peak", "frequency": 180, "gainDb": -2.8, "q": 0.7 },
+      { "type": "peak", "frequency": 340, "gainDb": 2.8, "q": 3.0 },
+      { "type": "peak", "frequency": 1350, "gainDb": -3.6, "q": 1.8 },
+      { "type": "peak", "frequency": 2200, "gainDb": 3.1, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3300, "gainDb": -2.1, "q": 3.0 },
+      { "type": "peak", "frequency": 5700, "gainDb": -5.2, "q": 4.0 }
+    ]
+  }
+}

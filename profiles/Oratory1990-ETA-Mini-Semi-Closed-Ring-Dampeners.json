@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-ETA-Mini-Semi-Closed-Ring-Dampeners",
+  "eq": {
+    "preampDb": -4.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 110, "gainDb": 1.6, "q": 1.4 },
+      { "type": "lowShelf", "frequency": 400, "gainDb": -5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1200, "gainDb": -2.9, "q": 1.6 },
+      { "type": "peak", "frequency": 1600, "gainDb": -0.8, "q": 3.0 },
+      { "type": "peak", "frequency": 2300, "gainDb": 2.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 6.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3050, "gainDb": -3.8, "q": 2.5 },
+      { "type": "peak", "frequency": 5500, "gainDb": -3.5, "q": 4.5 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -7.0, "q": 0.71 }
+    ]
+  }
+}

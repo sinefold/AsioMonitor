@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audeze-LCD-4z",
+  "eq": {
+    "preampDb": -7.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1000, "gainDb": -4.0, "q": 1.2 },
+      { "type": "peak", "frequency": 2000, "gainDb": 1.8, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 8.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3100, "gainDb": -1.6, "q": 2.5 },
+      { "type": "peak", "frequency": 4200, "gainDb": 3.5, "q": 1.4 },
+      { "type": "peak", "frequency": 5600, "gainDb": -5.3, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 11000, "gainDb": -4.0, "q": 6.0 }
+    ]
+  }
+}

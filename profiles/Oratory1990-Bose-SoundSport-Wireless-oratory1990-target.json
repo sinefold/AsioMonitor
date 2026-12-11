@@ -1,0 +1,12 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Bose-SoundSport-Wireless-oratory1990-target",
+  "eq": {
+    "preampDb": -0.1,
+    "bands": [
+      { "type": "peak", "frequency": 112, "gainDb": 2.5, "q": 0.9 },
+      { "type": "lowShelf", "frequency": 380, "gainDb": -4.5, "q": 0.71 }
+    ]
+  }
+}

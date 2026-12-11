@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-Pulse-3D",
+  "eq": {
+    "preampDb": -9.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 100, "gainDb": -4.2, "q": 0.5 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 600, "gainDb": 2.6, "q": 0.7 },
+      { "type": "peak", "frequency": 1630, "gainDb": -3.2, "q": 1.7 },
+      { "type": "peak", "frequency": 2600, "gainDb": 3.3, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 6.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3230, "gainDb": -5.2, "q": 3.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": 3.0, "q": 1.4 }
+    ]
+  }
+}

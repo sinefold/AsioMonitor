@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-Momentum-2-True-Wireless",
+  "eq": {
+    "preampDb": -8.6,
+    "bands": [
+      { "type": "peak", "frequency": 30, "gainDb": 2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 310, "gainDb": -3.2, "q": 1.0 },
+      { "type": "peak", "frequency": 900, "gainDb": 0.8, "q": 2.0 },
+      { "type": "peak", "frequency": 1600, "gainDb": -5.8, "q": 1.0 },
+      { "type": "peak", "frequency": 4500, "gainDb": 10.8, "q": 0.5 },
+      { "type": "peak", "frequency": 7450, "gainDb": -7.2, "q": 2.0 },
+      { "type": "peak", "frequency": 10800, "gainDb": -7.5, "q": 2.0 }
+    ]
+  }
+}

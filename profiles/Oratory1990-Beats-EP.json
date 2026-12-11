@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beats-EP",
+  "eq": {
+    "preampDb": -6.5,
+    "bands": [
+      { "type": "peak", "frequency": 85, "gainDb": -2.9, "q": 1.2 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 280, "gainDb": -6.5, "q": 0.5 },
+      { "type": "peak", "frequency": 700, "gainDb": 0.9, "q": 1.5 },
+      { "type": "peak", "frequency": 1400, "gainDb": -0.5, "q": 1.4 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 0.5, "q": 0.35 },
+      { "type": "peak", "frequency": 4850, "gainDb": -3.6, "q": 6.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": -1.8, "q": 1.4 },
+      { "type": "highShelf", "frequency": 12000, "gainDb": 6.0, "q": 0.71 }
+    ]
+  }
+}

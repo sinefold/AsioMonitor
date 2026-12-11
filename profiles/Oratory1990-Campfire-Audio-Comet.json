@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Campfire-Audio-Comet",
+  "eq": {
+    "preampDb": -4.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 70, "gainDb": 5.0, "q": 0.7 },
+      { "type": "peak", "frequency": 290, "gainDb": -5.3, "q": 0.5 },
+      { "type": "peak", "frequency": 1300, "gainDb": -1.4, "q": 2.0 },
+      { "type": "peak", "frequency": 2350, "gainDb": 1.4, "q": 3.0 },
+      { "type": "peak", "frequency": 3280, "gainDb": -6.2, "q": 2.7 },
+      { "type": "peak", "frequency": 4700, "gainDb": 6.6, "q": 0.5 },
+      { "type": "peak", "frequency": 7075, "gainDb": -6.5, "q": 4.0 },
+      { "type": "peak", "frequency": 9800, "gainDb": -7.0, "q": 5.0 }
+    ]
+  }
+}

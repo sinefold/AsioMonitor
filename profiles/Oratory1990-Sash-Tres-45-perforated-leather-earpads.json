@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sash-Tres-45-perforated-leather-earpads",
+  "eq": {
+    "preampDb": -13.5,
+    "bands": [
+      { "type": "peak", "frequency": 30, "gainDb": 8.0, "q": 0.8 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 220, "gainDb": -1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 650, "gainDb": -1.0, "q": 3.0 },
+      { "type": "peak", "frequency": 1350, "gainDb": -2.1, "q": 2.5 },
+      { "type": "peak", "frequency": 1800, "gainDb": 3.5, "q": 1.4 },
+      { "type": "peak", "frequency": 3100, "gainDb": -1.7, "q": 3.0 },
+      { "type": "peak", "frequency": 5200, "gainDb": -3.1, "q": 1.8 },
+      { "type": "peak", "frequency": 7450, "gainDb": -2.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

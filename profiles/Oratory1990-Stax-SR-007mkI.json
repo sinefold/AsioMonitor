@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Stax-SR-007mkI",
+  "eq": {
+    "preampDb": -8.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 30, "gainDb": 6.0, "q": 0.71 },
+      { "type": "peak", "frequency": 52, "gainDb": -3.5, "q": 2.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 127, "gainDb": 0.9, "q": 1.4 },
+      { "type": "peak", "frequency": 1250, "gainDb": -6.0, "q": 1.4 },
+      { "type": "peak", "frequency": 2800, "gainDb": 9.0, "q": 0.7 },
+      { "type": "peak", "frequency": 3850, "gainDb": -3.7, "q": 3.5 },
+      { "type": "peak", "frequency": 5150, "gainDb": -3.5, "q": 5.0 },
+      { "type": "peak", "frequency": 10400, "gainDb": -3.0, "q": 7.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

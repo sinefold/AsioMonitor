@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Xiaomi-Mi-ANC-USB-C",
+  "eq": {
+    "preampDb": -2.4,
+    "bands": [
+      { "type": "peak", "frequency": 800, "gainDb": -13.0, "q": 0.22 },
+      { "type": "peak", "frequency": 1100, "gainDb": -1.1, "q": 1.0 },
+      { "type": "peak", "frequency": 2700, "gainDb": 7.0, "q": 1.0 },
+      { "type": "peak", "frequency": 3580, "gainDb": -9.7, "q": 3.5 },
+      { "type": "peak", "frequency": 6500, "gainDb": 5.0, "q": 2.0 },
+      { "type": "peak", "frequency": 14000, "gainDb": -6.0, "q": 2.0 }
+    ]
+  }
+}

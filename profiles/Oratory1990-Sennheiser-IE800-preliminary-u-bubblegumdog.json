@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-IE800-preliminary-u-bubblegumdog",
+  "eq": {
+    "preampDb": -12.4,
+    "bands": [
+      { "type": "peak", "frequency": 90, "gainDb": -1.0, "q": 1.41 },
+      { "type": "peak", "frequency": 190, "gainDb": -2.8, "q": 1.41 },
+      { "type": "peak", "frequency": 700, "gainDb": 1.3, "q": 1.5 },
+      { "type": "peak", "frequency": 2400, "gainDb": 3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": 4.0, "q": 1.41 },
+      { "type": "peak", "frequency": 3200, "gainDb": 2.5, "q": 1.41 },
+      { "type": "peak", "frequency": 3500, "gainDb": 4.0, "q": 1.41 },
+      { "type": "peak", "frequency": 4550, "gainDb": 3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 7500, "gainDb": 3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 13000, "gainDb": -4.0, "q": 1.41 }
+    ]
+  }
+}

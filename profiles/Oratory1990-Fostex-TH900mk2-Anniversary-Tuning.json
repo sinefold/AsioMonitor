@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fostex-TH900mk2-Anniversary-Tuning",
+  "eq": {
+    "preampDb": -3.3,
+    "bands": [
+      { "type": "peak", "frequency": 55, "gainDb": -6.2, "q": 0.3 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 410, "gainDb": 1.7, "q": 1.5 },
+      { "type": "peak", "frequency": 1000, "gainDb": -2.6, "q": 1.3 },
+      { "type": "peak", "frequency": 2450, "gainDb": 3.7, "q": 1.5 },
+      { "type": "peak", "frequency": 5500, "gainDb": -8.6, "q": 4.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -3.0, "q": 1.0 }
+    ]
+  }
+}

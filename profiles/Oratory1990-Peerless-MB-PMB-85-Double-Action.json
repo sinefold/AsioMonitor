@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Peerless-MB-PMB-85-Double-Action",
+  "eq": {
+    "preampDb": 0,
+    "bands": [
+      { "type": "peak", "frequency": 2220, "gainDb": -13.3, "q": 1.2 },
+      { "type": "peak", "frequency": 3760, "gainDb": -6.1, "q": 8.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": 3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 5910, "gainDb": -7.0, "q": 9.0 },
+      { "type": "peak", "frequency": 8100, "gainDb": -4.7, "q": 8.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -1.5, "q": 0.71 }
+    ]
+  }
+}

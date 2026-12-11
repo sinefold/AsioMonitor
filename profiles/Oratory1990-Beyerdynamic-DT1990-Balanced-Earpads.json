@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-DT1990-Balanced-Earpads",
+  "eq": {
+    "preampDb": -1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 50, "gainDb": 1.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 410, "gainDb": -6.0, "q": 0.7 },
+      { "type": "peak", "frequency": 800, "gainDb": 0.6, "q": 1.5 },
+      { "type": "peak", "frequency": 2100, "gainDb": 1.2, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 0.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3300, "gainDb": -0.7, "q": 2.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": 3.5, "q": 1.4 },
+      { "type": "peak", "frequency": 9000, "gainDb": -10.0, "q": 1.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 0.0, "q": 0.71 }
+    ]
+  }
+}

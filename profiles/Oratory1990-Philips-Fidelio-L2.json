@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Philips-Fidelio-L2",
+  "eq": {
+    "preampDb": -6.2,
+    "bands": [
+      { "type": "peak", "frequency": 53, "gainDb": -4.9, "q": 0.45 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 165, "gainDb": -4.0, "q": 1.0 },
+      { "type": "peak", "frequency": 515, "gainDb": 7.1, "q": 0.6 },
+      { "type": "peak", "frequency": 2800, "gainDb": -8.0, "q": 1.1 },
+      { "type": "peak", "frequency": 4520, "gainDb": 3.5, "q": 1.4 },
+      { "type": "peak", "frequency": 5750, "gainDb": -2.5, "q": 7.0 },
+      { "type": "peak", "frequency": 6650, "gainDb": -3.5, "q": 2.5 },
+      { "type": "peak", "frequency": 8000, "gainDb": -2.1, "q": 7.0 },
+      { "type": "highShelf", "frequency": 13000, "gainDb": -7.0, "q": 0.71 }
+    ]
+  }
+}

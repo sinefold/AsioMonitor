@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Campfire-Audio-Holocene",
+  "eq": {
+    "preampDb": -13.2,
+    "bands": [
+      { "type": "peak", "frequency": 77, "gainDb": -2.5, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 1450, "gainDb": -2.3, "q": 1.5 },
+      { "type": "peak", "frequency": 2800, "gainDb": 12.6, "q": 0.7 },
+      { "type": "peak", "frequency": 3500, "gainDb": -2.5, "q": 2.0 },
+      { "type": "peak", "frequency": 5600, "gainDb": 8.0, "q": 1.2 },
+      { "type": "peak", "frequency": 8000, "gainDb": -5.2, "q": 4.5 },
+      { "type": "peak", "frequency": 9650, "gainDb": -2.5, "q": 4.0 }
+    ]
+  }
+}

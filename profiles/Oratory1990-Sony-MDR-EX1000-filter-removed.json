@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-MDR-EX1000-filter-removed",
+  "eq": {
+    "preampDb": -11,
+    "bands": [
+      { "type": "lowShelf", "frequency": 150, "gainDb": 11.0, "q": 0.6 },
+      { "type": "peak", "frequency": 950, "gainDb": 3.4, "q": 1.4 },
+      { "type": "peak", "frequency": 1370, "gainDb": -1.5, "q": 2.0 },
+      { "type": "peak", "frequency": 2480, "gainDb": -4.3, "q": 1.8 },
+      { "type": "peak", "frequency": 3950, "gainDb": 7.7, "q": 1.1 },
+      { "type": "peak", "frequency": 5600, "gainDb": -8.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": 7.0, "q": 0.71 }
+    ]
+  }
+}

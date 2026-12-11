@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Yamaha-YH-5000SE",
+  "eq": {
+    "preampDb": -8,
+    "bands": [
+      { "type": "peak", "frequency": 75, "gainDb": -3.5, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1300, "gainDb": -9.3, "q": 1.8 },
+      { "type": "peak", "frequency": 1950, "gainDb": -3.2, "q": 7.0 },
+      { "type": "peak", "frequency": 2420, "gainDb": -3.0, "q": 7.0 },
+      { "type": "peak", "frequency": 2800, "gainDb": 10.0, "q": 0.9 },
+      { "type": "peak", "frequency": 3400, "gainDb": -3.0, "q": 7.0 },
+      { "type": "peak", "frequency": 4600, "gainDb": -4.0, "q": 6.0 },
+      { "type": "peak", "frequency": 9000, "gainDb": -3.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 0.0, "q": 0.71 }
+    ]
+  }
+}

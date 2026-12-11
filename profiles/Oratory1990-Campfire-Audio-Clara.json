@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Campfire-Audio-Clara",
+  "eq": {
+    "preampDb": -4.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 100, "gainDb": 2.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 350, "gainDb": -4.5, "q": 0.71 },
+      { "type": "highShelf", "frequency": 1100, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 1350, "gainDb": -9.0, "q": 1.22 },
+      { "type": "peak", "frequency": 2300, "gainDb": 3.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 3.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3100, "gainDb": -2.0, "q": 4.0 },
+      { "type": "peak", "frequency": 4500, "gainDb": -1.6, "q": 6.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": -5.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": -8.0, "q": 0.71 }
+    ]
+  }
+}

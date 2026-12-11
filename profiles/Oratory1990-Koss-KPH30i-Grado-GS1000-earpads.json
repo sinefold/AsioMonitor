@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Koss-KPH30i-Grado-GS1000-earpads",
+  "eq": {
+    "preampDb": -5.1,
+    "bands": [
+      { "type": "peak", "frequency": 94, "gainDb": -5.8, "q": 0.8 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 200, "gainDb": -3.5, "q": 0.9 },
+      { "type": "peak", "frequency": 750, "gainDb": 0.7, "q": 1.5 },
+      { "type": "peak", "frequency": 2000, "gainDb": -0.7, "q": 1.8 },
+      { "type": "highShelf", "frequency": 3300, "gainDb": -2.0, "q": 0.71 },
+      { "type": "peak", "frequency": 5070, "gainDb": -5.6, "q": 4.0 },
+      { "type": "peak", "frequency": 5900, "gainDb": -1.3, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

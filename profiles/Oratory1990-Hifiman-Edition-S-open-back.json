@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Hifiman-Edition-S-open-back",
+  "eq": {
+    "preampDb": -4.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 110, "gainDb": -4.8, "q": 0.4 },
+      { "type": "peak", "frequency": 268, "gainDb": -1.1, "q": 5.0 },
+      { "type": "peak", "frequency": 670, "gainDb": 0.9, "q": 3.0 },
+      { "type": "peak", "frequency": 1950, "gainDb": 1.0, "q": 2.5 },
+      { "type": "peak", "frequency": 2900, "gainDb": -1.4, "q": 4.5 },
+      { "type": "peak", "frequency": 3900, "gainDb": -5.3, "q": 2.3 },
+      { "type": "peak", "frequency": 5300, "gainDb": -2.5, "q": 6.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

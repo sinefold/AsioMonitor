@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Tin-Audio-T2-Foam-Eartips",
+  "eq": {
+    "preampDb": -8.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 108, "gainDb": 4.0, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 40, "gainDb": 4.5, "q": 0.7 },
+      { "type": "peak", "frequency": 260, "gainDb": -4.9, "q": 0.45 },
+      { "type": "peak", "frequency": 1200, "gainDb": -1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2200, "gainDb": 2.1, "q": 2.0 },
+      { "type": "peak", "frequency": 2750, "gainDb": -0.6, "q": 4.0 },
+      { "type": "peak", "frequency": 3650, "gainDb": 4.1, "q": 2.0 },
+      { "type": "peak", "frequency": 5100, "gainDb": -1.8, "q": 5.0 },
+      { "type": "peak", "frequency": 6500, "gainDb": 2.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -8.0, "q": 0.7 }
+    ]
+  }
+}

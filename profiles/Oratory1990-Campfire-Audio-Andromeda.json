@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Campfire-Audio-Andromeda",
+  "eq": {
+    "preampDb": -7.2,
+    "bands": [
+      { "type": "peak", "frequency": 245, "gainDb": -11.3, "q": 0.29 },
+      { "type": "peak", "frequency": 800, "gainDb": 0.8, "q": 0.9 },
+      { "type": "peak", "frequency": 1550, "gainDb": -5.0, "q": 1.0 },
+      { "type": "peak", "frequency": 2600, "gainDb": 2.9, "q": 3.0 },
+      { "type": "peak", "frequency": 3500, "gainDb": 3.0, "q": 1.9 },
+      { "type": "peak", "frequency": 4475, "gainDb": -3.3, "q": 4.5 },
+      { "type": "peak", "frequency": 6172, "gainDb": -4.8, "q": 5.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": 2.8, "q": 4.0 },
+      { "type": "peak", "frequency": 9300, "gainDb": -5.0, "q": 5.0 },
+      { "type": "lowShelf", "frequency": 9000, "gainDb": 6.0, "q": 0.7 }
+    ]
+  }
+}

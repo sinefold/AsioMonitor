@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-Old-Fashioned",
+  "eq": {
+    "preampDb": -14.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 55, "gainDb": 9.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 180, "gainDb": -4.0, "q": 0.65 },
+      { "type": "peak", "frequency": 3050, "gainDb": -8.0, "q": 0.9 },
+      { "type": "peak", "frequency": 3300, "gainDb": -2.3, "q": 5.0 },
+      { "type": "highShelf", "frequency": 4500, "gainDb": -1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 4650, "gainDb": -5.0, "q": 6.0 },
+      { "type": "peak", "frequency": 4700, "gainDb": 9.5, "q": 1.2 },
+      { "type": "peak", "frequency": 7500, "gainDb": -2.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 0.5, "q": 0.71 }
+    ]
+  }
+}

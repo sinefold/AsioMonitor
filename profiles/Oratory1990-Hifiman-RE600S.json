@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Hifiman-RE600S",
+  "eq": {
+    "preampDb": -5.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 103, "gainDb": 10.0, "q": 0.6 },
+      { "type": "peak", "frequency": 780, "gainDb": -1.8, "q": 1.0 },
+      { "type": "highShelf", "frequency": 1600, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2250, "gainDb": -2.8, "q": 2.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": 3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 5750, "gainDb": -3.5, "q": 3.0 },
+      { "type": "peak", "frequency": 8500, "gainDb": -2.0, "q": 3.0 },
+      { "type": "lowShelf", "frequency": 20000, "gainDb": -10.0, "q": 0.71 }
+    ]
+  }
+}

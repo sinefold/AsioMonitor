@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-KZ-ZST",
+  "eq": {
+    "preampDb": -4.1,
+    "bands": [
+      { "type": "highShelf", "frequency": 70, "gainDb": -3.0, "q": 0.7 },
+      { "type": "peak", "frequency": 210, "gainDb": -0.9, "q": 2.0 },
+      { "type": "peak", "frequency": 700, "gainDb": 4.4, "q": 0.7 },
+      { "type": "peak", "frequency": 2000, "gainDb": -2.2, "q": 2.5 },
+      { "type": "peak", "frequency": 2840, "gainDb": 4.5, "q": 2.5 },
+      { "type": "peak", "frequency": 4430, "gainDb": 5.0, "q": 3.0 },
+      { "type": "peak", "frequency": 7100, "gainDb": -5.4, "q": 7.0 },
+      { "type": "peak", "frequency": 11000, "gainDb": -8.0, "q": 6.0 },
+      { "type": "highShelf", "frequency": 5000, "gainDb": 4.0, "q": 0.7 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -6.0, "q": 0.7 }
+    ]
+  }
+}

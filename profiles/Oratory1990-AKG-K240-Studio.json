@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-K240-Studio",
+  "eq": {
+    "preampDb": -9.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 75, "gainDb": 4.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 220, "gainDb": -4.0, "q": 0.5 },
+      { "type": "peak", "frequency": 950, "gainDb": -2.6, "q": 1.3 },
+      { "type": "peak", "frequency": 1650, "gainDb": 5.0, "q": 1.4 },
+      { "type": "peak", "frequency": 2100, "gainDb": -1.6, "q": 4.0 },
+      { "type": "peak", "frequency": 2700, "gainDb": -4.0, "q": 2.5 },
+      { "type": "peak", "frequency": 3000, "gainDb": -0.7, "q": 6.0 },
+      { "type": "peak", "frequency": 4100, "gainDb": 4.0, "q": 1.4 },
+      { "type": "peak", "frequency": 7000, "gainDb": -4.9, "q": 3.0 }
+    ]
+  }
+}

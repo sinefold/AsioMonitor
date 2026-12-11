@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-Starfield-oratory1990",
+  "eq": {
+    "preampDb": -2.2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 140, "gainDb": 1.6, "q": 0.71 },
+      { "type": "peak", "frequency": 300, "gainDb": -0.7, "q": 0.7 },
+      { "type": "peak", "frequency": 880, "gainDb": 1.6, "q": 1.0 },
+      { "type": "peak", "frequency": 1350, "gainDb": -3.5, "q": 1.4 },
+      { "type": "peak", "frequency": 2300, "gainDb": -1.6, "q": 1.4 },
+      { "type": "highShelf", "frequency": 6000, "gainDb": 2.2, "q": 0.71 }
+    ]
+  }
+}

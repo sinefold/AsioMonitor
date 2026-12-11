@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-MrSpeakers-Aeon-Closed",
+  "eq": {
+    "preampDb": -5.6,
+    "bands": [
+      { "type": "peak", "frequency": 20, "gainDb": -3.5, "q": 0.3 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 170, "gainDb": 1.1, "q": 2.0 },
+      { "type": "peak", "frequency": 1290, "gainDb": -2.2, "q": 1.8 },
+      { "type": "highShelf", "frequency": 1400, "gainDb": 7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.0, "q": 6.0 },
+      { "type": "peak", "frequency": 3600, "gainDb": -0.8, "q": 6.0 },
+      { "type": "peak", "frequency": 4350, "gainDb": -1.2, "q": 6.0 },
+      { "type": "peak", "frequency": 5800, "gainDb": -7.8, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -9.0, "q": 0.71 }
+    ]
+  }
+}

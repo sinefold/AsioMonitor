@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Huawei-FreeBuds-4i-oratory1990",
+  "eq": {
+    "preampDb": -1,
+    "bands": [
+      { "type": "peak", "frequency": 190, "gainDb": -0.7, "q": 1.4 },
+      { "type": "peak", "frequency": 1450, "gainDb": -1.7, "q": 1.6 },
+      { "type": "peak", "frequency": 2000, "gainDb": -0.7, "q": 3.0 },
+      { "type": "peak", "frequency": 3250, "gainDb": -5.0, "q": 2.5 },
+      { "type": "peak", "frequency": 3300, "gainDb": 3.5, "q": 1.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": -1.0, "q": 4.0 },
+      { "type": "peak", "frequency": 8100, "gainDb": -3.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

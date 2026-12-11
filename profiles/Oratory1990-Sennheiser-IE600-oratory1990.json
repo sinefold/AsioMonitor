@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-IE600-oratory1990",
+  "eq": {
+    "preampDb": -2.9,
+    "bands": [
+      { "type": "peak", "frequency": 20, "gainDb": -3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 110, "gainDb": 1.2, "q": 1.4 },
+      { "type": "peak", "frequency": 880, "gainDb": 1.6, "q": 1.4 },
+      { "type": "peak", "frequency": 1390, "gainDb": -2.5, "q": 1.6 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 2250, "gainDb": -5.2, "q": 1.0 },
+      { "type": "highShelf", "frequency": 8500, "gainDb": -13.0, "q": 0.71 }
+    ]
+  }
+}

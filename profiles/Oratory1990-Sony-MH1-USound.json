@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-MH1-USound",
+  "eq": {
+    "preampDb": -5.7,
+    "bands": [
+      { "type": "peak", "frequency": 810, "gainDb": 2.2, "q": 1.4 },
+      { "type": "peak", "frequency": 1400, "gainDb": -0.9, "q": 1.4 },
+      { "type": "peak", "frequency": 2500, "gainDb": 4.8, "q": 1.4 },
+      { "type": "peak", "frequency": 3500, "gainDb": -3.5, "q": 1.0 },
+      { "type": "peak", "frequency": 5600, "gainDb": 7.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

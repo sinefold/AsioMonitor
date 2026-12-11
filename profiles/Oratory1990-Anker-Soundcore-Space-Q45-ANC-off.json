@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Anker-Soundcore-Space-Q45-ANC-off",
+  "eq": {
+    "preampDb": -4.5,
+    "bands": [
+      { "type": "peak", "frequency": 23, "gainDb": -13.3, "q": 0.3 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 120, "gainDb": -4.3, "q": 1.7 },
+      { "type": "peak", "frequency": 280, "gainDb": 4.0, "q": 0.4 },
+      { "type": "peak", "frequency": 535, "gainDb": -2.7, "q": 1.8 },
+      { "type": "peak", "frequency": 1080, "gainDb": -2.6, "q": 1.7 },
+      { "type": "highShelf", "frequency": 1500, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 6000, "gainDb": -1.5, "q": 3.0 },
+      { "type": "peak", "frequency": 9000, "gainDb": 3.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fiio-FH3",
+  "eq": {
+    "preampDb": -8,
+    "bands": [
+      { "type": "peak", "frequency": 35, "gainDb": 1.7, "q": 1.2 },
+      { "type": "peak", "frequency": 210, "gainDb": -4.4, "q": 0.3 },
+      { "type": "peak", "frequency": 220, "gainDb": -1.0, "q": 1.5 },
+      { "type": "peak", "frequency": 900, "gainDb": 3.5, "q": 0.4 },
+      { "type": "peak", "frequency": 1500, "gainDb": -5.3, "q": 1.1 },
+      { "type": "peak", "frequency": 2800, "gainDb": 2.0, "q": 2.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": 7.0, "q": 0.5 },
+      { "type": "peak", "frequency": 5100, "gainDb": 1.0, "q": 4.0 },
+      { "type": "peak", "frequency": 6800, "gainDb": -5.1, "q": 4.0 },
+      { "type": "peak", "frequency": 8400, "gainDb": -7.0, "q": 6.0 }
+    ]
+  }
+}

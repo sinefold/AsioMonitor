@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Final-Audio-Heaven-V",
+  "eq": {
+    "preampDb": -3.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 70, "gainDb": 3.5, "q": 0.71 },
+      { "type": "peak", "frequency": 234, "gainDb": -5.0, "q": 0.6 },
+      { "type": "peak", "frequency": 780, "gainDb": 0.6, "q": 1.4 },
+      { "type": "peak", "frequency": 1450, "gainDb": -1.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 1500, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2900, "gainDb": -4.8, "q": 2.6 },
+      { "type": "peak", "frequency": 5900, "gainDb": -4.1, "q": 4.5 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": -5.0, "q": 0.71 }
+    ]
+  }
+}

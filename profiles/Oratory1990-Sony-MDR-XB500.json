@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-MDR-XB500",
+  "eq": {
+    "preampDb": -3.2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 145, "gainDb": -3.8, "q": 1.4 },
+      { "type": "lowShelf", "frequency": 200, "gainDb": -9.0, "q": 0.71 },
+      { "type": "peak", "frequency": 950, "gainDb": 5.0, "q": 2.0 },
+      { "type": "peak", "frequency": 1500, "gainDb": -6.2, "q": 1.6 },
+      { "type": "peak", "frequency": 5280, "gainDb": -6.4, "q": 5.0 },
+      { "type": "peak", "frequency": 7800, "gainDb": 3.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

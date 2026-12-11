@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Hifiman-Edition-X",
+  "eq": {
+    "preampDb": -7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 112, "gainDb": 6.0, "q": 0.7 },
+      { "type": "peak", "frequency": 420, "gainDb": 2.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 600, "gainDb": 4.0, "q": 0.7 },
+      { "type": "peak", "frequency": 1100, "gainDb": -4.0, "q": 1.5 },
+      { "type": "peak", "frequency": 1700, "gainDb": 3.0, "q": 1.5 },
+      { "type": "peak", "frequency": 3000, "gainDb": -2.5, "q": 2.8 },
+      { "type": "peak", "frequency": 6200, "gainDb": -3.5, "q": 7.0 },
+      { "type": "peak", "frequency": 8400, "gainDb": -3.0, "q": 8.0 },
+      { "type": "highShelf", "frequency": 10100, "gainDb": 3.0, "q": 0.7 }
+    ]
+  }
+}

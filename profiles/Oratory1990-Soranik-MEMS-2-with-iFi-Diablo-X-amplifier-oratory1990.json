@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Soranik-MEMS-2-with-iFi-Diablo-X-amplifier-oratory1990",
+  "eq": {
+    "preampDb": -2.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 1.5, "q": 0.71 },
+      { "type": "peak", "frequency": 280, "gainDb": -2.3, "q": 0.7 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.5, "q": 1.4 },
+      { "type": "peak", "frequency": 2415, "gainDb": -8.0, "q": 2.8 },
+      { "type": "peak", "frequency": 3700, "gainDb": 3.4, "q": 1.4 },
+      { "type": "peak", "frequency": 9500, "gainDb": -3.0, "q": 6.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -6.0, "q": 0.71 }
+    ]
+  }
+}

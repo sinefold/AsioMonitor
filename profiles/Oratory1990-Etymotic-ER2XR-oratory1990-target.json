@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Etymotic-ER2XR-oratory1990-target",
+  "eq": {
+    "preampDb": -4.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 180, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 300, "gainDb": -0.8, "q": 1.0 },
+      { "type": "peak", "frequency": 1000, "gainDb": 4.5, "q": 1.3 },
+      { "type": "peak", "frequency": 1370, "gainDb": -7.2, "q": 1.0 },
+      { "type": "peak", "frequency": 2500, "gainDb": -2.3, "q": 2.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": 5.0, "q": 1.0 }
+    ]
+  }
+}

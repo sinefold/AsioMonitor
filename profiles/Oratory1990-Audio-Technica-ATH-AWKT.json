@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audio-Technica-ATH-AWKT",
+  "eq": {
+    "preampDb": -10.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 6.0, "q": 0.71 },
+      { "type": "peak", "frequency": 60, "gainDb": -2.7, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 220, "gainDb": 4.7, "q": 1.7 },
+      { "type": "peak", "frequency": 300, "gainDb": -1.8, "q": 3.0 },
+      { "type": "peak", "frequency": 1500, "gainDb": -4.8, "q": 1.2 },
+      { "type": "peak", "frequency": 3000, "gainDb": 4.5, "q": 1.4 },
+      { "type": "peak", "frequency": 4100, "gainDb": -4.5, "q": 5.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": 5.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

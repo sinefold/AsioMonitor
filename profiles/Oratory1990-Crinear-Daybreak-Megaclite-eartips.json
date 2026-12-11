@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Crinear-Daybreak-Megaclite-eartips",
+  "eq": {
+    "preampDb": -4.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 190, "gainDb": 1.2, "q": 0.71 },
+      { "type": "peak", "frequency": 300, "gainDb": -1.3, "q": 1.0 },
+      { "type": "peak", "frequency": 870, "gainDb": 1.1, "q": 2.0 },
+      { "type": "peak", "frequency": 1400, "gainDb": -0.5, "q": 2.0 },
+      { "type": "peak", "frequency": 2100, "gainDb": 1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": -1.6, "q": 3.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 7.0, "q": 0.35 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

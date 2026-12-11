@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-JVC-HA-FW01",
+  "eq": {
+    "preampDb": -3,
+    "bands": [
+      { "type": "peak", "frequency": 65, "gainDb": -8.6, "q": 0.25 },
+      { "type": "lowShelf", "frequency": 100, "gainDb": 10.0, "q": 0.6 },
+      { "type": "lowShelf", "frequency": 500, "gainDb": -4.7, "q": 0.71 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2750, "gainDb": -0.5, "q": 2.0 },
+      { "type": "peak", "frequency": 4800, "gainDb": -2.2, "q": 4.0 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": 3.0, "q": 0.71 }
+    ]
+  }
+}

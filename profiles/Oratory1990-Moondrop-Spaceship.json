@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-Spaceship",
+  "eq": {
+    "preampDb": -6.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 53, "gainDb": 7.0, "q": 0.7 },
+      { "type": "peak", "frequency": 220, "gainDb": -4.0, "q": 0.7 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.4, "q": 1.3 },
+      { "type": "peak", "frequency": 1350, "gainDb": -1.6, "q": 2.5 },
+      { "type": "peak", "frequency": 3050, "gainDb": -2.8, "q": 3.0 }
+    ]
+  }
+}

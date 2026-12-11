@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-K702-Geekria-earpads",
+  "eq": {
+    "preampDb": -9.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 4.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 760, "gainDb": 2.8, "q": 1.5 },
+      { "type": "peak", "frequency": 1700, "gainDb": -2.9, "q": 1.9 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": -3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2600, "gainDb": -3.9, "q": 1.5 },
+      { "type": "peak", "frequency": 3600, "gainDb": 3.8, "q": 1.4 },
+      { "type": "peak", "frequency": 5520, "gainDb": -3.9, "q": 4.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

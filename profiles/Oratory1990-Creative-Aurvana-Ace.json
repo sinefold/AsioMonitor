@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Creative-Aurvana-Ace",
+  "eq": {
+    "preampDb": -3.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": -1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 210, "gainDb": -4.9, "q": 0.6 },
+      { "type": "peak", "frequency": 820, "gainDb": 0.8, "q": 2.0 },
+      { "type": "peak", "frequency": 1900, "gainDb": 1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2750, "gainDb": -0.9, "q": 3.0 },
+      { "type": "peak", "frequency": 3700, "gainDb": 3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 4900, "gainDb": -3.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": 2.0, "q": 2.0 }
+    ]
+  }
+}

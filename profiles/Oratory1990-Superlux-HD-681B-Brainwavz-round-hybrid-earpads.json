@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Superlux-HD-681B-Brainwavz-round-hybrid-earpads",
+  "eq": {
+    "preampDb": -3.4,
+    "bands": [
+      { "type": "peak", "frequency": 49, "gainDb": -3.4, "q": 0.9 },
+      { "type": "peak", "frequency": 98, "gainDb": -9.1, "q": 0.55 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 268, "gainDb": -1.3, "q": 2.0 },
+      { "type": "peak", "frequency": 850, "gainDb": 0.8, "q": 0.7 },
+      { "type": "peak", "frequency": 1400, "gainDb": 1.9, "q": 2.5 },
+      { "type": "highShelf", "frequency": 1800, "gainDb": -7.5, "q": 0.71 },
+      { "type": "peak", "frequency": 2515, "gainDb": -2.4, "q": 1.8 },
+      { "type": "peak", "frequency": 5580, "gainDb": -9.5, "q": 5.0 }
+    ]
+  }
+}

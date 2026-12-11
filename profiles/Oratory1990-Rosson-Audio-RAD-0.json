@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Rosson-Audio-RAD-0",
+  "eq": {
+    "preampDb": -8.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 2.2, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 470, "gainDb": 1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 950, "gainDb": -0.8, "q": 1.4 },
+      { "type": "highShelf", "frequency": 1600, "gainDb": 9.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2100, "gainDb": 0.9, "q": 2.0 },
+      { "type": "peak", "frequency": 5900, "gainDb": -4.2, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -9.0, "q": 0.71 },
+      { "type": "peak", "frequency": 10800, "gainDb": -3.0, "q": 5.0 }
+    ]
+  }
+}

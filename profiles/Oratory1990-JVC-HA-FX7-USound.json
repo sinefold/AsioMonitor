@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-JVC-HA-FX7-USound",
+  "eq": {
+    "preampDb": -6.8,
+    "bands": [
+      { "type": "peak", "frequency": 270, "gainDb": -2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 870, "gainDb": 7.0, "q": 0.8 },
+      { "type": "peak", "frequency": 1250, "gainDb": -2.1, "q": 2.0 },
+      { "type": "peak", "frequency": 2260, "gainDb": 5.5, "q": 1.2 },
+      { "type": "peak", "frequency": 3200, "gainDb": -2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 4450, "gainDb": 4.2, "q": 2.0 },
+      { "type": "peak", "frequency": 6200, "gainDb": -6.4, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 3.0, "q": 0.71 }
+    ]
+  }
+}

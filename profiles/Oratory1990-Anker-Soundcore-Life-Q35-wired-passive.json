@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Anker-Soundcore-Life-Q35-wired-passive",
+  "eq": {
+    "preampDb": -6.2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 220, "gainDb": -5.8, "q": 1.1 },
+      { "type": "lowShelf", "frequency": 300, "gainDb": -18.0, "q": 0.71 },
+      { "type": "peak", "frequency": 550, "gainDb": 1.7, "q": 1.7 },
+      { "type": "peak", "frequency": 1250, "gainDb": -3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2500, "gainDb": -2.8, "q": 2.8 },
+      { "type": "peak", "frequency": 3500, "gainDb": 8.0, "q": 0.5 },
+      { "type": "peak", "frequency": 4700, "gainDb": -3.5, "q": 3.0 },
+      { "type": "peak", "frequency": 5500, "gainDb": -3.8, "q": 4.0 },
+      { "type": "peak", "frequency": 8100, "gainDb": -8.2, "q": 3.0 }
+    ]
+  }
+}

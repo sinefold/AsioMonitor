@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Bose-Soundsport-Free-USound-Target",
+  "eq": {
+    "preampDb": -1.6,
+    "bands": [
+      { "type": "peak", "frequency": 31, "gainDb": 1.6, "q": 1.5 },
+      { "type": "highShelf", "frequency": 185, "gainDb": -4.0, "q": 0.6 },
+      { "type": "peak", "frequency": 530, "gainDb": 0.6, "q": 1.0 },
+      { "type": "peak", "frequency": 1050, "gainDb": -1.1, "q": 2.0 },
+      { "type": "peak", "frequency": 2800, "gainDb": -1.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3500, "gainDb": 5.5, "q": 0.8 },
+      { "type": "peak", "frequency": 6300, "gainDb": -4.0, "q": 5.0 },
+      { "type": "peak", "frequency": 8100, "gainDb": -2.2, "q": 6.0 }
+    ]
+  }
+}

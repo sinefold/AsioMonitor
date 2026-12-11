@@ -8,3 +8,7 @@
 *.VC.db
 *.VC.opendb
 *.log
+
+# Python tooling
+__pycache__/
+

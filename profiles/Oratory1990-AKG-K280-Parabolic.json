@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-K280-Parabolic",
+  "eq": {
+    "preampDb": -3.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 85, "gainDb": 9.0, "q": 0.64 },
+      { "type": "peak", "frequency": 1320, "gainDb": 3.0, "q": 3.0 },
+      { "type": "lowShelf", "frequency": 1800, "gainDb": -5.2, "q": 0.7 },
+      { "type": "peak", "frequency": 1970, "gainDb": -2.1, "q": 4.0 },
+      { "type": "peak", "frequency": 2600, "gainDb": 0.9, "q": 3.0 },
+      { "type": "peak", "frequency": 3550, "gainDb": -2.5, "q": 4.5 },
+      { "type": "peak", "frequency": 4000, "gainDb": 1.1, "q": 4.0 },
+      { "type": "peak", "frequency": 5420, "gainDb": -7.9, "q": 6.0 },
+      { "type": "peak", "frequency": 6020, "gainDb": 2.8, "q": 6.0 },
+      { "type": "peak", "frequency": 7600, "gainDb": 3.0, "q": 5.0 }
+    ]
+  }
+}

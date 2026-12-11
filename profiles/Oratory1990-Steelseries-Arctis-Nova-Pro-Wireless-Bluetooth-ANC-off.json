@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Steelseries-Arctis-Nova-Pro-Wireless-Bluetooth-ANC-off",
+  "eq": {
+    "preampDb": -3,
+    "bands": [
+      { "type": "peak", "frequency": 130, "gainDb": -9.2, "q": 0.9 },
+      { "type": "peak", "frequency": 380, "gainDb": 1.8, "q": 2.0 },
+      { "type": "peak", "frequency": 1450, "gainDb": 3.1, "q": 1.4 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2800, "gainDb": -3.3, "q": 2.0 },
+      { "type": "peak", "frequency": 4800, "gainDb": -5.0, "q": 3.0 },
+      { "type": "peak", "frequency": 8100, "gainDb": -8.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

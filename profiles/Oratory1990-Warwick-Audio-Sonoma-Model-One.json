@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Warwick-Audio-Sonoma-Model-One",
+  "eq": {
+    "preampDb": -4.5,
+    "bands": [
+      { "type": "peak", "frequency": 73, "gainDb": -3.5, "q": 2.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 4.5, "q": 0.71 },
+      { "type": "peak", "frequency": 750, "gainDb": -1.5, "q": 1.6 },
+      { "type": "peak", "frequency": 1120, "gainDb": -2.5, "q": 2.0 },
+      { "type": "peak", "frequency": 2000, "gainDb": 2.9, "q": 2.0 },
+      { "type": "peak", "frequency": 3200, "gainDb": -1.6, "q": 2.0 },
+      { "type": "peak", "frequency": 5350, "gainDb": -2.8, "q": 6.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": 2.2, "q": 0.7 },
+      { "type": "peak", "frequency": 7900, "gainDb": -2.3, "q": 6.0 },
+      { "type": "peak", "frequency": 10100, "gainDb": -4.0, "q": 5.0 }
+    ]
+  }
+}

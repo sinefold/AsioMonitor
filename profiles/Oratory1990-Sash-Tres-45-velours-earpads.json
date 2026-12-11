@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sash-Tres-45-velours-earpads",
+  "eq": {
+    "preampDb": -12.5,
+    "bands": [
+      { "type": "peak", "frequency": 30, "gainDb": 7.0, "q": 0.8 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 220, "gainDb": -1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 850, "gainDb": 1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 1400, "gainDb": -2.1, "q": 2.5 },
+      { "type": "peak", "frequency": 1950, "gainDb": 3.5, "q": 1.4 },
+      { "type": "peak", "frequency": 5400, "gainDb": -4.2, "q": 1.6 },
+      { "type": "peak", "frequency": 7450, "gainDb": -2.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

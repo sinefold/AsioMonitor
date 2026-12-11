@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-OCX685",
+  "eq": {
+    "preampDb": -3.3,
+    "bands": [
+      { "type": "peak", "frequency": 800, "gainDb": 1.9, "q": 1.2 },
+      { "type": "peak", "frequency": 210, "gainDb": -6.0, "q": 0.55 },
+      { "type": "lowShelf", "frequency": 55, "gainDb": 3.5, "q": 0.7 },
+      { "type": "peak", "frequency": 1300, "gainDb": -0.5, "q": 2.0 },
+      { "type": "peak", "frequency": 5100, "gainDb": -6.0, "q": 4.0 }
+    ]
+  }
+}

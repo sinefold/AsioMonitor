@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-InEar-ProPhile-8-Bass-Treble-Switch-ON",
+  "eq": {
+    "preampDb": -4.2,
+    "bands": [
+      { "type": "peak", "frequency": 35, "gainDb": 1.1, "q": 1.1 },
+      { "type": "peak", "frequency": 160, "gainDb": -4.3, "q": 0.5 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.6, "q": 2.0 },
+      { "type": "peak", "frequency": 1500, "gainDb": -3.3, "q": 1.0 },
+      { "type": "peak", "frequency": 2600, "gainDb": 1.2, "q": 3.0 },
+      { "type": "peak", "frequency": 2750, "gainDb": 3.9, "q": 1.0 },
+      { "type": "peak", "frequency": 4500, "gainDb": 2.3, "q": 2.0 },
+      { "type": "peak", "frequency": 5600, "gainDb": -1.5, "q": 5.0 }
+    ]
+  }
+}

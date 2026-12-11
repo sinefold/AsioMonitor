@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD505",
+  "eq": {
+    "preampDb": -10.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 34, "gainDb": 6.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 600, "gainDb": 2.5, "q": 0.65 },
+      { "type": "peak", "frequency": 1250, "gainDb": -1.9, "q": 1.4 },
+      { "type": "peak", "frequency": 2550, "gainDb": -0.5, "q": 3.5 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 6.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3250, "gainDb": -2.3, "q": 2.5 },
+      { "type": "peak", "frequency": 5600, "gainDb": -3.4, "q": 3.0 },
+      { "type": "highShelf", "frequency": 12000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

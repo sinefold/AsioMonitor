@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD800S-Dekoni-Fenestrated-Sheepskin-Earpads",
+  "eq": {
+    "preampDb": -12.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 8.0, "q": 0.6 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1100, "gainDb": -1.6, "q": 1.1 },
+      { "type": "peak", "frequency": 2050, "gainDb": 6.5, "q": 1.0 },
+      { "type": "peak", "frequency": 2850, "gainDb": -5.8, "q": 2.0 },
+      { "type": "peak", "frequency": 3800, "gainDb": 2.5, "q": 1.4 },
+      { "type": "peak", "frequency": 4800, "gainDb": -4.1, "q": 4.0 },
+      { "type": "peak", "frequency": 6680, "gainDb": -3.0, "q": 5.0 },
+      { "type": "peak", "frequency": 8500, "gainDb": -3.3, "q": 8.0 },
+      { "type": "highShelf", "frequency": 9500, "gainDb": -6.0, "q": 0.7 }
+    ]
+  }
+}

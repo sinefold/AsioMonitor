@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD280-Pro",
+  "eq": {
+    "preampDb": -7,
+    "bands": [
+      { "type": "peak", "frequency": 40, "gainDb": -10.5, "q": 0.4 },
+      { "type": "peak", "frequency": 80, "gainDb": 6.0, "q": 1.4 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 125, "gainDb": -3.0, "q": 2.5 },
+      { "type": "peak", "frequency": 180, "gainDb": 4.6, "q": 2.0 },
+      { "type": "peak", "frequency": 1500, "gainDb": 1.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2600, "gainDb": -2.3, "q": 3.3 },
+      { "type": "peak", "frequency": 3500, "gainDb": 1.7, "q": 1.4 },
+      { "type": "peak", "frequency": 6050, "gainDb": -5.4, "q": 3.0 }
+    ]
+  }
+}

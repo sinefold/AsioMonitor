@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Hifiman-Sundara-2020-revised-earpads",
+  "eq": {
+    "preampDb": -7.5,
+    "bands": [
+      { "type": "peak", "frequency": 20, "gainDb": 3.0, "q": 1.4 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 350, "gainDb": -1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 950, "gainDb": -1.7, "q": 1.4 },
+      { "type": "peak", "frequency": 2200, "gainDb": 2.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 6000, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 13000, "gainDb": -3.0, "q": 4.0 }
+    ]
+  }
+}

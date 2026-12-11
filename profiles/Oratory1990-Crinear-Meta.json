@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Crinear-Meta",
+  "eq": {
+    "preampDb": -3.4,
+    "bands": [
+      { "type": "peak", "frequency": 133, "gainDb": 3.7, "q": 0.7 },
+      { "type": "peak", "frequency": 380, "gainDb": -2.0, "q": 0.8 },
+      { "type": "peak", "frequency": 900, "gainDb": 0.6, "q": 2.0 },
+      { "type": "peak", "frequency": 1280, "gainDb": -1.7, "q": 1.4 },
+      { "type": "peak", "frequency": 2750, "gainDb": -2.2, "q": 3.5 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 4.0, "q": 0.35 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -6.0, "q": 0.71 }
+    ]
+  }
+}

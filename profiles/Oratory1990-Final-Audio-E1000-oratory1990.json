@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Final-Audio-E1000-oratory1990",
+  "eq": {
+    "preampDb": -5.5,
+    "bands": [
+      { "type": "peak", "frequency": 30, "gainDb": 2.5, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 340, "gainDb": -3.0, "q": 0.8 },
+      { "type": "highShelf", "frequency": 1300, "gainDb": 1.8, "q": 0.71 },
+      { "type": "peak", "frequency": 1300, "gainDb": -1.6, "q": 2.0 },
+      { "type": "peak", "frequency": 3040, "gainDb": -1.8, "q": 3.0 },
+      { "type": "peak", "frequency": 5950, "gainDb": -6.2, "q": 3.0 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

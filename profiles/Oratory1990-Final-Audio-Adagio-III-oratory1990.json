@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Final-Audio-Adagio-III-oratory1990",
+  "eq": {
+    "preampDb": -2.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 400, "gainDb": -5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 20, "gainDb": -2.0, "q": 0.6 },
+      { "type": "peak", "frequency": 890, "gainDb": 2.2, "q": 1.4 },
+      { "type": "peak", "frequency": 2300, "gainDb": 2.5, "q": 2.0 },
+      { "type": "peak", "frequency": 3600, "gainDb": -5.6, "q": 2.5 },
+      { "type": "peak", "frequency": 6350, "gainDb": -14.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 7800, "gainDb": -8.0, "q": 0.71 }
+    ]
+  }
+}

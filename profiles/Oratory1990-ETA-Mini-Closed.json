@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-ETA-Mini-Closed",
+  "eq": {
+    "preampDb": -4.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 118, "gainDb": 2.0, "q": 1.2 },
+      { "type": "lowShelf", "frequency": 400, "gainDb": -5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 610, "gainDb": 2.0, "q": 0.9 },
+      { "type": "peak", "frequency": 1150, "gainDb": -2.1, "q": 1.5 },
+      { "type": "highShelf", "frequency": 2800, "gainDb": 6.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3150, "gainDb": -2.3, "q": 2.8 },
+      { "type": "peak", "frequency": 5450, "gainDb": -3.4, "q": 5.5 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -8.0, "q": 0.71 }
+    ]
+  }
+}

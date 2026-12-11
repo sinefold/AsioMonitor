@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Adam-SP-5",
+  "eq": {
+    "preampDb": -3.8,
+    "bands": [
+      { "type": "peak", "frequency": 30, "gainDb": 4.0, "q": 1.8 },
+      { "type": "peak", "frequency": 70, "gainDb": -3.1, "q": 2.0 },
+      { "type": "peak", "frequency": 155, "gainDb": -2.8, "q": 1.7 },
+      { "type": "peak", "frequency": 600, "gainDb": 0.5, "q": 1.7 },
+      { "type": "peak", "frequency": 1800, "gainDb": -3.5, "q": 1.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 1.0, "q": 0.7 },
+      { "type": "peak", "frequency": 4800, "gainDb": 4.0, "q": 2.5 },
+      { "type": "peak", "frequency": 5940, "gainDb": -15.0, "q": 5.0 },
+      { "type": "peak", "frequency": 13000, "gainDb": -13.5, "q": 3.0 }
+    ]
+  }
+}

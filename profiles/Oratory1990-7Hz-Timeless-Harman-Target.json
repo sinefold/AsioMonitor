@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-7Hz-Timeless-Harman-Target",
+  "eq": {
+    "preampDb": -3,
+    "bands": [
+      { "type": "peak", "frequency": 20, "gainDb": -5.5, "q": 0.4 },
+      { "type": "peak", "frequency": 70, "gainDb": -9.0, "q": 0.35 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 830, "gainDb": 0.5, "q": 2.0 },
+      { "type": "peak", "frequency": 1450, "gainDb": -1.5, "q": 1.0 },
+      { "type": "peak", "frequency": 2050, "gainDb": -2.3, "q": 2.1 },
+      { "type": "highShelf", "frequency": 2700, "gainDb": 3.0, "q": 0.7 },
+      { "type": "peak", "frequency": 2600, "gainDb": -1.0, "q": 5.0 }
+    ]
+  }
+}

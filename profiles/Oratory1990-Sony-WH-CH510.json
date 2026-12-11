@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-WH-CH510",
+  "eq": {
+    "preampDb": -4.8,
+    "bands": [
+      { "type": "peak", "frequency": 70, "gainDb": -9.1, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 230, "gainDb": 2.1, "q": 1.0 },
+      { "type": "peak", "frequency": 600, "gainDb": -1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 830, "gainDb": 1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 1400, "gainDb": -1.7, "q": 2.0 },
+      { "type": "peak", "frequency": 3700, "gainDb": -2.0, "q": 2.0 },
+      { "type": "peak", "frequency": 5200, "gainDb": 6.0, "q": 1.0 },
+      { "type": "peak", "frequency": 7700, "gainDb": -5.7, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 2.0, "q": 0.71 }
+    ]
+  }
+}

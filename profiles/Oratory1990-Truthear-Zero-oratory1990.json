@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Truthear-Zero-oratory1990",
+  "eq": {
+    "preampDb": -3.8,
+    "bands": [
+      { "type": "peak", "frequency": 20, "gainDb": 3.7, "q": 1.1 },
+      { "type": "lowShelf", "frequency": 100, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 190, "gainDb": 2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 600, "gainDb": 0.6, "q": 1.4 },
+      { "type": "peak", "frequency": 1370, "gainDb": -2.7, "q": 1.4 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": -1.9, "q": 0.71 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.8, "q": 1.8 },
+      { "type": "peak", "frequency": 4800, "gainDb": -1.5, "q": 3.5 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 0.0, "q": 0.71 }
+    ]
+  }
+}

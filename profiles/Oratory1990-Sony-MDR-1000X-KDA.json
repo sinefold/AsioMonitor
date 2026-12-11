@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-MDR-1000X-KDA",
+  "eq": {
+    "preampDb": -5.1,
+    "bands": [
+      { "type": "peak", "frequency": 160, "gainDb": -3.5, "q": 0.9 },
+      { "type": "peak", "frequency": 940, "gainDb": 2.0, "q": 5.0 },
+      { "type": "peak", "frequency": 1135, "gainDb": 5.0, "q": 2.0 },
+      { "type": "peak", "frequency": 1890, "gainDb": -4.0, "q": 3.0 },
+      { "type": "peak", "frequency": 2350, "gainDb": 2.0, "q": 5.0 },
+      { "type": "peak", "frequency": 2900, "gainDb": -1.5, "q": 6.0 },
+      { "type": "peak", "frequency": 3500, "gainDb": 1.6, "q": 6.0 },
+      { "type": "peak", "frequency": 4200, "gainDb": -3.5, "q": 4.0 },
+      { "type": "peak", "frequency": 5750, "gainDb": -9.0, "q": 8.0 },
+      { "type": "peak", "frequency": 6900, "gainDb": 2.5, "q": 5.0 }
+    ]
+  }
+}

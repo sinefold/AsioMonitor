@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Tin-Audio-P1-USound-Target",
+  "eq": {
+    "preampDb": -8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 135, "gainDb": 6.0, "q": 0.7 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 6.0, "q": 0.7 },
+      { "type": "peak", "frequency": 1400, "gainDb": -3.1, "q": 1.4 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.6, "q": 1.5 },
+      { "type": "lowShelf", "frequency": 47, "gainDb": 2.0, "q": 0.7 },
+      { "type": "peak", "frequency": 4400, "gainDb": -2.1, "q": 3.0 },
+      { "type": "peak", "frequency": 2800, "gainDb": 1.0, "q": 2.0 }
+    ]
+  }
+}

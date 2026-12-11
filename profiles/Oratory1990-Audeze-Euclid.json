@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audeze-Euclid",
+  "eq": {
+    "preampDb": -3.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 10.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 145, "gainDb": -7.0, "q": 0.6 },
+      { "type": "peak", "frequency": 640, "gainDb": 0.7, "q": 1.0 },
+      { "type": "highShelf", "frequency": 1800, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2150, "gainDb": -8.6, "q": 1.1 },
+      { "type": "peak", "frequency": 3100, "gainDb": 4.0, "q": 1.4 },
+      { "type": "peak", "frequency": 4850, "gainDb": -5.7, "q": 5.0 },
+      { "type": "peak", "frequency": 6800, "gainDb": -4.0, "q": 5.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": -8.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

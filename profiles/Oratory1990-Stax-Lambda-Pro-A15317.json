@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Stax-Lambda-Pro-A15317",
+  "eq": {
+    "preampDb": -3.3,
+    "bands": [
+      { "type": "peak", "frequency": 50, "gainDb": 5.0, "q": 2.0 },
+      { "type": "peak", "frequency": 78, "gainDb": -6.0, "q": 1.7 },
+      { "type": "peak", "frequency": 215, "gainDb": -1.6, "q": 1.5 },
+      { "type": "peak", "frequency": 1650, "gainDb": -5.3, "q": 1.1 },
+      { "type": "peak", "frequency": 3400, "gainDb": -1.2, "q": 4.0 },
+      { "type": "peak", "frequency": 4700, "gainDb": 2.0, "q": 3.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": -3.0, "q": 3.5 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -3.0, "q": 0.7 },
+      { "type": "peak", "frequency": 10650, "gainDb": -5.0, "q": 7.0 }
+    ]
+  }
+}

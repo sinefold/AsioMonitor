@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-MDR-M1",
+  "eq": {
+    "preampDb": -5.3,
+    "bands": [
+      { "type": "peak", "frequency": 50, "gainDb": -8.7, "q": 0.4 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 170, "gainDb": -1.8, "q": 2.8 },
+      { "type": "peak", "frequency": 235, "gainDb": 4.5, "q": 2.0 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 0.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3100, "gainDb": -1.0, "q": 5.0 },
+      { "type": "peak", "frequency": 4500, "gainDb": 6.4, "q": 1.4 },
+      { "type": "peak", "frequency": 4900, "gainDb": -2.4, "q": 5.0 },
+      { "type": "peak", "frequency": 9800, "gainDb": -3.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 5.0, "q": 0.71 }
+    ]
+  }
+}

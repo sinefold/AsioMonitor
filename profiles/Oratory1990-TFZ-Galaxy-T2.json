@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-TFZ-Galaxy-T2",
+  "eq": {
+    "preampDb": -0.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 350, "gainDb": -4.5, "q": 0.71 },
+      { "type": "peak", "frequency": 800, "gainDb": 1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2000, "gainDb": -5.3, "q": 1.0 },
+      { "type": "peak", "frequency": 3100, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 4550, "gainDb": -6.0, "q": 4.0 },
+      { "type": "peak", "frequency": 9800, "gainDb": -4.0, "q": 6.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": -5.0, "q": 4.5 }
+    ]
+  }
+}

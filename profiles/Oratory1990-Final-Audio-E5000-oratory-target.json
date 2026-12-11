@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Final-Audio-E5000-oratory-target",
+  "eq": {
+    "preampDb": -3.9,
+    "bands": [
+      { "type": "peak", "frequency": 46, "gainDb": -2.2, "q": 0.71 },
+      { "type": "peak", "frequency": 234, "gainDb": -2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 800, "gainDb": 1.9, "q": 1.6 },
+      { "type": "peak", "frequency": 1230, "gainDb": -1.2, "q": 1.1 },
+      { "type": "peak", "frequency": 2200, "gainDb": 1.6, "q": 2.0 },
+      { "type": "peak", "frequency": 3080, "gainDb": -2.1, "q": 2.5 },
+      { "type": "peak", "frequency": 5500, "gainDb": 4.0, "q": 1.5 }
+    ]
+  }
+}

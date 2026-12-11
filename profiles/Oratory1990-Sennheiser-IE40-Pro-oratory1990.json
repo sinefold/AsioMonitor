@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-IE40-Pro-oratory1990",
+  "eq": {
+    "preampDb": -5.3,
+    "bands": [
+      { "type": "peak", "frequency": 23, "gainDb": 2.0, "q": 1.1 },
+      { "type": "lowShelf", "frequency": 130, "gainDb": 3.3, "q": 0.71 },
+      { "type": "peak", "frequency": 1380, "gainDb": -2.6, "q": 1.6 },
+      { "type": "peak", "frequency": 3150, "gainDb": 5.4, "q": 0.8 },
+      { "type": "peak", "frequency": 11000, "gainDb": -6.0, "q": 1.0 }
+    ]
+  }
+}

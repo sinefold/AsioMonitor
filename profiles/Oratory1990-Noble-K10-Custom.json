@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Noble-K10-Custom",
+  "eq": {
+    "preampDb": -5,
+    "bands": [
+      { "type": "peak", "frequency": 250, "gainDb": -3.7, "q": 0.45 },
+      { "type": "peak", "frequency": 800, "gainDb": 3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 1430, "gainDb": -5.9, "q": 1.0 },
+      { "type": "peak", "frequency": 2500, "gainDb": -3.2, "q": 1.5 },
+      { "type": "peak", "frequency": 3270, "gainDb": -2.2, "q": 6.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": 8.0, "q": 0.8 },
+      { "type": "peak", "frequency": 5420, "gainDb": -13.2, "q": 3.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": 4.0, "q": 1.0 },
+      { "type": "peak", "frequency": 9400, "gainDb": -4.0, "q": 6.0 },
+      { "type": "peak", "frequency": 11350, "gainDb": -6.7, "q": 4.0 }
+    ]
+  }
+}

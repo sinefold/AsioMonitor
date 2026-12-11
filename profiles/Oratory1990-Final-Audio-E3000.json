@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Final-Audio-E3000",
+  "eq": {
+    "preampDb": -5.5,
+    "bands": [
+      { "type": "peak", "frequency": 75, "gainDb": -11.0, "q": 0.35 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 810, "gainDb": 1.7, "q": 1.4 },
+      { "type": "peak", "frequency": 2200, "gainDb": 2.7, "q": 1.4 },
+      { "type": "peak", "frequency": 4600, "gainDb": 4.5, "q": 1.4 },
+      { "type": "peak", "frequency": 7500, "gainDb": -2.1, "q": 3.0 },
+      { "type": "peak", "frequency": 9000, "gainDb": -1.0, "q": 3.0 }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-WF-C500",
+  "eq": {
+    "preampDb": -4,
+    "bands": [
+      { "type": "peak", "frequency": 23, "gainDb": -2.5, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 140, "gainDb": 1.5, "q": 1.2 },
+      { "type": "peak", "frequency": 820, "gainDb": 2.0, "q": 2.0 },
+      { "type": "peak", "frequency": 1400, "gainDb": -1.0, "q": 1.8 },
+      { "type": "peak", "frequency": 2850, "gainDb": -5.0, "q": 2.0 },
+      { "type": "peak", "frequency": 5100, "gainDb": 5.0, "q": 1.2 },
+      { "type": "peak", "frequency": 7000, "gainDb": -2.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 0.0, "q": 0.71 }
+    ]
+  }
+}

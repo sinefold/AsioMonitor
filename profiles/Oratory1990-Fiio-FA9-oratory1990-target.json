@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fiio-FA9-oratory1990-target",
+  "eq": {
+    "preampDb": -4.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 38, "gainDb": -4.3, "q": 0.71 },
+      { "type": "peak", "frequency": 75, "gainDb": -6.2, "q": 0.5 },
+      { "type": "lowShelf", "frequency": 150, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 800, "gainDb": 0.5, "q": 1.0 },
+      { "type": "peak", "frequency": 1400, "gainDb": -3.5, "q": 1.4 },
+      { "type": "highShelf", "frequency": 1800, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 4250, "gainDb": -3.2, "q": 5.0 },
+      { "type": "peak", "frequency": 6300, "gainDb": -1.8, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -6.0, "q": 0.71 }
+    ]
+  }
+}

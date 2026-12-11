@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-JBL-T450BT",
+  "eq": {
+    "preampDb": -4.2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 110, "gainDb": -7.2, "q": 0.4 },
+      { "type": "lowShelf", "frequency": 350, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 400, "gainDb": 3.1, "q": 1.4 },
+      { "type": "peak", "frequency": 950, "gainDb": -2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 2200, "gainDb": 3.0, "q": 1.4 },
+      { "type": "peak", "frequency": 3250, "gainDb": -2.9, "q": 2.3 },
+      { "type": "highShelf", "frequency": 5000, "gainDb": 4.0, "q": 0.71 }
+    ]
+  }
+}

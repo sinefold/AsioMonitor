@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Campfire-Audio-Vega-Foam-Eartips",
+  "eq": {
+    "preampDb": -11.3,
+    "bands": [
+      { "type": "peak", "frequency": 200, "gainDb": -6.3, "q": 0.38 },
+      { "type": "peak", "frequency": 400, "gainDb": 1.2, "q": 1.5 },
+      { "type": "peak", "frequency": 800, "gainDb": 3.3, "q": 0.82 },
+      { "type": "peak", "frequency": 1150, "gainDb": -0.4, "q": 4.0 },
+      { "type": "peak", "frequency": 1700, "gainDb": -4.4, "q": 0.9 },
+      { "type": "peak", "frequency": 2550, "gainDb": 0.9, "q": 3.0 },
+      { "type": "peak", "frequency": 3250, "gainDb": 13.0, "q": 0.85 },
+      { "type": "peak", "frequency": 5250, "gainDb": -1.7, "q": 5.0 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": -10.0, "q": 0.7 },
+      { "type": "peak", "frequency": 13000, "gainDb": 4.0, "q": 2.0 }
+    ]
+  }
+}

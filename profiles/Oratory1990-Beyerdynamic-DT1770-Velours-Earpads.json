@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-DT1770-Velours-Earpads",
+  "eq": {
+    "preampDb": -3.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 135, "gainDb": -5.3, "q": 0.9 },
+      { "type": "peak", "frequency": 240, "gainDb": 5.1, "q": 2.0 },
+      { "type": "peak", "frequency": 1100, "gainDb": -1.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 1500, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.2, "q": 4.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": -2.3, "q": 3.0 },
+      { "type": "peak", "frequency": 8100, "gainDb": -6.5, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Koss-KPH30i",
+  "eq": {
+    "preampDb": -5.3,
+    "bands": [
+      { "type": "peak", "frequency": 95, "gainDb": -2.9, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 185, "gainDb": -3.4, "q": 0.8 },
+      { "type": "peak", "frequency": 2100, "gainDb": -5.2, "q": 1.3 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 5.0, "q": 0.35 },
+      { "type": "peak", "frequency": 5100, "gainDb": -4.8, "q": 5.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 9700, "gainDb": -4.0, "q": 6.0 }
+    ]
+  }
+}

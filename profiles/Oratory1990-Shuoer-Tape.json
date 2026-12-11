@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shuoer-Tape",
+  "eq": {
+    "preampDb": -4.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 9.9, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 135, "gainDb": -10.5, "q": 0.71 },
+      { "type": "peak", "frequency": 230, "gainDb": -1.7, "q": 1.2 },
+      { "type": "peak", "frequency": 900, "gainDb": 2.9, "q": 1.0 },
+      { "type": "peak", "frequency": 2050, "gainDb": 1.0, "q": 2.5 },
+      { "type": "peak", "frequency": 3300, "gainDb": -3.8, "q": 2.0 },
+      { "type": "peak", "frequency": 3900, "gainDb": -1.4, "q": 4.0 },
+      { "type": "peak", "frequency": 6500, "gainDb": 5.0, "q": 1.4 }
+    ]
+  }
+}

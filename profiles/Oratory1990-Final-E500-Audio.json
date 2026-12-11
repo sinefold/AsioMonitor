@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Final-E500-Audio",
+  "eq": {
+    "preampDb": -7.2,
+    "bands": [
+      { "type": "peak", "frequency": 78, "gainDb": -8.7, "q": 0.42 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 9.9, "q": 0.71 },
+      { "type": "peak", "frequency": 310, "gainDb": -3.5, "q": 0.8 },
+      { "type": "peak", "frequency": 580, "gainDb": -1.2, "q": 1.2 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.0, "q": 2.5 },
+      { "type": "peak", "frequency": 1100, "gainDb": -2.3, "q": 1.0 },
+      { "type": "peak", "frequency": 3300, "gainDb": -0.7, "q": 3.0 },
+      { "type": "peak", "frequency": 6100, "gainDb": -0.9, "q": 3.5 }
+    ]
+  }
+}

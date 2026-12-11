@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Superlux-HD-651",
+  "eq": {
+    "preampDb": -13,
+    "bands": [
+      { "type": "lowShelf", "frequency": 140, "gainDb": 9.0, "q": 0.7 },
+      { "type": "peak", "frequency": 335, "gainDb": -3.2, "q": 1.0 },
+      { "type": "peak", "frequency": 1700, "gainDb": -1.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 3.0, "q": 0.7 },
+      { "type": "peak", "frequency": 3000, "gainDb": -4.0, "q": 4.5 },
+      { "type": "peak", "frequency": 4800, "gainDb": -6.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": 5.0, "q": 0.7 },
+      { "type": "peak", "frequency": 7600, "gainDb": -6.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 12000, "gainDb": 5.0, "q": 0.7 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beats-Studio3-Wireless",
+  "eq": {
+    "preampDb": -7.4,
+    "bands": [
+      { "type": "peak", "frequency": 73, "gainDb": -4.2, "q": 1.3 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 150, "gainDb": 0.8, "q": 1.4 },
+      { "type": "peak", "frequency": 380, "gainDb": -5.2, "q": 1.0 },
+      { "type": "peak", "frequency": 620, "gainDb": 4.3, "q": 1.3 },
+      { "type": "peak", "frequency": 2150, "gainDb": 6.0, "q": 1.0 },
+      { "type": "peak", "frequency": 3100, "gainDb": -3.9, "q": 3.0 },
+      { "type": "peak", "frequency": 3700, "gainDb": -2.3, "q": 3.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": 7.0, "q": 1.2 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

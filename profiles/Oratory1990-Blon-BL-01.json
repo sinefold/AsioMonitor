@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Blon-BL-01",
+  "eq": {
+    "preampDb": -1.6,
+    "bands": [
+      { "type": "peak", "frequency": 185, "gainDb": -6.2, "q": 0.4 },
+      { "type": "peak", "frequency": 720, "gainDb": 2.4, "q": 0.7 },
+      { "type": "peak", "frequency": 1250, "gainDb": -0.8, "q": 1.4 },
+      { "type": "peak", "frequency": 2300, "gainDb": -0.6, "q": 2.0 },
+      { "type": "peak", "frequency": 3800, "gainDb": 2.1, "q": 1.4 },
+      { "type": "peak", "frequency": 4800, "gainDb": -1.7, "q": 3.5 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-IE800S",
+  "eq": {
+    "preampDb": -8.9,
+    "bands": [
+      { "type": "peak", "frequency": 190, "gainDb": -5.5, "q": 0.5 },
+      { "type": "peak", "frequency": 200, "gainDb": 1.0, "q": 3.0 },
+      { "type": "peak", "frequency": 1180, "gainDb": -2.5, "q": 2.0 },
+      { "type": "peak", "frequency": 1670, "gainDb": -4.0, "q": 1.9 },
+      { "type": "peak", "frequency": 3400, "gainDb": 9.6, "q": 0.8 },
+      { "type": "peak", "frequency": 5600, "gainDb": -6.1, "q": 4.5 },
+      { "type": "peak", "frequency": 7200, "gainDb": 2.5, "q": 2.0 },
+      { "type": "peak", "frequency": 7430, "gainDb": -2.0, "q": 4.0 },
+      { "type": "peak", "frequency": 14750, "gainDb": -6.0, "q": 1.3 }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Truthear-Nova",
+  "eq": {
+    "preampDb": 0,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": -1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 1270, "gainDb": -1.1, "q": 1.8 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3000, "gainDb": -1.2, "q": 3.0 },
+      { "type": "peak", "frequency": 7000, "gainDb": -2.0, "q": 2.5 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 0.0, "q": 0.71 }
+    ]
+  }
+}

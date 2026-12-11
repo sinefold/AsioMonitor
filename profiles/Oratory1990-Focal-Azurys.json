@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Focal-Azurys",
+  "eq": {
+    "preampDb": -2.6,
+    "bands": [
+      { "type": "peak", "frequency": 35, "gainDb": -8.1, "q": 0.35 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 220, "gainDb": 0.8, "q": 1.0 },
+      { "type": "highShelf", "frequency": 2100, "gainDb": 6.0, "q": 0.4 },
+      { "type": "peak", "frequency": 3400, "gainDb": -5.0, "q": 1.9 },
+      { "type": "peak", "frequency": 6750, "gainDb": -2.6, "q": 4.0 },
+      { "type": "peak", "frequency": 8200, "gainDb": -3.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -6.0, "q": 0.71 }
+    ]
+  }
+}

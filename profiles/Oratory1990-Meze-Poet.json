@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Meze-Poet",
+  "eq": {
+    "preampDb": -5.5,
+    "bands": [
+      { "type": "peak", "frequency": 85, "gainDb": -1.5, "q": 1.2 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 220, "gainDb": -2.1, "q": 1.2 },
+      { "type": "peak", "frequency": 1050, "gainDb": -2.8, "q": 1.5 },
+      { "type": "peak", "frequency": 2000, "gainDb": 2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 2900, "gainDb": -2.1, "q": 3.5 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 6.0, "q": 0.35 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -10.0, "q": 0.71 }
+    ]
+  }
+}

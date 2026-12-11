@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Logitech-G930",
+  "eq": {
+    "preampDb": -6.7,
+    "bands": [
+      { "type": "peak", "frequency": 150, "gainDb": -5.2, "q": 1.4 },
+      { "type": "peak", "frequency": 270, "gainDb": 3.0, "q": 3.0 },
+      { "type": "peak", "frequency": 1280, "gainDb": -1.2, "q": 6.0 },
+      { "type": "peak", "frequency": 400, "gainDb": 0.7, "q": 1.0 },
+      { "type": "peak", "frequency": 72, "gainDb": 2.0, "q": 4.0 },
+      { "type": "peak", "frequency": 3400, "gainDb": 7.0, "q": 3.0 },
+      { "type": "peak", "frequency": 2450, "gainDb": -1.1, "q": 5.0 },
+      { "type": "peak", "frequency": 6100, "gainDb": -6.0, "q": 6.0 },
+      { "type": "peak", "frequency": 4450, "gainDb": -3.0, "q": 8.0 },
+      { "type": "peak", "frequency": 45, "gainDb": -1.0, "q": 2.0 }
+    ]
+  }
+}

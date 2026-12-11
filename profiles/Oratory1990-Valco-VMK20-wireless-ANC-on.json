@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Valco-VMK20-wireless-ANC-on",
+  "eq": {
+    "preampDb": -7.4,
+    "bands": [
+      { "type": "peak", "frequency": 57, "gainDb": -2.4, "q": 0.8 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 720, "gainDb": -1.5, "q": 4.5 },
+      { "type": "peak", "frequency": 800, "gainDb": 2.0, "q": 2.0 },
+      { "type": "peak", "frequency": 1050, "gainDb": -3.2, "q": 2.5 },
+      { "type": "peak", "frequency": 2900, "gainDb": 9.5, "q": 0.6 },
+      { "type": "peak", "frequency": 3000, "gainDb": -4.1, "q": 3.0 },
+      { "type": "peak", "frequency": 5900, "gainDb": -7.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 12000, "gainDb": 2.0, "q": 0.71 }
+    ]
+  }
+}

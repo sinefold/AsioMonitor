@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Focal-Radiance",
+  "eq": {
+    "preampDb": -3.2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 135, "gainDb": -5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 130, "gainDb": -2.5, "q": 1.2 },
+      { "type": "peak", "frequency": 220, "gainDb": 1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 1050, "gainDb": -0.8, "q": 2.2 },
+      { "type": "peak", "frequency": 2950, "gainDb": -2.5, "q": 3.5 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 4.5, "q": 0.71 },
+      { "type": "peak", "frequency": 5800, "gainDb": -1.5, "q": 5.0 },
+      { "type": "peak", "frequency": 7900, "gainDb": -3.3, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -4.5, "q": 0.71 }
+    ]
+  }
+}

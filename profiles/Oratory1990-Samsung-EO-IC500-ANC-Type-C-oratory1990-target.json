@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Samsung-EO-IC500-ANC-Type-C-oratory1990-target",
+  "eq": {
+    "preampDb": -5.9,
+    "bands": [
+      { "type": "peak", "frequency": 25, "gainDb": 4.0, "q": 1.2 },
+      { "type": "lowShelf", "frequency": 160, "gainDb": 1.9, "q": 0.71 },
+      { "type": "peak", "frequency": 1200, "gainDb": -4.2, "q": 1.9 },
+      { "type": "peak", "frequency": 1700, "gainDb": -6.5, "q": 2.0 },
+      { "type": "highShelf", "frequency": 1800, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 4800, "gainDb": -5.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -7.0, "q": 0.71 }
+    ]
+  }
+}

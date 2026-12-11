@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD560S",
+  "eq": {
+    "preampDb": -9.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 28, "gainDb": 4.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 600, "gainDb": 2.5, "q": 0.3 },
+      { "type": "peak", "frequency": 1200, "gainDb": -2.3, "q": 1.4 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 5.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3050, "gainDb": -1.2, "q": 3.5 },
+      { "type": "peak", "frequency": 4350, "gainDb": -3.0, "q": 6.0 },
+      { "type": "peak", "frequency": 5600, "gainDb": -1.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

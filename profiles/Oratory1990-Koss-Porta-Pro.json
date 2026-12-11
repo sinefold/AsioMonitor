@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Koss-Porta-Pro",
+  "eq": {
+    "preampDb": -4.8,
+    "bands": [
+      { "type": "peak", "frequency": 80, "gainDb": -5.3, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 195, "gainDb": -4.1, "q": 0.7 },
+      { "type": "peak", "frequency": 2050, "gainDb": -4.6, "q": 1.1 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 5.0, "q": 0.35 },
+      { "type": "peak", "frequency": 4800, "gainDb": 4.5, "q": 1.4 },
+      { "type": "peak", "frequency": 5350, "gainDb": -11.0, "q": 4.0 },
+      { "type": "peak", "frequency": 9700, "gainDb": -6.0, "q": 7.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

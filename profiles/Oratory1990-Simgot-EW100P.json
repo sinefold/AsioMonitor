@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Simgot-EW100P",
+  "eq": {
+    "preampDb": -2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 170, "gainDb": 2.0, "q": 0.71 },
+      { "type": "peak", "frequency": 260, "gainDb": -0.5, "q": 1.4 },
+      { "type": "peak", "frequency": 830, "gainDb": 0.7, "q": 1.4 },
+      { "type": "highShelf", "frequency": 1200, "gainDb": -1.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1350, "gainDb": -1.7, "q": 2.0 },
+      { "type": "peak", "frequency": 5450, "gainDb": -1.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 5500, "gainDb": 1.5, "q": 0.71 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 16700, "gainDb": -4.0, "q": 3.0 }
+    ]
+  }
+}

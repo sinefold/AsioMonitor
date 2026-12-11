@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Lioncast-X55",
+  "eq": {
+    "preampDb": -6.4,
+    "bands": [
+      { "type": "peak", "frequency": 58, "gainDb": -6.3, "q": 0.4 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 170, "gainDb": -2.4, "q": 1.9 },
+      { "type": "peak", "frequency": 260, "gainDb": 3.0, "q": 1.4 },
+      { "type": "peak", "frequency": 900, "gainDb": -0.8, "q": 1.0 },
+      { "type": "peak", "frequency": 3600, "gainDb": 7.0, "q": 0.7 },
+      { "type": "peak", "frequency": 4930, "gainDb": -4.9, "q": 3.5 },
+      { "type": "peak", "frequency": 7950, "gainDb": -2.1, "q": 6.0 }
+    ]
+  }
+}

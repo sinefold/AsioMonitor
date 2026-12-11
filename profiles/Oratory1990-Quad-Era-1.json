@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Quad-Era-1",
+  "eq": {
+    "preampDb": -6.5,
+    "bands": [
+      { "type": "peak", "frequency": 90, "gainDb": -3.5, "q": 0.3 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1030, "gainDb": -4.7, "q": 1.5 },
+      { "type": "peak", "frequency": 2200, "gainDb": 3.0, "q": 1.6 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 4.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3200, "gainDb": -4.0, "q": 3.5 },
+      { "type": "peak", "frequency": 4100, "gainDb": 6.0, "q": 1.4 },
+      { "type": "peak", "frequency": 5000, "gainDb": -3.0, "q": 6.0 },
+      { "type": "peak", "frequency": 7000, "gainDb": -4.6, "q": 1.7 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

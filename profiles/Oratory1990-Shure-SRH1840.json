@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shure-SRH1840",
+  "eq": {
+    "preampDb": -10.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 33, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 210, "gainDb": -1.8, "q": 1.0 },
+      { "type": "peak", "frequency": 650, "gainDb": 2.4, "q": 0.7 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3300, "gainDb": -7.8, "q": 1.0 },
+      { "type": "peak", "frequency": 4600, "gainDb": 3.0, "q": 1.4 },
+      { "type": "peak", "frequency": 6200, "gainDb": -4.0, "q": 4.0 },
+      { "type": "peak", "frequency": 8600, "gainDb": -5.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

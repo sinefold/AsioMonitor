@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Earfun-Free-Pro-Oluv-Edition",
+  "eq": {
+    "preampDb": -4.4,
+    "bands": [
+      { "type": "peak", "frequency": 80, "gainDb": 4.5, "q": 1.0 },
+      { "type": "peak", "frequency": 320, "gainDb": -1.7, "q": 1.0 },
+      { "type": "peak", "frequency": 1370, "gainDb": -2.4, "q": 1.8 },
+      { "type": "peak", "frequency": 1860, "gainDb": -0.7, "q": 3.0 },
+      { "type": "peak", "frequency": 2760, "gainDb": -3.0, "q": 3.0 },
+      { "type": "peak", "frequency": 4200, "gainDb": -1.1, "q": 4.0 },
+      { "type": "peak", "frequency": 12500, "gainDb": -3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 16500, "gainDb": -2.0, "q": 2.0 }
+    ]
+  }
+}

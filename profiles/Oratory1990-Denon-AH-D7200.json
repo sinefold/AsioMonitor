@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Denon-AH-D7200",
+  "eq": {
+    "preampDb": -6.2,
+    "bands": [
+      { "type": "peak", "frequency": 40, "gainDb": -3.9, "q": 0.35 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 380, "gainDb": 2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 900, "gainDb": -3.5, "q": 1.0 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2200, "gainDb": 5.0, "q": 1.4 },
+      { "type": "peak", "frequency": 2850, "gainDb": -2.8, "q": 2.5 },
+      { "type": "peak", "frequency": 5580, "gainDb": -7.1, "q": 3.5 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -5.0, "q": 0.71 }
+    ]
+  }
+}

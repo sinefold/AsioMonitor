@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Light-Harmonic-Mera",
+  "eq": {
+    "preampDb": -5,
+    "bands": [
+      { "type": "peak", "frequency": 16, "gainDb": -4.5, "q": 0.9 },
+      { "type": "peak", "frequency": 55, "gainDb": -13.0, "q": 0.3 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 650, "gainDb": 2.7, "q": 1.4 },
+      { "type": "peak", "frequency": 2550, "gainDb": -1.6, "q": 3.5 },
+      { "type": "peak", "frequency": 3550, "gainDb": 3.0, "q": 1.4 },
+      { "type": "peak", "frequency": 5130, "gainDb": -6.8, "q": 3.5 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 8000, "gainDb": -5.8, "q": 4.5 }
+    ]
+  }
+}

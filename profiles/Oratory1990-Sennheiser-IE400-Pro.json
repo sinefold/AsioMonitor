@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-IE400-Pro",
+  "eq": {
+    "preampDb": -8.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 4.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 350, "gainDb": -4.5, "q": 0.71 },
+      { "type": "peak", "frequency": 800, "gainDb": 2.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 1400, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 1600, "gainDb": -2.4, "q": 1.5 },
+      { "type": "peak", "frequency": 5150, "gainDb": -3.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": -10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 8700, "gainDb": -8.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Creative-SoundblasterX-H6-passive",
+  "eq": {
+    "preampDb": -6.2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 130, "gainDb": -5.4, "q": 0.25 },
+      { "type": "peak", "frequency": 590, "gainDb": 7.4, "q": 1.1 },
+      { "type": "peak", "frequency": 970, "gainDb": -8.4, "q": 1.5 },
+      { "type": "peak", "frequency": 2400, "gainDb": 9.4, "q": 1.0 },
+      { "type": "peak", "frequency": 3250, "gainDb": -9.5, "q": 2.5 },
+      { "type": "peak", "frequency": 4950, "gainDb": -3.4, "q": 7.0 },
+      { "type": "peak", "frequency": 5320, "gainDb": -6.6, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 10550, "gainDb": -4.0, "q": 7.0 }
+    ]
+  }
+}

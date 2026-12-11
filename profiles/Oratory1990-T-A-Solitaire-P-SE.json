@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-T-A-Solitaire-P-SE",
+  "eq": {
+    "preampDb": -6.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 45, "gainDb": 3.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 350, "gainDb": -2.0, "q": 1.0 },
+      { "type": "highShelf", "frequency": 1500, "gainDb": 6.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2800, "gainDb": -1.2, "q": 3.0 },
+      { "type": "peak", "frequency": 6600, "gainDb": -3.8, "q": 5.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": -5.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 8200, "gainDb": -6.0, "q": 0.71 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Denon-AH-D9200-octave-band-EQ",
+  "eq": {
+    "preampDb": -4,
+    "bands": [
+      { "type": "peak", "frequency": 31.5, "gainDb": 3.0, "q": 1.41 },
+      { "type": "peak", "frequency": 63, "gainDb": 2.7, "q": 1.41 },
+      { "type": "peak", "frequency": 125, "gainDb": -0.7, "q": 1.41 },
+      { "type": "peak", "frequency": 250, "gainDb": -1.0, "q": 1.41 },
+      { "type": "peak", "frequency": 500, "gainDb": 1.6, "q": 1.41 },
+      { "type": "peak", "frequency": 1000, "gainDb": -2.6, "q": 1.41 },
+      { "type": "peak", "frequency": 2000, "gainDb": 4.3, "q": 1.41 },
+      { "type": "peak", "frequency": 4000, "gainDb": 0.0, "q": 1.41 },
+      { "type": "peak", "frequency": 8000, "gainDb": 2.6, "q": 1.41 },
+      { "type": "peak", "frequency": 16000, "gainDb": -5.0, "q": 1.41 }
+    ]
+  }
+}

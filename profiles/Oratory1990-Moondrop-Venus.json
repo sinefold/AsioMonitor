@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-Venus",
+  "eq": {
+    "preampDb": -6.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 45, "gainDb": 3.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 120, "gainDb": 5.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 600, "gainDb": -2.0, "q": 0.71 },
+      { "type": "peak", "frequency": 1170, "gainDb": -1.4, "q": 3.0 },
+      { "type": "peak", "frequency": 2100, "gainDb": 3.4, "q": 1.1 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.5, "q": 2.2 },
+      { "type": "peak", "frequency": 8050, "gainDb": -1.3, "q": 3.5 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

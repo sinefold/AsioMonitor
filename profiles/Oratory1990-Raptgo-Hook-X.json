@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Raptgo-Hook-X",
+  "eq": {
+    "preampDb": -3.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 170, "gainDb": -3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 750, "gainDb": 1.5, "q": 1.0 },
+      { "type": "peak", "frequency": 2100, "gainDb": -5.0, "q": 1.0 },
+      { "type": "peak", "frequency": 3400, "gainDb": 6.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

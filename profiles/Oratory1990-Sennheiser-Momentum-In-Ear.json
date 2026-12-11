@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-Momentum-In-Ear",
+  "eq": {
+    "preampDb": -12.5,
+    "bands": [
+      { "type": "peak", "frequency": 50, "gainDb": 0.4, "q": 2.0 },
+      { "type": "lowShelf", "frequency": 60, "gainDb": 2.0, "q": 0.7 },
+      { "type": "peak", "frequency": 175, "gainDb": -3.0, "q": 0.7 },
+      { "type": "peak", "frequency": 260, "gainDb": -1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 850, "gainDb": 3.5, "q": 1.0 },
+      { "type": "peak", "frequency": 2100, "gainDb": -0.6, "q": 2.0 },
+      { "type": "peak", "frequency": 3700, "gainDb": 12.8, "q": 0.4 },
+      { "type": "peak", "frequency": 6800, "gainDb": -6.2, "q": 4.5 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -15.0, "q": 0.7 },
+      { "type": "peak", "frequency": 12000, "gainDb": 8.0, "q": 3.0 }
+    ]
+  }
+}

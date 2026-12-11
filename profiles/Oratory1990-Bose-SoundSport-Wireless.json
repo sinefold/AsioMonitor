@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Bose-SoundSport-Wireless",
+  "eq": {
+    "preampDb": -3,
+    "bands": [
+      { "type": "peak", "frequency": 200, "gainDb": -0.8, "q": 1.41 },
+      { "type": "lowShelf", "frequency": 400, "gainDb": -4.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1450, "gainDb": 1.6, "q": 2.0 },
+      { "type": "highShelf", "frequency": 1600, "gainDb": 3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3100, "gainDb": -1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 5250, "gainDb": -2.0, "q": 5.0 }
+    ]
+  }
+}

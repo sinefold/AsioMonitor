@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-IE80S-USound-Target",
+  "eq": {
+    "preampDb": -1.5,
+    "bands": [
+      { "type": "peak", "frequency": 95, "gainDb": 0.6, "q": 2.0 },
+      { "type": "peak", "frequency": 240, "gainDb": -2.5, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 600, "gainDb": -6.0, "q": 0.7 },
+      { "type": "peak", "frequency": 950, "gainDb": 1.2, "q": 1.4 },
+      { "type": "peak", "frequency": 3300, "gainDb": -1.2, "q": 2.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": -8.8, "q": 3.0 },
+      { "type": "peak", "frequency": 6750, "gainDb": 3.3, "q": 4.0 }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Westone-W10-oratory990",
+  "eq": {
+    "preampDb": -12.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 158, "gainDb": 10.0, "q": 0.6 },
+      { "type": "highShelf", "frequency": 400, "gainDb": 2.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1350, "gainDb": -2.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 2100, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 4000, "gainDb": -2.9, "q": 1.4 },
+      { "type": "peak", "frequency": 8400, "gainDb": -6.5, "q": 2.5 }
+    ]
+  }
+}

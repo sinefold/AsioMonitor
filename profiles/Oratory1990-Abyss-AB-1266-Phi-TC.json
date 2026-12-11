@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Abyss-AB-1266-Phi-TC",
+  "eq": {
+    "preampDb": -5.5,
+    "bands": [
+      { "type": "peak", "frequency": 40, "gainDb": -1.5, "q": 0.6 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 260, "gainDb": -1.6, "q": 1.4 },
+      { "type": "peak", "frequency": 480, "gainDb": 1.5, "q": 2.0 },
+      { "type": "peak", "frequency": 1050, "gainDb": -4.6, "q": 1.0 },
+      { "type": "peak", "frequency": 1950, "gainDb": 4.0, "q": 2.5 },
+      { "type": "highShelf", "frequency": 3500, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 4000, "gainDb": 4.0, "q": 1.4 },
+      { "type": "peak", "frequency": 5200, "gainDb": -5.4, "q": 4.5 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -9.0, "q": 0.71 }
+    ]
+  }
+}

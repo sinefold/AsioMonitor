@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Koss-ESP-95X",
+  "eq": {
+    "preampDb": -7.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 90, "gainDb": 7.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1150, "gainDb": -4.7, "q": 1.4 },
+      { "type": "peak", "frequency": 5700, "gainDb": -10.2, "q": 3.0 },
+      { "type": "peak", "frequency": 7000, "gainDb": 7.0, "q": 0.6 },
+      { "type": "peak", "frequency": 7100, "gainDb": 3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 8300, "gainDb": -6.0, "q": 6.0 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Meze-Liric-2",
+  "eq": {
+    "preampDb": -4.3,
+    "bands": [
+      { "type": "peak", "frequency": 98, "gainDb": -2.5, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 410, "gainDb": -1.2, "q": 2.0 },
+      { "type": "peak", "frequency": 500, "gainDb": 1.5, "q": 1.2 },
+      { "type": "peak", "frequency": 1070, "gainDb": -1.8, "q": 2.0 },
+      { "type": "peak", "frequency": 1650, "gainDb": 3.5, "q": 1.0 },
+      { "type": "peak", "frequency": 6100, "gainDb": -4.8, "q": 3.7 },
+      { "type": "peak", "frequency": 7700, "gainDb": 6.0, "q": 1.6 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 16500, "gainDb": -6.0, "q": 4.0 }
+    ]
+  }
+}

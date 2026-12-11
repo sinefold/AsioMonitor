@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Thieaudio-Valhalla",
+  "eq": {
+    "preampDb": -6.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 120, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 830, "gainDb": 2.4, "q": 1.1 },
+      { "type": "peak", "frequency": 1250, "gainDb": -0.6, "q": 2.0 },
+      { "type": "highShelf", "frequency": 2100, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 3500, "gainDb": -1.0, "q": 1.4 },
+      { "type": "peak", "frequency": 5000, "gainDb": 3.0, "q": 1.4 },
+      { "type": "peak", "frequency": 5050, "gainDb": -2.5, "q": 5.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -10.0, "q": 0.71 }
+    ]
+  }
+}

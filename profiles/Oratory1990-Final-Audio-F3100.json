@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Final-Audio-F3100",
+  "eq": {
+    "preampDb": -8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 125, "gainDb": 8.0, "q": 0.71 },
+      { "type": "peak", "frequency": 390, "gainDb": -1.8, "q": 1.2 },
+      { "type": "peak", "frequency": 1300, "gainDb": -1.9, "q": 1.5 },
+      { "type": "peak", "frequency": 2150, "gainDb": 2.6, "q": 1.4 },
+      { "type": "peak", "frequency": 3300, "gainDb": -9.8, "q": 2.8 },
+      { "type": "peak", "frequency": 5500, "gainDb": 8.4, "q": 1.0 },
+      { "type": "peak", "frequency": 7950, "gainDb": -8.5, "q": 3.0 },
+      { "type": "peak", "frequency": 9200, "gainDb": -4.8, "q": 3.5 }
+    ]
+  }
+}

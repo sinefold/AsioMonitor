@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Anker-Soundcore-Life-Q35-ANC-off-or-Ambience-on",
+  "eq": {
+    "preampDb": -3.8,
+    "bands": [
+      { "type": "peak", "frequency": 16, "gainDb": -2.8, "q": 0.8 },
+      { "type": "peak", "frequency": 50, "gainDb": -14.4, "q": 0.4 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 300, "gainDb": 2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 560, "gainDb": 3.5, "q": 1.0 },
+      { "type": "peak", "frequency": 1250, "gainDb": -2.5, "q": 1.8 },
+      { "type": "peak", "frequency": 2500, "gainDb": -4.5, "q": 1.7 },
+      { "type": "peak", "frequency": 4000, "gainDb": 5.0, "q": 1.4 },
+      { "type": "peak", "frequency": 8000, "gainDb": -2.5, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -8.0, "q": 0.71 }
+    ]
+  }
+}

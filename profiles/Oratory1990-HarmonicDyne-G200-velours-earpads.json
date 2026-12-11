@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-HarmonicDyne-G200-velours-earpads",
+  "eq": {
+    "preampDb": -9.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 1.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 550, "gainDb": 0.7, "q": 2.0 },
+      { "type": "peak", "frequency": 950, "gainDb": -1.5, "q": 3.0 },
+      { "type": "peak", "frequency": 1800, "gainDb": 4.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 11.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2300, "gainDb": -3.3, "q": 2.0 },
+      { "type": "peak", "frequency": 5280, "gainDb": -4.3, "q": 5.0 },
+      { "type": "peak", "frequency": 7100, "gainDb": -1.5, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -11.0, "q": 0.71 }
+    ]
+  }
+}

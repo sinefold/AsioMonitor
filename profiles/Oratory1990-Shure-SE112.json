@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shure-SE112",
+  "eq": {
+    "preampDb": -14.5,
+    "bands": [
+      { "type": "peak", "frequency": 33, "gainDb": 1.2, "q": 1.0 },
+      { "type": "peak", "frequency": 210, "gainDb": -6.7, "q": 0.5 },
+      { "type": "peak", "frequency": 700, "gainDb": 1.7, "q": 0.9 },
+      { "type": "peak", "frequency": 1500, "gainDb": -1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2050, "gainDb": -1.7, "q": 2.3 },
+      { "type": "peak", "frequency": 3200, "gainDb": 3.6, "q": 2.0 },
+      { "type": "peak", "frequency": 4600, "gainDb": -11.5, "q": 4.0 },
+      { "type": "peak", "frequency": 6200, "gainDb": 1.0, "q": 5.0 },
+      { "type": "peak", "frequency": 7300, "gainDb": 15.2, "q": 1.0 },
+      { "type": "peak", "frequency": 9300, "gainDb": -6.0, "q": 6.0 }
+    ]
+  }
+}

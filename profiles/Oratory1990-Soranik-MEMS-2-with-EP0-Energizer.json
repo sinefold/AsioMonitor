@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Soranik-MEMS-2-with-EP0-Energizer",
+  "eq": {
+    "preampDb": -8.8,
+    "bands": [
+      { "type": "peak", "frequency": 75, "gainDb": -2.5, "q": 0.3 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2410, "gainDb": -7.8, "q": 3.0 },
+      { "type": "peak", "frequency": 3500, "gainDb": 5.3, "q": 1.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -17.0, "q": 0.71 },
+      { "type": "peak", "frequency": 9500, "gainDb": -4.0, "q": 6.0 }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Zaylli-Lyr-Zaylli-On-Ear-Mode",
+  "eq": {
+    "preampDb": -1.7,
+    "bands": [
+      { "type": "peak", "frequency": 55, "gainDb": -8.4, "q": 0.3 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1200, "gainDb": -2.1, "q": 2.0 },
+      { "type": "peak", "frequency": 1550, "gainDb": 2.2, "q": 1.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": -1.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3600, "gainDb": -6.4, "q": 2.0 },
+      { "type": "peak", "frequency": 5300, "gainDb": 4.0, "q": 2.0 },
+      { "type": "peak", "frequency": 7500, "gainDb": -2.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 2.0, "q": 0.71 }
+    ]
+  }
+}

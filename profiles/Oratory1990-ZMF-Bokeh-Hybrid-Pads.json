@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-ZMF-Bokeh-Hybrid-Pads",
+  "eq": {
+    "preampDb": -3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": -3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 160, "gainDb": 1.0, "q": 2.5 },
+      { "type": "peak", "frequency": 275, "gainDb": -7.3, "q": 0.7 },
+      { "type": "peak", "frequency": 1000, "gainDb": -1.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 2.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3400, "gainDb": -3.6, "q": 2.0 },
+      { "type": "peak", "frequency": 5550, "gainDb": -1.4, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

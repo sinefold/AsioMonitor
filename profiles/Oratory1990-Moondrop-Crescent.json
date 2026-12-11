@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-Crescent",
+  "eq": {
+    "preampDb": -6.4,
+    "bands": [
+      { "type": "peak", "frequency": 120, "gainDb": -2.5, "q": 0.6 },
+      { "type": "peak", "frequency": 750, "gainDb": 0.7, "q": 1.0 },
+      { "type": "peak", "frequency": 1250, "gainDb": -2.1, "q": 2.2 },
+      { "type": "peak", "frequency": 2550, "gainDb": 4.0, "q": 1.5 },
+      { "type": "peak", "frequency": 3400, "gainDb": -1.8, "q": 2.0 },
+      { "type": "peak", "frequency": 6300, "gainDb": 7.0, "q": 1.5 },
+      { "type": "peak", "frequency": 9100, "gainDb": -4.0, "q": 2.3 }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Meze-Rai-Penta",
+  "eq": {
+    "preampDb": 0,
+    "bands": [
+      { "type": "peak", "frequency": 240, "gainDb": -8.0, "q": 0.5 },
+      { "type": "peak", "frequency": 1250, "gainDb": -2.3, "q": 2.0 },
+      { "type": "peak", "frequency": 1700, "gainDb": -7.8, "q": 1.9 }
+    ]
+  }
+}

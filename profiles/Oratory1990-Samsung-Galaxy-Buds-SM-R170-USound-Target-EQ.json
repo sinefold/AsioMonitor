@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Samsung-Galaxy-Buds-SM-R170-USound-Target-EQ",
+  "eq": {
+    "preampDb": -3.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 190, "gainDb": 2.5, "q": 0.71 },
+      { "type": "peak", "frequency": 135, "gainDb": 1.4, "q": 1.3 },
+      { "type": "peak", "frequency": 350, "gainDb": -0.6, "q": 1.0 },
+      { "type": "peak", "frequency": 850, "gainDb": 0.7, "q": 2.0 },
+      { "type": "peak", "frequency": 1420, "gainDb": -2.0, "q": 1.8 },
+      { "type": "peak", "frequency": 2800, "gainDb": -2.0, "q": 2.0 }
+    ]
+  }
+}

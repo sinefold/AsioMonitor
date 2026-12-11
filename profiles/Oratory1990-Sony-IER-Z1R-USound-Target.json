@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-IER-Z1R-USound-Target",
+  "eq": {
+    "preampDb": -3,
+    "bands": [
+      { "type": "peak", "frequency": 840, "gainDb": 1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 1430, "gainDb": -3.6, "q": 1.5 },
+      { "type": "peak", "frequency": 2700, "gainDb": 5.0, "q": 2.0 },
+      { "type": "peak", "frequency": 3550, "gainDb": -3.6, "q": 2.0 },
+      { "type": "peak", "frequency": 5100, "gainDb": 2.0, "q": 2.0 },
+      { "type": "peak", "frequency": 6100, "gainDb": -3.2, "q": 6.0 }
+    ]
+  }
+}

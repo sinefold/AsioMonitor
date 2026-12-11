@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Huawei-Freebuds-Pro-2-oratory1990",
+  "eq": {
+    "preampDb": -5.6,
+    "bands": [
+      { "type": "peak", "frequency": 130, "gainDb": 5.7, "q": 1.0 },
+      { "type": "peak", "frequency": 250, "gainDb": -0.6, "q": 1.4 },
+      { "type": "peak", "frequency": 1350, "gainDb": -4.2, "q": 1.4 },
+      { "type": "peak", "frequency": 3000, "gainDb": -1.6, "q": 2.0 },
+      { "type": "peak", "frequency": 5400, "gainDb": -2.3, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 2.0, "q": 0.71 },
+      { "type": "peak", "frequency": 14000, "gainDb": -7.0, "q": 1.4 }
+    ]
+  }
+}

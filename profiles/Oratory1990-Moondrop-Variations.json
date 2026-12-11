@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-Variations",
+  "eq": {
+    "preampDb": -1.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": -2.3, "q": 0.71 },
+      { "type": "peak", "frequency": 120, "gainDb": -1.7, "q": 1.0 },
+      { "type": "peak", "frequency": 1300, "gainDb": -1.9, "q": 1.4 },
+      { "type": "peak", "frequency": 3020, "gainDb": -2.1, "q": 3.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 1.8, "q": 0.71 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

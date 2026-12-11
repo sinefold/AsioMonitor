@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-KZ-ES4",
+  "eq": {
+    "preampDb": -15.4,
+    "bands": [
+      { "type": "peak", "frequency": 115, "gainDb": 2.3, "q": 1.3 },
+      { "type": "peak", "frequency": 900, "gainDb": 5.8, "q": 0.7 },
+      { "type": "peak", "frequency": 1400, "gainDb": -1.3, "q": 2.6 },
+      { "type": "peak", "frequency": 2340, "gainDb": -6.5, "q": 1.6 },
+      { "type": "peak", "frequency": 3800, "gainDb": -6.7, "q": 3.5 },
+      { "type": "peak", "frequency": 5500, "gainDb": 1.4, "q": 3.0 },
+      { "type": "peak", "frequency": 6200, "gainDb": 15.6, "q": 0.9 },
+      { "type": "peak", "frequency": 8090, "gainDb": -10.1, "q": 7.0 }
+    ]
+  }
+}

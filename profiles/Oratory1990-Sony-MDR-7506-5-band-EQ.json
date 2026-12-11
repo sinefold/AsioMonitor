@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-MDR-7506-5-band-EQ",
+  "eq": {
+    "preampDb": -2,
+    "bands": [
+      { "type": "peak", "frequency": 1100, "gainDb": 2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 2950, "gainDb": -5.2, "q": 2.5 },
+      { "type": "peak", "frequency": 4000, "gainDb": 3.0, "q": 1.0 },
+      { "type": "peak", "frequency": 4500, "gainDb": -7.3, "q": 3.0 },
+      { "type": "peak", "frequency": 6600, "gainDb": -7.2, "q": 2.3 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Yamaha-RH-5Ma",
+  "eq": {
+    "preampDb": -5,
+    "bands": [
+      { "type": "peak", "frequency": 75, "gainDb": -3.6, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 450, "gainDb": -2.0, "q": 3.0 },
+      { "type": "peak", "frequency": 880, "gainDb": 4.7, "q": 1.4 },
+      { "type": "peak", "frequency": 1450, "gainDb": -1.6, "q": 2.2 },
+      { "type": "peak", "frequency": 2500, "gainDb": 2.0, "q": 1.0 },
+      { "type": "peak", "frequency": 3500, "gainDb": -1.5, "q": 4.0 },
+      { "type": "peak", "frequency": 4950, "gainDb": -3.5, "q": 6.0 },
+      { "type": "peak", "frequency": 8400, "gainDb": -7.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

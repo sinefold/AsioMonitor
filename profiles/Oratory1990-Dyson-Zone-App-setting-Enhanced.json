@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Dyson-Zone-App-setting-Enhanced",
+  "eq": {
+    "preampDb": -2.6,
+    "bands": [
+      { "type": "peak", "frequency": 40, "gainDb": -7.9, "q": 0.5 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 420, "gainDb": -0.5, "q": 2.5 },
+      { "type": "peak", "frequency": 670, "gainDb": 1.0, "q": 2.5 },
+      { "type": "peak", "frequency": 1050, "gainDb": 1.0, "q": 2.5 },
+      { "type": "peak", "frequency": 1700, "gainDb": -1.5, "q": 2.6 },
+      { "type": "peak", "frequency": 3800, "gainDb": -1.0, "q": 6.0 },
+      { "type": "peak", "frequency": 4600, "gainDb": 3.5, "q": 1.0 },
+      { "type": "peak", "frequency": 6950, "gainDb": -5.8, "q": 3.0 },
+      { "type": "peak", "frequency": 11200, "gainDb": -7.0, "q": 4.0 }
+    ]
+  }
+}

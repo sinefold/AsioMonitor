@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Pud-s-Vogue",
+  "eq": {
+    "preampDb": -7,
+    "bands": [
+      { "type": "peak", "frequency": 200, "gainDb": -7.0, "q": 6.0 },
+      { "type": "peak", "frequency": 330, "gainDb": -6.0, "q": 4.0 },
+      { "type": "peak", "frequency": 490, "gainDb": -4.0, "q": 6.0 },
+      { "type": "peak", "frequency": 602, "gainDb": -2.6, "q": 12.0 },
+      { "type": "peak", "frequency": 790, "gainDb": -19.0, "q": 2.8 },
+      { "type": "peak", "frequency": 1150, "gainDb": 4.0, "q": 1.4 },
+      { "type": "peak", "frequency": 2530, "gainDb": -2.7, "q": 6.0 },
+      { "type": "peak", "frequency": 3900, "gainDb": -15.0, "q": 3.0 },
+      { "type": "peak", "frequency": 5400, "gainDb": -9.1, "q": 5.0 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": 7.0, "q": 0.6 }
+    ]
+  }
+}

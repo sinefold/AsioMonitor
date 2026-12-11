@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Samsung-EO-IA500-USound-Target",
+  "eq": {
+    "preampDb": -1.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 220, "gainDb": -3.9, "q": 0.35 },
+      { "type": "peak", "frequency": 850, "gainDb": 3.5, "q": 0.9 },
+      { "type": "peak", "frequency": 1400, "gainDb": -1.2, "q": 2.0 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.4, "q": 3.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 0.0, "q": 0.4 },
+      { "type": "peak", "frequency": 3600, "gainDb": -1.8, "q": 3.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": 2.5, "q": 2.0 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

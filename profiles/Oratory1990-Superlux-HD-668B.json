@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Superlux-HD-668B",
+  "eq": {
+    "preampDb": -5.1,
+    "bands": [
+      { "type": "peak", "frequency": 88, "gainDb": -4.1, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1450, "gainDb": 1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2000, "gainDb": -1.0, "q": 3.0 },
+      { "type": "peak", "frequency": 2500, "gainDb": -1.4, "q": 2.0 },
+      { "type": "peak", "frequency": 4500, "gainDb": 3.0, "q": 1.4 },
+      { "type": "peak", "frequency": 5500, "gainDb": -4.0, "q": 6.0 },
+      { "type": "peak", "frequency": 5680, "gainDb": -5.0, "q": 6.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": -3.6, "q": 2.0 }
+    ]
+  }
+}

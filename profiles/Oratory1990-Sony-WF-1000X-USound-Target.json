@@ -1,0 +1,14 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-WF-1000X-USound-Target",
+  "eq": {
+    "preampDb": 0,
+    "bands": [
+      { "type": "peak", "frequency": 500, "gainDb": -3.0, "q": 0.8 },
+      { "type": "peak", "frequency": 1300, "gainDb": -1.7, "q": 2.0 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.6, "q": 3.0 },
+      { "type": "peak", "frequency": 5050, "gainDb": -2.0, "q": 4.0 }
+    ]
+  }
+}

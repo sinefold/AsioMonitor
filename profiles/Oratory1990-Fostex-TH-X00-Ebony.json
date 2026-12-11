@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fostex-TH-X00-Ebony",
+  "eq": {
+    "preampDb": -3.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 115, "gainDb": 3.5, "q": 0.7 },
+      { "type": "peak", "frequency": 400, "gainDb": 1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 1000, "gainDb": -1.6, "q": 2.5 },
+      { "type": "peak", "frequency": 2500, "gainDb": -3.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 7.0, "q": 0.7 },
+      { "type": "peak", "frequency": 5900, "gainDb": -9.0, "q": 4.0 },
+      { "type": "peak", "frequency": 7800, "gainDb": -7.3, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -6.0, "q": 0.7 }
+    ]
+  }
+}

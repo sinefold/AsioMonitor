@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Oppo-Enco-X",
+  "eq": {
+    "preampDb": -3.2,
+    "bands": [
+      { "type": "peak", "frequency": 97, "gainDb": -2.9, "q": 0.9 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 220, "gainDb": 2.1, "q": 2.0 },
+      { "type": "peak", "frequency": 450, "gainDb": -1.7, "q": 1.3 },
+      { "type": "peak", "frequency": 2400, "gainDb": 3.3, "q": 1.0 },
+      { "type": "peak", "frequency": 5800, "gainDb": -4.6, "q": 3.0 },
+      { "type": "peak", "frequency": 7500, "gainDb": -3.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 10100, "gainDb": 3.0, "q": 3.0 }
+    ]
+  }
+}

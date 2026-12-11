@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-House-of-Marley-Positive-Vibrations-2-BT",
+  "eq": {
+    "preampDb": -4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 100, "gainDb": 0.0, "q": 0.5 },
+      { "type": "peak", "frequency": 110, "gainDb": 0.0, "q": 1.1 },
+      { "type": "peak", "frequency": 1150, "gainDb": -5.5, "q": 1.3 },
+      { "type": "peak", "frequency": 2300, "gainDb": 1.6, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 4.0, "q": 0.5 },
+      { "type": "peak", "frequency": 6600, "gainDb": -6.0, "q": 6.0 }
+    ]
+  }
+}

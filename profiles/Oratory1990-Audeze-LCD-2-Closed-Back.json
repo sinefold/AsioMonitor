@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audeze-LCD-2-Closed-Back",
+  "eq": {
+    "preampDb": -4.2,
+    "bands": [
+      { "type": "peak", "frequency": 80, "gainDb": -4.3, "q": 0.4 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 230, "gainDb": -1.2, "q": 1.7 },
+      { "type": "peak", "frequency": 380, "gainDb": 1.7, "q": 1.4 },
+      { "type": "peak", "frequency": 1850, "gainDb": -4.7, "q": 0.8 },
+      { "type": "peak", "frequency": 4000, "gainDb": 5.0, "q": 0.7 },
+      { "type": "peak", "frequency": 5870, "gainDb": -6.5, "q": 2.7 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -3.0, "q": 0.71 },
+      { "type": "peak", "frequency": 11800, "gainDb": -3.0, "q": 6.0 }
+    ]
+  }
+}

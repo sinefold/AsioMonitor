@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Akoustyx-R-220",
+  "eq": {
+    "preampDb": -10,
+    "bands": [
+      { "type": "lowShelf", "frequency": 90, "gainDb": 10.0, "q": 0.7 },
+      { "type": "peak", "frequency": 135, "gainDb": 1.4, "q": 1.5 },
+      { "type": "peak", "frequency": 240, "gainDb": -1.7, "q": 2.0 },
+      { "type": "peak", "frequency": 1300, "gainDb": -2.0, "q": 2.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": 3.4, "q": 1.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": -1.0, "q": 4.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": -3.5, "q": 3.0 },
+      { "type": "peak", "frequency": 850, "gainDb": 0.9, "q": 3.0 }
+    ]
+  }
+}

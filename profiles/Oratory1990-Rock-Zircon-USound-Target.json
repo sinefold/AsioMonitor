@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Rock-Zircon-USound-Target",
+  "eq": {
+    "preampDb": -3.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 70, "gainDb": 3.3, "q": 0.7 },
+      { "type": "peak", "frequency": 210, "gainDb": -2.4, "q": 1.8 },
+      { "type": "peak", "frequency": 700, "gainDb": 3.9, "q": 1.0 },
+      { "type": "peak", "frequency": 1600, "gainDb": -2.5, "q": 1.8 },
+      { "type": "peak", "frequency": 3000, "gainDb": -3.3, "q": 2.0 },
+      { "type": "peak", "frequency": 5800, "gainDb": -10.0, "q": 4.0 },
+      { "type": "peak", "frequency": 7800, "gainDb": -9.0, "q": 5.0 },
+      { "type": "peak", "frequency": 16000, "gainDb": -5.0, "q": 1.5 }
+    ]
+  }
+}

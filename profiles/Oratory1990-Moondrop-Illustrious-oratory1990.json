@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-Illustrious-oratory1990",
+  "eq": {
+    "preampDb": -6.7,
+    "bands": [
+      { "type": "peak", "frequency": 60, "gainDb": -1.5, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 340, "gainDb": -2.0, "q": 0.8 },
+      { "type": "peak", "frequency": 900, "gainDb": 0.9, "q": 1.7 },
+      { "type": "peak", "frequency": 1400, "gainDb": -1.5, "q": 1.8 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 0.0, "q": 0.5 },
+      { "type": "peak", "frequency": 3500, "gainDb": -1.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": 5.0, "q": 0.71 }
+    ]
+  }
+}

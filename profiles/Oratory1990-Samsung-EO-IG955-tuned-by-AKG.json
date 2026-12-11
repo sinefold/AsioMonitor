@@ -1,0 +1,14 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Samsung-EO-IG955-tuned-by-AKG",
+  "eq": {
+    "preampDb": -2.6,
+    "bands": [
+      { "type": "peak", "frequency": 170, "gainDb": -5.0, "q": 0.5 },
+      { "type": "peak", "frequency": 880, "gainDb": 3.2, "q": 0.8 },
+      { "type": "peak", "frequency": 2850, "gainDb": -0.7, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -6.0, "q": 0.71 }
+    ]
+  }
+}

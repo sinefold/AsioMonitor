@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD518",
+  "eq": {
+    "preampDb": -8.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 25, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 63, "gainDb": -2.3, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 200, "gainDb": -5.2, "q": 0.5 },
+      { "type": "peak", "frequency": 1070, "gainDb": -2.0, "q": 1.8 },
+      { "type": "peak", "frequency": 1700, "gainDb": 4.2, "q": 1.0 },
+      { "type": "peak", "frequency": 3100, "gainDb": -4.3, "q": 1.9 },
+      { "type": "peak", "frequency": 4500, "gainDb": -1.0, "q": 5.0 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": 2.1, "q": 0.71 }
+    ]
+  }
+}

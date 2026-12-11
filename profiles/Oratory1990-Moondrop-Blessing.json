@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-Blessing",
+  "eq": {
+    "preampDb": -3.8,
+    "bands": [
+      { "type": "peak", "frequency": 90, "gainDb": -0.9, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 3.8, "q": 0.71 },
+      { "type": "peak", "frequency": 250, "gainDb": -1.0, "q": 1.2 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.4, "q": 1.5 },
+      { "type": "peak", "frequency": 1250, "gainDb": -1.2, "q": 1.5 },
+      { "type": "peak", "frequency": 2750, "gainDb": -0.9, "q": 3.0 },
+      { "type": "peak", "frequency": 4230, "gainDb": 1.8, "q": 1.4 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -1.0, "q": 0.71 }
+    ]
+  }
+}

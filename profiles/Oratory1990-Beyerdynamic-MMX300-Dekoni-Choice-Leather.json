@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-MMX300-Dekoni-Choice-Leather",
+  "eq": {
+    "preampDb": -5.2,
+    "bands": [
+      { "type": "peak", "frequency": 57, "gainDb": -5.3, "q": 0.4 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 143, "gainDb": -3.6, "q": 1.7 },
+      { "type": "peak", "frequency": 230, "gainDb": 3.3, "q": 1.0 },
+      { "type": "peak", "frequency": 4100, "gainDb": 5.5, "q": 1.2 },
+      { "type": "peak", "frequency": 5570, "gainDb": -6.8, "q": 6.0 },
+      { "type": "peak", "frequency": 7900, "gainDb": -2.1, "q": 6.0 },
+      { "type": "peak", "frequency": 9000, "gainDb": 2.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -6.0, "q": 0.71 },
+      { "type": "peak", "frequency": 10500, "gainDb": -3.1, "q": 6.0 }
+    ]
+  }
+}

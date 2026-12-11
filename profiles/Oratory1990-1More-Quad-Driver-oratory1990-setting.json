@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-1More-Quad-Driver-oratory1990-setting",
+  "eq": {
+    "preampDb": -4.9,
+    "bands": [
+      { "type": "peak", "frequency": 28, "gainDb": 5.0, "q": 0.9 },
+      { "type": "peak", "frequency": 260, "gainDb": -5.8, "q": 0.6 },
+      { "type": "peak", "frequency": 950, "gainDb": 1.4, "q": 1.9 },
+      { "type": "peak", "frequency": 1400, "gainDb": -1.1, "q": 2.0 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.2, "q": 5.0 },
+      { "type": "peak", "frequency": 4400, "gainDb": -2.2, "q": 4.0 },
+      { "type": "peak", "frequency": 7000, "gainDb": 1.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 13000, "gainDb": -7.0, "q": 0.71 }
+    ]
+  }
+}

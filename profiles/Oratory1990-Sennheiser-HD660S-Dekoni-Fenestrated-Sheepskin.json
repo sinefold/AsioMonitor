@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD660S-Dekoni-Fenestrated-Sheepskin",
+  "eq": {
+    "preampDb": -10.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 37, "gainDb": 5.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 190, "gainDb": -2.0, "q": 0.7 },
+      { "type": "peak", "frequency": 1100, "gainDb": -0.7, "q": 1.4 },
+      { "type": "highShelf", "frequency": 1500, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3000, "gainDb": -1.2, "q": 2.0 },
+      { "type": "peak", "frequency": 5500, "gainDb": -7.8, "q": 3.5 },
+      { "type": "peak", "frequency": 7000, "gainDb": 5.0, "q": 1.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Oppo-PM3-Aliexpress-leather-earpads",
+  "eq": {
+    "preampDb": -5.2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 110, "gainDb": -4.0, "q": 0.65 },
+      { "type": "peak", "frequency": 355, "gainDb": 3.9, "q": 1.3 },
+      { "type": "peak", "frequency": 1800, "gainDb": -1.4, "q": 2.5 },
+      { "type": "peak", "frequency": 2600, "gainDb": -1.0, "q": 2.2 },
+      { "type": "peak", "frequency": 6000, "gainDb": -0.9, "q": 5.0 },
+      { "type": "peak", "frequency": 7000, "gainDb": 3.0, "q": 1.4 },
+      { "type": "peak", "frequency": 8500, "gainDb": -2.7, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 12500, "gainDb": -6.0, "q": 7.0 }
+    ]
+  }
+}

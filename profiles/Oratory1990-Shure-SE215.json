@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shure-SE215",
+  "eq": {
+    "preampDb": -4.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 0.5, "q": 0.71 },
+      { "type": "peak", "frequency": 190, "gainDb": -5.4, "q": 0.45 },
+      { "type": "peak", "frequency": 800, "gainDb": 2.2, "q": 0.8 },
+      { "type": "peak", "frequency": 1430, "gainDb": -1.6, "q": 1.4 },
+      { "type": "peak", "frequency": 2300, "gainDb": -4.0, "q": 2.0 },
+      { "type": "peak", "frequency": 3450, "gainDb": 5.0, "q": 1.0 },
+      { "type": "highShelf", "frequency": 4000, "gainDb": 4.0, "q": 0.35 },
+      { "type": "peak", "frequency": 4860, "gainDb": -8.0, "q": 3.8 }
+    ]
+  }
+}

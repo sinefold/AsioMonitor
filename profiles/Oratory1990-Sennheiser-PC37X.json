@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-PC37X",
+  "eq": {
+    "preampDb": -9.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 50, "gainDb": 4.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 210, "gainDb": -2.2, "q": 0.9 },
+      { "type": "peak", "frequency": 1250, "gainDb": -1.2, "q": 2.4 },
+      { "type": "peak", "frequency": 1600, "gainDb": 2.5, "q": 2.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": -1.0, "q": 3.0 },
+      { "type": "peak", "frequency": 4300, "gainDb": 4.0, "q": 1.4 },
+      { "type": "peak", "frequency": 4700, "gainDb": -3.8, "q": 4.5 },
+      { "type": "peak", "frequency": 5850, "gainDb": -3.3, "q": 3.0 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": 2.0, "q": 0.71 }
+    ]
+  }
+}

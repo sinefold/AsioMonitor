@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shuoer-S12-oratory1990",
+  "eq": {
+    "preampDb": -1.7,
+    "bands": [
+      { "type": "peak", "frequency": 85, "gainDb": 1.4, "q": 1.0 },
+      { "type": "peak", "frequency": 770, "gainDb": 2.1, "q": 1.1 },
+      { "type": "peak", "frequency": 1550, "gainDb": -2.6, "q": 1.4 },
+      { "type": "peak", "frequency": 2450, "gainDb": -3.2, "q": 1.5 },
+      { "type": "peak", "frequency": 3600, "gainDb": 3.1, "q": 1.6 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": -3.0, "q": 0.71 }
+    ]
+  }
+}

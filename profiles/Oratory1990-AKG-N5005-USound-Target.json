@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-N5005-USound-Target",
+  "eq": {
+    "preampDb": -2.5,
+    "bands": [
+      { "type": "peak", "frequency": 115, "gainDb": 2.5, "q": 0.85 },
+      { "type": "peak", "frequency": 995, "gainDb": 1.2, "q": 2.0 },
+      { "type": "peak", "frequency": 1450, "gainDb": -2.3, "q": 1.7 },
+      { "type": "peak", "frequency": 2450, "gainDb": -2.1, "q": 2.4 },
+      { "type": "peak", "frequency": 4730, "gainDb": -3.4, "q": 4.0 }
+    ]
+  }
+}

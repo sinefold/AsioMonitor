@@ -1,0 +1,14 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Ultimate-Ears-Reference-Monitor-Harman-Target",
+  "eq": {
+    "preampDb": -9.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 85, "gainDb": 10.0, "q": 0.6 },
+      { "type": "peak", "frequency": 1800, "gainDb": -1.3, "q": 3.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": 9.4, "q": 1.0 },
+      { "type": "peak", "frequency": 6300, "gainDb": -1.6, "q": 6.0 }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-WF-1000XM4-oratory1990",
+  "eq": {
+    "preampDb": -7.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 350, "gainDb": -2.0, "q": 0.6 },
+      { "type": "peak", "frequency": 1900, "gainDb": 1.0, "q": 2.5 },
+      { "type": "highShelf", "frequency": 5000, "gainDb": 9.0, "q": 0.71 },
+      { "type": "highShelf", "frequency": 11000, "gainDb": -4.0, "q": 0.71 }
+    ]
+  }
+}

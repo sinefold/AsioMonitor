@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Stax-SR-003mk2-CES-A1",
+  "eq": {
+    "preampDb": -10,
+    "bands": [
+      { "type": "peak", "frequency": 80, "gainDb": -1.8, "q": 1.2 },
+      { "type": "lowShelf", "frequency": 110, "gainDb": 10.0, "q": 0.71 },
+      { "type": "highShelf", "frequency": 1000, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 1750, "gainDb": -4.6, "q": 2.5 },
+      { "type": "peak", "frequency": 2500, "gainDb": -5.0, "q": 2.0 },
+      { "type": "peak", "frequency": 5250, "gainDb": -11.0, "q": 4.5 },
+      { "type": "peak", "frequency": 7300, "gainDb": -4.0, "q": 5.0 },
+      { "type": "peak", "frequency": 9280, "gainDb": -8.5, "q": 6.0 },
+      { "type": "highShelf", "frequency": 12000, "gainDb": -15.0, "q": 0.71 }
+    ]
+  }
+}

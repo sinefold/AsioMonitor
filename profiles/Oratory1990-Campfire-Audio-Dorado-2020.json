@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Campfire-Audio-Dorado-2020",
+  "eq": {
+    "preampDb": -6.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 180, "gainDb": -7.4, "q": 0.4 },
+      { "type": "peak", "frequency": 920, "gainDb": 4.4, "q": 1.0 },
+      { "type": "peak", "frequency": 1350, "gainDb": -6.9, "q": 2.2 },
+      { "type": "peak", "frequency": 3000, "gainDb": -4.1, "q": 2.9 },
+      { "type": "peak", "frequency": 3050, "gainDb": 10.0, "q": 0.9 },
+      { "type": "peak", "frequency": 5060, "gainDb": -3.3, "q": 4.5 },
+      { "type": "peak", "frequency": 9000, "gainDb": -3.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

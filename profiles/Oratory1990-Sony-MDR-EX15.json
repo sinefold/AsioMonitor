@@ -1,0 +1,14 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-MDR-EX15",
+  "eq": {
+    "preampDb": -3.1,
+    "bands": [
+      { "type": "peak", "frequency": 150, "gainDb": -4.4, "q": 0.3 },
+      { "type": "peak", "frequency": 740, "gainDb": 3.0, "q": 0.7 },
+      { "type": "peak", "frequency": 1200, "gainDb": -1.2, "q": 2.0 },
+      { "type": "peak", "frequency": 6500, "gainDb": 3.0, "q": 2.0 }
+    ]
+  }
+}

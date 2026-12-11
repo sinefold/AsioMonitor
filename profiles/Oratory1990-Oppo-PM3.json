@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Oppo-PM3",
+  "eq": {
+    "preampDb": -5.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 115, "gainDb": -6.2, "q": 0.65 },
+      { "type": "peak", "frequency": 360, "gainDb": 4.3, "q": 1.2 },
+      { "type": "peak", "frequency": 650, "gainDb": -0.7, "q": 1.4 },
+      { "type": "peak", "frequency": 2750, "gainDb": -1.6, "q": 1.6 },
+      { "type": "peak", "frequency": 4600, "gainDb": -1.0, "q": 6.0 },
+      { "type": "peak", "frequency": 4670, "gainDb": 3.3, "q": 1.2 },
+      { "type": "peak", "frequency": 6750, "gainDb": -4.2, "q": 4.5 },
+      { "type": "peak", "frequency": 8200, "gainDb": -2.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 3.0, "q": 0.71 }
+    ]
+  }
+}

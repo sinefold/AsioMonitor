@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-KZ-ZSX-USound-Target",
+  "eq": {
+    "preampDb": -1.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 110, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 225, "gainDb": -1.8, "q": 0.9 },
+      { "type": "peak", "frequency": 740, "gainDb": 1.6, "q": 1.4 },
+      { "type": "peak", "frequency": 1450, "gainDb": -2.5, "q": 1.4 },
+      { "type": "peak", "frequency": 2250, "gainDb": -5.4, "q": 1.9 },
+      { "type": "peak", "frequency": 3200, "gainDb": 2.8, "q": 2.0 },
+      { "type": "peak", "frequency": 4250, "gainDb": -3.0, "q": 6.0 },
+      { "type": "peak", "frequency": 5100, "gainDb": -2.6, "q": 6.0 },
+      { "type": "peak", "frequency": 6000, "gainDb": 2.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Ultrasone-Tribute-7",
+  "eq": {
+    "preampDb": -6.1,
+    "bands": [
+      { "type": "peak", "frequency": 100, "gainDb": -8.3, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 215, "gainDb": -4.9, "q": 1.0 },
+      { "type": "peak", "frequency": 430, "gainDb": 1.8, "q": 1.4 },
+      { "type": "peak", "frequency": 1000, "gainDb": -3.5, "q": 1.2 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 9.0, "q": 0.71 },
+      { "type": "peak", "frequency": 6300, "gainDb": -10.1, "q": 3.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -11.0, "q": 0.71 },
+      { "type": "peak", "frequency": 11400, "gainDb": -9.0, "q": 6.0 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fenhou-FH-X5-wired-passive",
+  "eq": {
+    "preampDb": -4.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 50, "gainDb": -9.0, "q": 0.6 },
+      { "type": "peak", "frequency": 62, "gainDb": 3.0, "q": 1.6 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 120, "gainDb": -9.4, "q": 0.65 },
+      { "type": "peak", "frequency": 700, "gainDb": 5.2, "q": 0.8 },
+      { "type": "peak", "frequency": 1000, "gainDb": 2.4, "q": 3.0 },
+      { "type": "peak", "frequency": 1200, "gainDb": -2.7, "q": 2.5 },
+      { "type": "peak", "frequency": 2600, "gainDb": -3.8, "q": 1.0 },
+      { "type": "peak", "frequency": 5800, "gainDb": -6.0, "q": 1.2 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": -2.5, "q": 0.71 }
+    ]
+  }
+}

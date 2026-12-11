@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fostex-T-X0",
+  "eq": {
+    "preampDb": -2.9,
+    "bands": [
+      { "type": "peak", "frequency": 30, "gainDb": 3.3, "q": 1.0 },
+      { "type": "peak", "frequency": 210, "gainDb": -9.4, "q": 0.7 },
+      { "type": "peak", "frequency": 280, "gainDb": -1.2, "q": 4.0 },
+      { "type": "peak", "frequency": 640, "gainDb": 3.8, "q": 3.0 },
+      { "type": "peak", "frequency": 1020, "gainDb": -5.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2050, "gainDb": 1.6, "q": 3.0 },
+      { "type": "peak", "frequency": 3100, "gainDb": -2.0, "q": 2.0 },
+      { "type": "peak", "frequency": 5500, "gainDb": -4.0, "q": 4.0 },
+      { "type": "peak", "frequency": 8050, "gainDb": -7.0, "q": 6.0 }
+    ]
+  }
+}

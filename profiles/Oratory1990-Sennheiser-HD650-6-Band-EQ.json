@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD650-6-Band-EQ",
+  "eq": {
+    "preampDb": -8.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 65, "gainDb": 8.5, "q": 0.7 },
+      { "type": "peak", "frequency": 210, "gainDb": -2.3, "q": 1.1 },
+      { "type": "peak", "frequency": 2150, "gainDb": 1.5, "q": 2.2 },
+      { "type": "peak", "frequency": 3000, "gainDb": -2.2, "q": 3.0 },
+      { "type": "peak", "frequency": 16000, "gainDb": -5.0, "q": 1.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 3.0, "q": 0.7 }
+    ]
+  }
+}

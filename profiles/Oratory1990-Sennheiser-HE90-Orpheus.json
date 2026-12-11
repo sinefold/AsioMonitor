@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HE90-Orpheus",
+  "eq": {
+    "preampDb": -4.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.0, "q": 0.6 },
+      { "type": "peak", "frequency": 170, "gainDb": -2.9, "q": 0.35 },
+      { "type": "peak", "frequency": 700, "gainDb": -0.9, "q": 3.0 },
+      { "type": "peak", "frequency": 1080, "gainDb": -1.4, "q": 3.0 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 0.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3150, "gainDb": -2.4, "q": 2.0 },
+      { "type": "peak", "frequency": 4500, "gainDb": -2.9, "q": 2.0 },
+      { "type": "peak", "frequency": 5750, "gainDb": -1.0, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 11000, "gainDb": -7.0, "q": 5.0 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Creative-Aurvana-Live",
+  "eq": {
+    "preampDb": -3.4,
+    "bands": [
+      { "type": "peak", "frequency": 76, "gainDb": -5.5, "q": 0.35 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 500, "gainDb": 3.4, "q": 1.0 },
+      { "type": "peak", "frequency": 900, "gainDb": -4.5, "q": 1.0 },
+      { "type": "peak", "frequency": 2370, "gainDb": 3.1, "q": 2.0 },
+      { "type": "peak", "frequency": 2930, "gainDb": -3.1, "q": 4.5 },
+      { "type": "peak", "frequency": 4200, "gainDb": -2.1, "q": 4.0 },
+      { "type": "peak", "frequency": 6400, "gainDb": 3.5, "q": 1.0 },
+      { "type": "peak", "frequency": 6700, "gainDb": -2.0, "q": 6.0 },
+      { "type": "peak", "frequency": 8250, "gainDb": -2.9, "q": 5.0 }
+    ]
+  }
+}

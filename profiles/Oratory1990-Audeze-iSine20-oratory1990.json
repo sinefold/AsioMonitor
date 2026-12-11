@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audeze-iSine20-oratory1990",
+  "eq": {
+    "preampDb": -12.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 168, "gainDb": 10.0, "q": 0.6 },
+      { "type": "peak", "frequency": 1500, "gainDb": -10.5, "q": 0.8 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 12.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2550, "gainDb": 8.9, "q": 1.0 },
+      { "type": "peak", "frequency": 3300, "gainDb": -3.1, "q": 3.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": 3.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": -11.0, "q": 0.71 },
+      { "type": "peak", "frequency": 7000, "gainDb": -2.5, "q": 4.0 }
+    ]
+  }
+}

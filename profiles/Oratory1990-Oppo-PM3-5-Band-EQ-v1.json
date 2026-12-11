@@ -1,0 +1,15 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Oppo-PM3-5-Band-EQ-v1",
+  "eq": {
+    "preampDb": -1.9,
+    "bands": [
+      { "type": "peak", "frequency": 150, "gainDb": -6.0, "q": 0.8 },
+      { "type": "lowShelf", "frequency": 350, "gainDb": 2.0, "q": 0.7 },
+      { "type": "peak", "frequency": 2000, "gainDb": -4.0, "q": 1.0 },
+      { "type": "peak", "frequency": 6500, "gainDb": -6.0, "q": 6.0 },
+      { "type": "peak", "frequency": 8670, "gainDb": -6.8, "q": 6.0 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fostex-TH500RP",
+  "eq": {
+    "preampDb": -10,
+    "bands": [
+      { "type": "lowShelf", "frequency": 80, "gainDb": 4.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 180, "gainDb": -2.8, "q": 1.4 },
+      { "type": "highShelf", "frequency": 1800, "gainDb": 9.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2100, "gainDb": -1.0, "q": 4.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": -1.0, "q": 3.0 },
+      { "type": "peak", "frequency": 4000, "gainDb": 2.0, "q": 1.4 },
+      { "type": "peak", "frequency": 4500, "gainDb": -2.0, "q": 3.0 },
+      { "type": "peak", "frequency": 5200, "gainDb": -5.0, "q": 3.0 },
+      { "type": "peak", "frequency": 10500, "gainDb": -7.0, "q": 3.0 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Koss-ESP-950",
+  "eq": {
+    "preampDb": -8.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 70, "gainDb": 4.0, "q": 0.7 },
+      { "type": "lowShelf", "frequency": 75, "gainDb": 4.5, "q": 0.7 },
+      { "type": "peak", "frequency": 700, "gainDb": 1.1, "q": 2.0 },
+      { "type": "peak", "frequency": 1250, "gainDb": -4.5, "q": 1.0 },
+      { "type": "peak", "frequency": 2100, "gainDb": 8.0, "q": 3.0 },
+      { "type": "peak", "frequency": 3000, "gainDb": -1.6, "q": 3.5 },
+      { "type": "peak", "frequency": 3850, "gainDb": 2.8, "q": 4.0 },
+      { "type": "peak", "frequency": 4900, "gainDb": 4.0, "q": 4.0 },
+      { "type": "peak", "frequency": 6200, "gainDb": -1.8, "q": 5.0 },
+      { "type": "peak", "frequency": 7200, "gainDb": 5.0, "q": 6.0 }
+    ]
+  }
+}

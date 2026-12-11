@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-DT990-Pro-X",
+  "eq": {
+    "preampDb": -5.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 220, "gainDb": -2.3, "q": 0.45 },
+      { "type": "peak", "frequency": 1150, "gainDb": -2.2, "q": 1.4 },
+      { "type": "peak", "frequency": 1600, "gainDb": 1.5, "q": 2.0 },
+      { "type": "peak", "frequency": 2600, "gainDb": -2.3, "q": 2.0 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 0.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3600, "gainDb": -2.0, "q": 4.0 },
+      { "type": "peak", "frequency": 6350, "gainDb": -7.2, "q": 2.5 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 2.0, "q": 0.71 },
+      { "type": "peak", "frequency": 11000, "gainDb": -7.0, "q": 3.0 }
+    ]
+  }
+}

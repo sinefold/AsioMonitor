@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Tin-Audio-T2-front-vent-mod",
+  "eq": {
+    "preampDb": -3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 200, "gainDb": -6.0, "q": 0.7 },
+      { "type": "peak", "frequency": 290, "gainDb": -5.2, "q": 0.55 },
+      { "type": "peak", "frequency": 1100, "gainDb": -1.2, "q": 2.0 },
+      { "type": "peak", "frequency": 2350, "gainDb": 2.6, "q": 1.7 },
+      { "type": "peak", "frequency": 2750, "gainDb": -1.0, "q": 4.0 },
+      { "type": "peak", "frequency": 3800, "gainDb": 2.0, "q": 3.0 },
+      { "type": "peak", "frequency": 5100, "gainDb": -3.0, "q": 5.0 },
+      { "type": "peak", "frequency": 6500, "gainDb": 4.0, "q": 4.0 },
+      { "type": "peak", "frequency": 8000, "gainDb": -3.0, "q": 3.0 }
+    ]
+  }
+}

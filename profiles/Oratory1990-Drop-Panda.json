@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Drop-Panda",
+  "eq": {
+    "preampDb": -4.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 110, "gainDb": -2.5, "q": 1.6 },
+      { "type": "lowShelf", "frequency": 270, "gainDb": -4.5, "q": 0.71 },
+      { "type": "peak", "frequency": 640, "gainDb": -2.4, "q": 1.0 },
+      { "type": "peak", "frequency": 2100, "gainDb": 5.0, "q": 1.0 },
+      { "type": "peak", "frequency": 2700, "gainDb": -1.0, "q": 4.0 },
+      { "type": "peak", "frequency": 6850, "gainDb": -2.2, "q": 5.0 },
+      { "type": "peak", "frequency": 8150, "gainDb": -2.0, "q": 4.5 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 3.0, "q": 0.71 }
+    ]
+  }
+}

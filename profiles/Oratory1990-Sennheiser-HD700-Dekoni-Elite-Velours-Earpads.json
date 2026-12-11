@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sennheiser-HD700-Dekoni-Elite-Velours-Earpads",
+  "eq": {
+    "preampDb": -8.8,
+    "bands": [
+      { "type": "peak", "frequency": 23, "gainDb": 4.0, "q": 1.2 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 190, "gainDb": -5.0, "q": 0.3 },
+      { "type": "peak", "frequency": 1000, "gainDb": -1.1, "q": 1.4 },
+      { "type": "peak", "frequency": 1920, "gainDb": 2.7, "q": 1.4 },
+      { "type": "peak", "frequency": 2870, "gainDb": -0.5, "q": 3.5 },
+      { "type": "peak", "frequency": 5250, "gainDb": -5.3, "q": 5.0 },
+      { "type": "peak", "frequency": 5850, "gainDb": -9.2, "q": 4.8 },
+      { "type": "peak", "frequency": 10700, "gainDb": -3.8, "q": 6.0 },
+      { "type": "highShelf", "frequency": 14000, "gainDb": -5.9, "q": 0.71 }
+    ]
+  }
+}

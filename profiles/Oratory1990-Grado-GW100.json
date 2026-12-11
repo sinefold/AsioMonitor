@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Grado-GW100",
+  "eq": {
+    "preampDb": -4.6,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 195, "gainDb": -5.5, "q": 1.1 },
+      { "type": "peak", "frequency": 1400, "gainDb": 4.0, "q": 0.7 },
+      { "type": "peak", "frequency": 2080, "gainDb": -10.0, "q": 2.6 },
+      { "type": "peak", "frequency": 3700, "gainDb": 5.0, "q": 1.4 },
+      { "type": "peak", "frequency": 4700, "gainDb": -4.0, "q": 5.0 },
+      { "type": "peak", "frequency": 6500, "gainDb": -2.5, "q": 5.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 0.0, "q": 0.71 }
+    ]
+  }
+}

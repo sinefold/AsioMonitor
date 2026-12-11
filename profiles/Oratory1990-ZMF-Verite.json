@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-ZMF-Verite",
+  "eq": {
+    "preampDb": -8.1,
+    "bands": [
+      { "type": "lowShelf", "frequency": 35, "gainDb": 2.5, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 1350, "gainDb": 2.3, "q": 2.0 },
+      { "type": "highShelf", "frequency": 1600, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 2500, "gainDb": -1.0, "q": 3.0 },
+      { "type": "peak", "frequency": 3400, "gainDb": 3.5, "q": 1.8 },
+      { "type": "peak", "frequency": 5400, "gainDb": -7.0, "q": 3.4 },
+      { "type": "peak", "frequency": 6400, "gainDb": -2.0, "q": 3.5 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": 2.0, "q": 0.71 },
+      { "type": "peak", "frequency": 10800, "gainDb": -4.0, "q": 3.0 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Advanced-GT-R",
+  "eq": {
+    "preampDb": -15.7,
+    "bands": [
+      { "type": "lowShelf", "frequency": 100, "gainDb": 8.0, "q": 0.6 },
+      { "type": "peak", "frequency": 730, "gainDb": -1.5, "q": 3.0 },
+      { "type": "peak", "frequency": 1680, "gainDb": 4.0, "q": 1.5 },
+      { "type": "peak", "frequency": 2400, "gainDb": -6.0, "q": 2.2 },
+      { "type": "peak", "frequency": 4000, "gainDb": -1.4, "q": 6.0 },
+      { "type": "peak", "frequency": 4700, "gainDb": 17.0, "q": 0.7 },
+      { "type": "peak", "frequency": 5300, "gainDb": -3.0, "q": 6.0 },
+      { "type": "peak", "frequency": 8500, "gainDb": -5.0, "q": 4.0 },
+      { "type": "peak", "frequency": 9000, "gainDb": -5.0, "q": 5.0 },
+      { "type": "peak", "frequency": 12500, "gainDb": 4.0, "q": 1.5 }
+    ]
+  }
+}

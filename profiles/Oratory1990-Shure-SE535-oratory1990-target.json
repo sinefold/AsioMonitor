@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Shure-SE535-oratory1990-target",
+  "eq": {
+    "preampDb": -10.2,
+    "bands": [
+      { "type": "lowShelf", "frequency": 109, "gainDb": 8.0, "q": 0.71 },
+      { "type": "peak", "frequency": 145, "gainDb": 1.9, "q": 1.1 },
+      { "type": "peak", "frequency": 820, "gainDb": 0.5, "q": 3.0 },
+      { "type": "peak", "frequency": 1310, "gainDb": -1.2, "q": 2.5 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 3400, "gainDb": -2.0, "q": 3.0 },
+      { "type": "peak", "frequency": 5500, "gainDb": 2.2, "q": 1.4 },
+      { "type": "peak", "frequency": 7800, "gainDb": -8.0, "q": 4.0 },
+      { "type": "peak", "frequency": 9200, "gainDb": -3.4, "q": 3.0 }
+    ]
+  }
+}

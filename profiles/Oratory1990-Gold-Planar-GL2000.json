@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Gold-Planar-GL2000",
+  "eq": {
+    "preampDb": -8.4,
+    "bands": [
+      { "type": "lowShelf", "frequency": 40, "gainDb": 3.0, "q": 0.71 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 520, "gainDb": 1.9, "q": 1.4 },
+      { "type": "peak", "frequency": 1100, "gainDb": -3.9, "q": 1.0 },
+      { "type": "highShelf", "frequency": 1400, "gainDb": 7.0, "q": 0.71 },
+      { "type": "peak", "frequency": 2500, "gainDb": -1.0, "q": 2.5 },
+      { "type": "peak", "frequency": 5300, "gainDb": -8.0, "q": 3.3 },
+      { "type": "peak", "frequency": 8000, "gainDb": 3.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -10.0, "q": 0.71 }
+    ]
+  }
+}

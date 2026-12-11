@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Bang-Olufsen-Beoplay-H95",
+  "eq": {
+    "preampDb": -3.3,
+    "bands": [
+      { "type": "peak", "frequency": 92, "gainDb": 4.0, "q": 2.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": -5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 240, "gainDb": -3.7, "q": 1.2 },
+      { "type": "highShelf", "frequency": 900, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 1250, "gainDb": -4.5, "q": 2.0 },
+      { "type": "peak", "frequency": 3220, "gainDb": -4.4, "q": 2.5 },
+      { "type": "peak", "frequency": 5000, "gainDb": -4.8, "q": 7.0 },
+      { "type": "peak", "frequency": 6850, "gainDb": -2.4, "q": 5.0 },
+      { "type": "peak", "frequency": 8700, "gainDb": -6.0, "q": 6.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -9.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Fostex-TH-X00-purpleheart",
+  "eq": {
+    "preampDb": -3.9,
+    "bands": [
+      { "type": "peak", "frequency": 46, "gainDb": -5.7, "q": 0.5 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 210, "gainDb": -2.8, "q": 0.5 },
+      { "type": "peak", "frequency": 630, "gainDb": 2.5, "q": 1.4 },
+      { "type": "peak", "frequency": 1600, "gainDb": -3.1, "q": 0.8 },
+      { "type": "peak", "frequency": 2550, "gainDb": -4.1, "q": 3.0 },
+      { "type": "peak", "frequency": 3500, "gainDb": 6.0, "q": 1.0 },
+      { "type": "peak", "frequency": 5000, "gainDb": -3.0, "q": 5.0 },
+      { "type": "peak", "frequency": 5750, "gainDb": -4.7, "q": 4.5 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": -2.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Beyerdynamic-T1-2nd",
+  "eq": {
+    "preampDb": -5.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 180, "gainDb": -2.8, "q": 0.4 },
+      { "type": "peak", "frequency": 600, "gainDb": 1.2, "q": 0.6 },
+      { "type": "peak", "frequency": 1600, "gainDb": 3.0, "q": 1.4 },
+      { "type": "highShelf", "frequency": 2500, "gainDb": 5.0, "q": 0.71 },
+      { "type": "peak", "frequency": 6030, "gainDb": -5.1, "q": 3.5 },
+      { "type": "peak", "frequency": 8200, "gainDb": -8.0, "q": 3.0 },
+      { "type": "highShelf", "frequency": 9000, "gainDb": -4.0, "q": 0.71 },
+      { "type": "peak", "frequency": 11100, "gainDb": -4.4, "q": 4.0 }
+    ]
+  }
+}

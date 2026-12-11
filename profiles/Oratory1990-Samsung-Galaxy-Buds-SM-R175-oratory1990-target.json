@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Samsung-Galaxy-Buds-SM-R175-oratory1990-target",
+  "eq": {
+    "preampDb": -2.6,
+    "bands": [
+      { "type": "peak", "frequency": 140, "gainDb": 2.5, "q": 0.9 },
+      { "type": "peak", "frequency": 850, "gainDb": 1.5, "q": 1.0 },
+      { "type": "peak", "frequency": 1380, "gainDb": -2.8, "q": 2.5 },
+      { "type": "peak", "frequency": 2700, "gainDb": -2.7, "q": 1.8 },
+      { "type": "peak", "frequency": 4340, "gainDb": -1.3, "q": 4.0 },
+      { "type": "peak", "frequency": 5500, "gainDb": 2.0, "q": 1.4 }
+    ]
+  }
+}

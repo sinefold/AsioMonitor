@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-PSB-M4U-8-ANC-on",
+  "eq": {
+    "preampDb": -1.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 83, "gainDb": -3.9, "q": 1.4 },
+      { "type": "peak", "frequency": 950, "gainDb": -0.6, "q": 1.0 },
+      { "type": "peak", "frequency": 2000, "gainDb": 1.5, "q": 1.4 },
+      { "type": "peak", "frequency": 3400, "gainDb": -3.3, "q": 2.0 },
+      { "type": "peak", "frequency": 5200, "gainDb": 2.3, "q": 1.4 },
+      { "type": "peak", "frequency": 6900, "gainDb": -2.2, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

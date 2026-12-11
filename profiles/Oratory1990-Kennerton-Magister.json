@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Kennerton-Magister",
+  "eq": {
+    "preampDb": -3.9,
+    "bands": [
+      { "type": "lowShelf", "frequency": 90, "gainDb": 2.0, "q": 0.7 },
+      { "type": "peak", "frequency": 170, "gainDb": -6.7, "q": 0.6 },
+      { "type": "peak", "frequency": 335, "gainDb": 4.0, "q": 2.5 },
+      { "type": "peak", "frequency": 2050, "gainDb": 3.0, "q": 2.0 },
+      { "type": "highShelf", "frequency": 5000, "gainDb": 3.5, "q": 0.7 },
+      { "type": "peak", "frequency": 5400, "gainDb": -10.5, "q": 3.0 },
+      { "type": "peak", "frequency": 7000, "gainDb": 4.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 13000, "gainDb": -8.0, "q": 0.7 },
+      { "type": "peak", "frequency": 16000, "gainDb": -2.0, "q": 2.0 }
+    ]
+  }
+}

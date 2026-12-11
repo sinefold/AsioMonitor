@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Sony-MDR-Z1R",
+  "eq": {
+    "preampDb": -7.3,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 0.0, "q": 0.71 },
+      { "type": "peak", "frequency": 135, "gainDb": -4.9, "q": 0.75 },
+      { "type": "peak", "frequency": 2300, "gainDb": -3.6, "q": 1.8 },
+      { "type": "peak", "frequency": 3300, "gainDb": -12.3, "q": 4.0 },
+      { "type": "peak", "frequency": 3800, "gainDb": 11.0, "q": 1.0 },
+      { "type": "peak", "frequency": 5200, "gainDb": -3.8, "q": 5.5 },
+      { "type": "peak", "frequency": 6000, "gainDb": 3.0, "q": 2.0 },
+      { "type": "peak", "frequency": 6850, "gainDb": -4.8, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 },
+      { "type": "peak", "frequency": 10150, "gainDb": -9.0, "q": 5.0 }
+    ]
+  }
+}

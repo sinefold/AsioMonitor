@@ -1,0 +1,16 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Moondrop-Blessing-USound-Target",
+  "eq": {
+    "preampDb": -2.9,
+    "bands": [
+      { "type": "peak", "frequency": 1400, "gainDb": -3.2, "q": 1.7 },
+      { "type": "peak", "frequency": 2700, "gainDb": -3.9, "q": 1.55 },
+      { "type": "peak", "frequency": 350, "gainDb": -1.1, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 150, "gainDb": 2.2, "q": 0.7 },
+      { "type": "peak", "frequency": 93, "gainDb": 1.0, "q": 1.0 },
+      { "type": "peak", "frequency": 950, "gainDb": 0.7, "q": 2.5 }
+    ]
+  }
+}

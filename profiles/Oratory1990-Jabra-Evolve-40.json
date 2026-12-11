@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Jabra-Evolve-40",
+  "eq": {
+    "preampDb": -10,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 10.0, "q": 0.71 },
+      { "type": "peak", "frequency": 195, "gainDb": -2.7, "q": 1.2 },
+      { "type": "peak", "frequency": 750, "gainDb": -3.1, "q": 1.4 },
+      { "type": "peak", "frequency": 1230, "gainDb": 5.0, "q": 1.5 },
+      { "type": "highShelf", "frequency": 1800, "gainDb": 4.0, "q": 0.35 },
+      { "type": "peak", "frequency": 1900, "gainDb": -3.2, "q": 3.0 },
+      { "type": "peak", "frequency": 7000, "gainDb": -2.6, "q": 3.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

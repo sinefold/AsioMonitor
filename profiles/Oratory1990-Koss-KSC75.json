@@ -1,0 +1,18 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Koss-KSC75",
+  "eq": {
+    "preampDb": -5.5,
+    "bands": [
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 129, "gainDb": -2.4, "q": 1.1 },
+      { "type": "peak", "frequency": 215, "gainDb": -2.4, "q": 1.1 },
+      { "type": "peak", "frequency": 2280, "gainDb": -4.1, "q": 1.4 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": -3.5, "q": 0.71 },
+      { "type": "peak", "frequency": 5400, "gainDb": -3.2, "q": 7.0 },
+      { "type": "peak", "frequency": 7900, "gainDb": -1.3, "q": 7.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 2.0, "q": 0.71 }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Audio-Technica-ATH-R50x",
+  "eq": {
+    "preampDb": -5.3,
+    "bands": [
+      { "type": "peak", "frequency": 70, "gainDb": -2.4, "q": 1.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 150, "gainDb": -1.4, "q": 1.0 },
+      { "type": "peak", "frequency": 600, "gainDb": 2.5, "q": 0.4 },
+      { "type": "peak", "frequency": 1500, "gainDb": -1.6, "q": 1.7 },
+      { "type": "highShelf", "frequency": 3000, "gainDb": -2.0, "q": 0.35 },
+      { "type": "peak", "frequency": 3900, "gainDb": -1.7, "q": 5.0 },
+      { "type": "peak", "frequency": 6500, "gainDb": -3.0, "q": 4.0 },
+      { "type": "highShelf", "frequency": 10000, "gainDb": 1.0, "q": 0.71 }
+    ]
+  }
+}

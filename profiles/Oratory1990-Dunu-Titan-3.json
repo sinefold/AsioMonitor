@@ -1,0 +1,19 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Dunu-Titan-3",
+  "eq": {
+    "preampDb": -9.8,
+    "bands": [
+      { "type": "lowShelf", "frequency": 99, "gainDb": 10.0, "q": 0.55 },
+      { "type": "peak", "frequency": 280, "gainDb": -1.5, "q": 1.5 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.9, "q": 2.0 },
+      { "type": "peak", "frequency": 1500, "gainDb": -1.0, "q": 2.0 },
+      { "type": "peak", "frequency": 2650, "gainDb": -2.3, "q": 3.0 },
+      { "type": "peak", "frequency": 3700, "gainDb": 2.9, "q": 1.5 },
+      { "type": "peak", "frequency": 5100, "gainDb": -8.7, "q": 4.0 },
+      { "type": "peak", "frequency": 7000, "gainDb": 5.0, "q": 1.2 },
+      { "type": "highShelf", "frequency": 8000, "gainDb": 5.0, "q": 0.7 }
+    ]
+  }
+}

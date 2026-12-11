@@ -1,0 +1,14 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Vision-Ears-Erlk-nig-setting-2",
+  "eq": {
+    "preampDb": 0,
+    "bands": [
+      { "type": "peak", "frequency": 260, "gainDb": -5.4, "q": 0.45 },
+      { "type": "peak", "frequency": 900, "gainDb": 1.4, "q": 1.5 },
+      { "type": "peak", "frequency": 1370, "gainDb": -2.4, "q": 1.9 },
+      { "type": "peak", "frequency": 2500, "gainDb": -1.2, "q": 4.0 }
+    ]
+  }
+}

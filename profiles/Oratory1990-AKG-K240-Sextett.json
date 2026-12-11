@@ -1,0 +1,20 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-AKG-K240-Sextett",
+  "eq": {
+    "preampDb": -4,
+    "bands": [
+      { "type": "peak", "frequency": 64, "gainDb": 3.5, "q": 2.0 },
+      { "type": "lowShelf", "frequency": 105, "gainDb": 5.5, "q": 0.71 },
+      { "type": "peak", "frequency": 120, "gainDb": -9.4, "q": 0.4 },
+      { "type": "peak", "frequency": 150, "gainDb": 1.7, "q": 2.0 },
+      { "type": "peak", "frequency": 1350, "gainDb": 1.6, "q": 2.0 },
+      { "type": "peak", "frequency": 2500, "gainDb": -3.0, "q": 2.5 },
+      { "type": "peak", "frequency": 3300, "gainDb": 4.0, "q": 1.4 },
+      { "type": "peak", "frequency": 4600, "gainDb": -3.6, "q": 6.0 },
+      { "type": "peak", "frequency": 6700, "gainDb": -7.5, "q": 3.0 },
+      { "type": "peak", "frequency": 8800, "gainDb": -2.8, "q": 4.0 }
+    ]
+  }
+}

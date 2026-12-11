@@ -1,0 +1,17 @@
+{
+  "format": "sinefold-eq",
+  "version": 1,
+  "name": "Oratory1990-Jabra-Evolve-75e",
+  "eq": {
+    "preampDb": -7.4,
+    "bands": [
+      { "type": "peak", "frequency": 1150, "gainDb": 8.0, "q": 0.45 },
+      { "type": "peak", "frequency": 700, "gainDb": -2.0, "q": 1.3 },
+      { "type": "peak", "frequency": 1950, "gainDb": -4.3, "q": 2.5 },
+      { "type": "highShelf", "frequency": 2000, "gainDb": 5.0, "q": 0.7 },
+      { "type": "highShelf", "frequency": 7000, "gainDb": -5.5, "q": 0.7 },
+      { "type": "peak", "frequency": 10600, "gainDb": -12.0, "q": 4.0 },
+      { "type": "peak", "frequency": 7050, "gainDb": -4.0, "q": 6.0 }
+    ]
+  }
+}
